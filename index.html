@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Sabores de America</title>
+    <title> Sabores de America</title>
     	
-	<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 100%22><text x=%225%22 y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
 	
     <style>
         body { font-family: 'Verdana', sans-serif; margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
@@ -22,25 +22,28 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding-left: 7%;
-            overflow: hidden;
+            padding-left: 2%;  
+            padding-right: 2%; 
+            overflow: visible;  
         }
 
         .header-title {
             font-family: 'Pacifico', cursive;
-            font-size: 3em;
+            font-size: 2.5em; 
             color: #1F7FDD;
-            text-shadow: 2px 2px 0px #fff, 3px 3px 0px #f39c12;
+            text-shadow: 1px 1px 0px #fff, 2px 2px 0px #f39c12; 
             letter-spacing: 1px;
             white-space: nowrap;
+            margin-top: 5px; 
             margin-bottom: 8px;
+            line-height: 1.2;
         }
         
-        .header-right { display: flex; gap: 10px; align-self: center; }
+        .header-right { display: flex; gap: 10px; align-self: center; flex-shrink: 0; }
         .flag-icon { width: 42px; border-radius: 50%; border: 2px solid white; cursor: pointer; }
 
         .ticker-container {
-            width: 85%;
+            width: 100%; 
             max-width: 680px;
             overflow: hidden;
             background: linear-gradient(135deg, #111111 0%, #222222 100%);
@@ -377,7 +380,6 @@
                 
                 link.appendChild(span);
 
-                // Tooltip inicial nativo para los países (Español)
                 link.setAttribute('title', 'Click derecho para ver el mapa');
 
                 link.addEventListener('contextmenu', function(event) {
@@ -387,7 +389,6 @@
                 });
             });
 
-            // Tooltip inicial nativo para las regiones (Español)
             document.querySelectorAll('.titulos-fijos h2').forEach(titulo => {
                 titulo.setAttribute('title', 'Click izquierdo para ver el mapa');
             });
@@ -403,7 +404,6 @@
             iframe.src = "about:blank";
             
             setTimeout(() => {
-                // CORRECCIÓN AQUÍ: Se cambió a la URL de embed estándar de Google Maps
                 iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(nombre)}&hl=${idiomaActual}&z=${zoom}&output=embed`;
             }, 50);
             
@@ -437,26 +437,54 @@
                 if (nuevoTexto) { el.innerText = nuevoTexto; }
             });
 
-            // Diccionario para los mensajes de los tooltips segun el idioma seleccionado
             const mensajes = {
-                'es': { region: 'Click izquierdo para ver el mapa', pais: 'Click derecho para ver el mapa' },
-                'en': { region: 'Left-click to view the map', pais: 'Right-click to view the map' },
-                'fr': { region: 'Clic gauche pour voir la carte', pais: 'Clic droit pour voir la carte' },
-                'pt': { region: 'Clique esquerdo para ver o mapa', pais: 'Clique direito para ver o mapa' },
-                'nl': { region: 'Links klikken om de kaart te bekijken', pais: 'Rechts klikken om de kaart te bekijken' },
-                'da': { region: 'Venstreklik for at se kortet', pais: 'Højreklik for at se kortet' }
+                'es': { 
+                    region: 'Click izquierdo para ver el mapa', 
+                    pais: 'Click derecho para ver el mapa',
+                    idiomas: ['Español', 'Inglés', 'Francés', 'Português', 'Neerlandés', 'Danés']
+                },
+                'en': { 
+                    region: 'Left-click to view the map', 
+                    pais: 'Right-click to view the map',
+                    idiomas: ['Spanish', 'English', 'French', 'Portuguese', 'Dutch', 'Danish']
+                },
+                'fr': { 
+                    region: 'Clic gauche pour voir la carte', 
+                    pais: 'Clic droit pour voir la carte',
+                    idiomas: ['Espagnol', 'Anglais', 'Français', 'Portugais', 'Néerlandais', 'Danois']
+                },
+                'pt': { 
+                    region: 'Clique esquerdo para ver o mapa', 
+                    pais: 'Clique direito para ver o mapa',
+                    idiomas: ['Espanhol', 'Inglês', 'Francês', 'Português', 'Neerlandés', 'Dinamarquês']
+                },
+                'nl': { 
+                    region: 'Links klikken om de kaart te bekijken', 
+                    pais: 'Rechts klikken om de kaart te bekijken',
+                    idiomas: ['Spaans', 'Engels', 'Frans', 'Portugees', 'Nederlands', 'Deens']
+                },
+                'da': { 
+                    region: 'Venstreklik for at se kortet', 
+                    pais: 'Højreklik for at se kortet',
+                    idiomas: ['Spansk', 'Engelsk', 'Fransk', 'Portugisisk', 'Hollandsk', 'Dansk']
+                }
             };
 
             const textosDefinidos = mensajes[lang] || mensajes['en'];
 
-            // Actualizar tooltips dinamicamente en las regiones
             document.querySelectorAll('.titulos-fijos h2').forEach(titulo => {
                 titulo.setAttribute('title', textosDefinidos.region);
             });
 
-            // Actualizar tooltips dinamicamente en los paises
             document.querySelectorAll('.pais-link').forEach(link => {
                 link.setAttribute('title', textosDefinidos.pais);
+            });
+
+            const banderas = document.querySelectorAll('.header-right .flag-icon');
+            banderas.forEach((bandera, indice) => {
+                if (textosDefinidos.idiomas[indice]) {
+                    bandera.setAttribute('title', textosDefinidos.idiomas[indice]);
+                }
             });
         }
 
@@ -498,6 +526,7 @@
         }
 
         agregarIndicators();
+        traducir('es');
     </script>
 </body>
 </html>
