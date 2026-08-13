@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title> Sabores de America</title>
+    <title>La Ruta del Sabor</title>
     	
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 100%22><text x=%225%22 y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
 	
@@ -11,7 +11,7 @@
         
         .main-header { 
             display: flex; align-items: center; flex-shrink: 0;
-            padding: 15px 5% 10px 5%; background-color: #b3e5fc; border-bottom: 6px solid #ccc;
+            padding: 15px 5% 10px 5%; background-color: #ffffff; border-bottom: 6px solid #ccc;
             cursor: pointer;
         }
         
@@ -22,6 +22,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: flex-start; 
             padding-left: 2%;  
             padding-right: 2%; 
             overflow: visible;  
@@ -34,107 +35,14 @@
             text-shadow: 1px 1px 0px #fff, 2px 2px 0px #f39c12; 
             letter-spacing: 1px;
             white-space: nowrap;
-            margin-top: 5px; 
-            margin-bottom: 8px;
+            margin-top: -25px; 
+            margin-bottom: 0px;
             line-height: 1.2;
+            text-align: center;
         }
         
         .header-right { display: flex; gap: 10px; align-self: center; flex-shrink: 0; }
         .flag-icon { width: 42px; border-radius: 50%; border: 2px solid white; cursor: pointer; }
-
-        .ticker-container {
-            width: 100%; 
-            max-width: 680px;
-            overflow: hidden;
-            background: linear-gradient(135deg, #111111 0%, #222222 100%);
-            border: 2px solid #00d2ff;
-            border-radius: 30px;
-            display: flex;
-            align-items: center;
-            user-select: none;
-            animation: pulse-glow 2s infinite alternate;
-        }
-
-        @keyframes pulse-glow {
-            0% { box-shadow: 0 0 5px rgba(0, 210, 255, 0.3); }
-            100% { box-shadow: 0 0 15px rgba(0, 210, 255, 0.7); }
-        }
-
-        .ticker-label {
-            font-family: 'Arial Black', sans-serif;
-            font-size: 0.75em;
-            color: #ffffff;
-            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            padding: 8px 20px;
-            white-space: nowrap;
-            position: relative;
-            border-top-left-radius: 26px;
-            border-bottom-left-radius: 26px;
-            box-shadow: 4px 0 10px rgba(0,0,0,0.4);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .ticker-label::before {
-            content: "★";
-            color: #f1c40f;
-            animation: star-blink 1s infinite alternate;
-        }
-
-        @keyframes star-blink {
-            0% { opacity: 0.4; transform: scale(0.9); }
-            100% { opacity: 1; transform: scale(1.1); }
-        }
-
-        .ticker-wrap {
-            flex: 1;
-            overflow: hidden;
-            padding: 6px 0;
-        }
-
-        .ticker-move {
-            display: inline-flex;
-            white-space: nowrap;
-            gap: 70px;
-            padding-left: 100%;
-            animation: ticker-animation 20s linear infinite;
-        }
-
-        .ticker-move:hover {
-            animation-play-state: paused;
-        }
-
-        @keyframes ticker-animation {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-100%, 0, 0); }
-        }
-
-        .logo-auspiciante {
-            font-family: 'Impact', 'Arial Black', sans-serif;
-            font-size: 1.05em;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-decoration: none;
-            transition: all 0.2s ease-in-out;
-            cursor: pointer;
-            text-shadow: 0px 2px 4px rgba(0,0,0,0.8);
-        }
-
-        .logo-auspiciante:hover { 
-            transform: scale(1.15) rotate(-1deg);
-            filter: brightness(1.3) drop-shadow(0px 0px 8px cubic-bezier(0.1, 0.8, 0.3, 1));
-        }
-
-        .brand-mastellone { color: #ff3838; font-family: 'Arial Black', sans-serif; font-style: italic; }
-        .brand-zurich { color: #00a8ff; font-family: 'Helvetica', sans-serif; font-weight: bold; letter-spacing: -0.5px; }
-        .brand-ricoh { color: #ff4757; font-family: 'Impact', sans-serif; letter-spacing: 2px; }
-        .brand-amca { color: #2ecc71; font-family: 'Arial Black', sans-serif; border: 1px solid #2ecc71; padding: 0 6px; border-radius: 4px; font-size: 0.85em; }
-        .brand-victoria { color: #f1c40f; font-family: 'Georgia', serif; font-weight: bold; text-transform: none; }
-        .brand-cocacola { color: #ffffff; background-color: #e74c3c; padding: 1px 10px; border-radius: 12px; font-style: italic; font-family: 'Times New Roman', serif; font-weight: bold; }
 
         .contenido-principal {
             flex: 1;
@@ -230,24 +138,10 @@
 <body>
 
     <header class="main-header" onclick="document.querySelector('.contenedor-seccion').scrollTop = 0;">
-        <img src="Logo_N2S.png" class="logo-left">
+        <img src="Logo_Canal.png" class="logo-left">
         
         <div class="header-center-block">
-            <div class="header-title trad" data-es="Sabores de América" data-en="Flavors of the Americas" data-fr="Saveurs des Amériques" data-pt="Sabores das Américas" data-nl="Smaken van Amerika" data-da="Amerikas Smagsoplevelser">Sabores de América</div>
-            
-            <div class="ticker-container" onclick="event.stopPropagation();">
-                <div class="ticker-label trad" data-es="Sponsors" data-en="Sponsors" data-fr="Sponsors" data-pt="Patrocinadores" data-nl="Sponsors" data-da="Sponsorer">Sponsors</div>
-                <div class="ticker-wrap">
-                    <div class="ticker-move">
-                        <span class="logo-auspiciante brand-mastellone">Mastellone Hnos.</span>
-                        <span class="logo-auspiciante brand-zurich">ZURICH</span>
-                        <span class="logo-auspiciante brand-ricoh">RICOH</span>
-                        <span class="logo-auspiciante brand-amca">AMCA</span>
-                        <span class="logo-auspiciante brand-victoria">Seguros Victoria</span>
-                        <span class="logo-auspiciante brand-cocacola">Coca-Cola</span>
-                    </div>
-                </div>
-            </div>
+            <div class="header-title trad" data-es="La Ruta del Sabor" data-en="The Route of Flavor" data-fr="La Route du Saveur" data-pt="A Rota do Sabor" data-nl="De Smaakroute" data-da="Smagsruten">La Ruta del Sabor</div>
         </div>
 
         <div class="header-right">
@@ -332,7 +226,7 @@
         <div class="columna">
             <div class="lista-paises-wrapper">
             <ul class="lista-paises">
-                <li><a href="paises/argentina.html" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ar.svg" class="bandera"> <span class="trad" data-es="Argentina" data-en="Argentina" data-fr="Argentine" data-pt="Argentina" data-nl="Argentinië" data-da="Argentina">Argentina</span></a></li>
+                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ar.svg" class="bandera"> <span class="trad" data-es="Argentina" data-en="Argentina" data-fr="Argentine" data-pt="Argentina" data-nl="Argentinië" data-da="Argentina">Argentina</span></a></li>
      			<li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bo.svg" class="bandera"> <span class="trad" data-es="Bolivia" data-en="Bolivia" data-fr="Bolivie" data-pt="Bolívia" data-nl="Bolivia" data-da="Bolivia">Bolivia</span></a></li>
                 <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/br.svg" class="bandera"> <span class="trad" data-es="Brasil" data-en="Brazil" data-fr="Brésil" data-pt="Brasil" data-nl="Brazilië" data-da="Brasilien">Brasil</span></a></li>
                 <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cl.svg" class="bandera"> <span class="trad" data-es="Chile" data-en="Chile" data-fr="Chili" data-pt="Chile" data-nl="Chili" data-da="Chile">Chile</span></a></li>
@@ -365,20 +259,42 @@
     <script>
         let idiomaActual = 'es';
 
+        function normalizarNombre(texto) {
+            return texto.toLowerCase()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // Elimina acentos
+                .replace(/\s+/g, '') // Elimina espacios
+                .replace(/[^a-z0-9]/g, ''); // Elimina caracteres especiales
+        }
+
         function agregarIndicators() {
             document.querySelectorAll('.pais-link').forEach(link => {
-                const hrefValue = link.getAttribute('href');
+                const nombreSpan = link.querySelector('.trad');
+                const nombreEs = nombreSpan ? nombreSpan.getAttribute('data-es') : link.textContent.trim();
+                const nombreArchivo = normalizarNombre(nombreEs) + '.html';
+                const rutaArchivo = 'paises/' + nombreArchivo;
+
                 const span = document.createElement('span');
-                
-                if (hrefValue === '#') {
-                    span.className = 'video-status sin-video';
-                    span.textContent = '✘';
-                } else {
-                    span.className = 'video-status tiene-video';
-                    span.textContent = '✔';
-                }
-                
+                span.className = 'video-status';
                 link.appendChild(span);
+
+                // Verifica la existencia del archivo dinámicamente mediante HTTP HEAD
+                fetch(rutaArchivo, { method: 'HEAD' })
+                    .then(response => {
+                        if (response.ok) {
+                            span.className = 'video-status tiene-video';
+                            span.textContent = '✔';
+                            link.setAttribute('href', rutaArchivo);
+                        } else {
+                            span.className = 'video-status sin-video';
+                            span.textContent = '✘';
+                            link.setAttribute('href', '#');
+                        }
+                    })
+                    .catch(() => {
+                        span.className = 'video-status sin-video';
+                        span.textContent = '✘';
+                        link.setAttribute('href', '#');
+                    });
 
                 link.setAttribute('title', 'Click derecho para ver el mapa');
 
