@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Argentina - La ruta del sabor</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 100%22><text x=%225%22 y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            /* Paleta extraída del logo */
+            --colibri-esmeralda: #007A5E;
+            --colibri-verde: #2E9E44;
+            --colibri-turquesa: #0099B8;
+            --colibri-naranja: #F26522;
+            --colibri-amarillo: #FDB813;
+            /* Fondo del body en la gama del logo */
+            --colibri-fondo: #CFECE3;
+            --colibri-borde: #B2DFDB;
+            /* Color claro visible elegido para el header: Amarillo Manteca / Vainilla Claro */
+            --header-bg-claro: #FFF3C4;
+            --header-borde-claro: #F3D98B;
+            /* Colores bandera de Argentina */
+            --ar-celeste: #74ACDF;
+            --ar-blanco: #FFFFFF;
+            --ar-sol: #F6B40E;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--colibri-fondo);
+            color: #263238;
+        }
+
+        /* ENCABEZADO ESTÁTICO IDÉNTICO AL ATLAS */
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 3.5% 12px 3.5%;
+            background-color: var(--header-bg-claro);
+            border-top: 3px solid var(--header-borde-claro);
+            border-bottom: 2px solid var(--colibri-naranja);
+            box-shadow: 0 4px 14px rgba(38, 50, 56, 0.1);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-left {
+            height: 104px;
+            width: 104px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--colibri-verde);
+            box-shadow: 0 4px 10px rgba(0, 122, 94, 0.2);
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .header-center-block {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 0 1.5%;
+            position: relative;
+            min-width: 0;
+        }
+
+        .header-title-link {
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-title-link:hover {
+            transform: scale(1.03);
+        }
+
+        /* TÍTULO CON LOS COLORES DE LA BANDERA DE ARGENTINA (CELESTE - BLANCO/SOL - CELESTE) */
+        .header-title {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 4.6em;
+            letter-spacing: 2px;
+            margin: 0;
+            line-height: 1.05;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(
+                180deg,
+                #5B9BD5 0%,
+                #74ACDF 34%,
+                #FFFFFF 46%,
+                #F6B40E 52%,
+                #FFFFFF 58%,
+                #74ACDF 70%,
+                #4A89C7 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 1.8px #2C5E8A;
+            filter: drop-shadow(0px 3px 3px rgba(38, 50, 56, 0.25));
+            animation: explosionTitulo 0.95s cubic-bezier(0.175, 0.885, 0.32, 1.38) forwards;
+        }
+
+        /* ONDA EXPANSIVA DE LA EXPLOSIÓN */
+        .explosion-wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(246, 180, 14, 0.75) 0%, rgba(116, 172, 223, 0.4) 50%, rgba(116, 172, 223, 0) 75%);
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+            z-index: 1;
+            animation: ondaExplosion 0.9s ease-out 0.1s forwards;
+        }
+
+        /* CHISPAS CON LOS COLORES DE ARGENTINA */
+        .chispa {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .chispa-1 { background: var(--ar-celeste); animation: chispa1 0.85s ease-out 0.15s forwards; }
+        .chispa-2 { background: var(--ar-sol);     animation: chispa2 0.85s ease-out 0.15s forwards; }
+        .chispa-3 { background: var(--ar-celeste); animation: chispa3 0.85s ease-out 0.15s forwards; }
+        .chispa-4 { background: var(--ar-blanco);  border: 1px solid var(--ar-celeste); animation: chispa4 0.85s ease-out 0.15s forwards; }
+        .chispa-5 { background: var(--ar-sol);     animation: chispa5 0.85s ease-out 0.15s forwards; }
+        .chispa-6 { background: var(--ar-celeste); animation: chispa6 0.85s ease-out 0.15s forwards; }
+
+        @keyframes explosionTitulo {
+            0% {
+                opacity: 0;
+                transform: scale(0.05) rotate(-6deg);
+                filter: blur(8px) drop-shadow(0px 3px 3px rgba(38, 50, 56, 0.25));
+                letter-spacing: -6px;
+            }
+            55% {
+                opacity: 1;
+                transform: scale(1.16) rotate(1.5deg);
+                filter: blur(0px) drop-shadow(0px 4px 8px rgba(116, 172, 223, 0.45));
+                letter-spacing: 2.5px;
+            }
+            78% {
+                transform: scale(0.95) rotate(-0.8deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+                filter: drop-shadow(0px 3px 3px rgba(38, 50, 56, 0.25));
+                letter-spacing: 2px;
+            }
+        }
+
+        @keyframes ondaExplosion {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(26);
+            }
+        }
+
+        @keyframes chispa1 {
+            0%   { opacity: 1; transform: translate(0, 0) scale(1.2); }
+            100% { opacity: 0; transform: translate(-150px, -42px) scale(0); }
+        }
+        @keyframes chispa2 {
+            0%   { opacity: 1; transform: translate(0, 0) scale(1.3); }
+            100% { opacity: 0; transform: translate(155px, -38px) scale(0); }
+        }
+        @keyframes chispa3 {
+            0%   { opacity: 1; transform: translate(0, 0) scale(1.1); }
+            100% { opacity: 0; transform: translate(-130px, 40px) scale(0); }
+        }
+        @keyframes chispa4 {
+            0%   { opacity: 1; transform: translate(0, 0) scale(1.2); }
+            100% { opacity: 0; transform: translate(140px, 42px) scale(0); }
+        }
+        @keyframes chispa5 {
+            0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-45px, -48px) scale(0); }
+        }
+        @keyframes chispa6 {
+            0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(55px, 46px) scale(0); }
+        }
+
+        .header-right-column {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+        }
+
+        .flag-icon {
+            width: 38px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s;
+        }
+
+        .flag-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* RELOJ DE ESCRITORIO DIGITAL */
+        .desk-clock-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 0;
+            user-select: none;
+        }
+
+        .desk-clock-body {
+            background: linear-gradient(180deg, #343a40 0%, #1c1f23 100%);
+            border: 2px solid #495057;
+            border-bottom: 3px solid #0d0f11;
+            border-radius: 10px 10px 6px 6px;
+            padding: 4px 10px 5px 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .desk-clock-screen {
+            background-color: #090a0c;
+            border: 1.5px solid #000000;
+            border-radius: 5px;
+            padding: 3px 10px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), inset 0 0 8px rgba(255, 42, 42, 0.16);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .desk-clock-date {
+            font-family: 'Verdana', sans-serif;
+            font-size: 0.66em;
+            font-weight: bold;
+            color: #ff8a8a;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+
+        .desk-clock-time-row {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .desk-clock-digits {
+            font-family: 'Courier New', monospace;
+            font-size: 1.12em;
+            font-weight: bold;
+            color: #FF2A2A;
+            letter-spacing: 1.2px;
+            text-shadow: 0 0 7px rgba(255, 42, 42, 0.65);
+            line-height: 1.05;
+        }
+
+        .desk-clock-tz {
+            font-family: 'Courier New', monospace;
+            font-size: 0.72em;
+            font-weight: bold;
+            color: #ff6b6b;
+            letter-spacing: 0.5px;
+        }
+
+        .desk-clock-stand {
+            width: 58%;
+            height: 4px;
+            background: linear-gradient(180deg, #16181b 0%, #3a4046 100%);
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .header-title, .explosion-wave, .chispa {
+                animation: none;
+                opacity: 1;
+            }
+        }
+
+        /* BARRA SUPERIOR DEL BODY CON BOTONES DE NAVEGACIÓN */
+        .barra-navegacion-pais {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            padding: 12px 5% 0 5%;
+            flex-shrink: 0;
+        }
+
+        .btn-volver-atlas {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background-color: var(--colibri-verde);
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.95em;
+            font-weight: 600;
+            border-radius: 7px;
+            border-bottom: 3px solid var(--colibri-esmeralda);
+            box-shadow: 0 2px 6px rgba(0, 122, 94, 0.2);
+            transition: background-color 0.2s, transform 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn-volver-atlas:hover {
+            background-color: var(--colibri-naranja);
+            border-bottom-color: #b8440e;
+            transform: translateY(-1px);
+        }
+
+        /* CONTENIDO CENTRAL DEL BODY */
+        .pais-main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 5% 40px 5%;
+        }
+
+        @media (max-width: 1240px) {
+            .header-title {
+                font-size: 3.9em;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .main-header {
+                flex-wrap: wrap;
+                gap: 12px;
+                justify-content: center;
+                padding: 12px 3.5%;
+            }
+            .header-title {
+                font-size: 3.3em;
+            }
+            .header-right-column {
+                align-items: center;
+            }
+            .desk-clock-date {
+                white-space: normal;
+                text-align: center;
+            }
+            .barra-navegacion-pais {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header class="main-header">
+        <img src="Logo_Colibri.jpeg" alt="Logo La ruta del sabor" class="logo-left">
+
+        <div class="header-center-block">
+            <a href="#top" class="header-title-link" title="Argentina">
+                <span class="explosion-wave"></span>
+                <span class="chispa chispa-1"></span>
+                <span class="chispa chispa-2"></span>
+                <span class="chispa chispa-3"></span>
+                <span class="chispa chispa-4"></span>
+                <span class="chispa chispa-5"></span>
+                <span class="chispa chispa-6"></span>
+
+                <h1 class="header-title trad"
+                    data-es="Argentina"
+                    data-en="Argentina"
+                    data-fr="Argentine"
+                    data-pt="Argentina"
+                    data-nl="Argentinië"
+                    data-da="Argentina">Argentina</h1>
+            </a>
+        </div>
+
+        <div class="header-right-column">
+            <div class="header-right">
+                <img src="https://flagicons.lipis.dev/flags/4x3/es.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('es')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/gb.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('en')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/fr.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('fr')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/pt.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('pt')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/nl.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('nl')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/dk.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('da')">
+            </div>
+
+            <!-- RELOJ DE ESCRITORIO DIGITAL -->
+            <div class="desk-clock-wrapper" id="reloj-argentina" title="Día, fecha, hora y huso horario" onclick="event.stopPropagation();">
+                <div class="desk-clock-body">
+                    <div class="desk-clock-screen">
+                        <span class="desk-clock-date" id="fecha-argentina"></span>
+                        <div class="desk-clock-time-row">
+                            <span class="desk-clock-digits" id="hora-digital-argentina"></span>
+                            <span class="desk-clock-tz" id="huso-argentina"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="desk-clock-stand"></div>
+            </div>
+        </div>
+    </header>
+
+    <div class="barra-navegacion-pais">
+        <a href="Atlas_1.html" class="btn-volver-atlas trad"
+           data-es="← Volver al Atlas"
+           data-en="← Back to Atlas"
+           data-fr="← Retour à l'Atlas"
+           data-pt="← Voltar ao Atlas"
+           data-nl="← Terug naar Atlas"
+           data-da="← Tilbage til Atlas">← Volver al Atlas</a>
+        <a href="index_1.html" class="btn-volver-atlas trad"
+           data-es="← Volver al inicio"
+           data-en="← Back to home"
+           data-fr="← Retour à l'accueil"
+           data-pt="← Voltar ao início"
+           data-nl="← Terug naar begin"
+           data-da="← Tilbage til start">← Volver al inicio</a>
+    </div>
+
+    <main class="pais-main-content">
+    </main>
+
+    <script>
+        let idiomaActual = 'es';
+
+        const localesMapa = {
+            es: 'es-ES',
+            en: 'en-US',
+            fr: 'fr-FR',
+            pt: 'pt-PT',
+            nl: 'nl-NL',
+            da: 'da-DK'
+        };
+
+        const siglasHusoHorario = {
+            es: 'ART',
+            en: 'GMT-3',
+            fr: 'UTC-3',
+            pt: 'GMT-3',
+            nl: 'UTC-3',
+            da: 'UTC-3'
+        };
+
+        const NOMBRES_IDIOMAS = {
+            es: ['Español', 'Inglés', 'Francés', 'Portugués', 'Neerlandés', 'Danés'],
+            en: ['Spanish', 'English', 'French', 'Portuguese', 'Dutch', 'Danish'],
+            fr: ['Espagnol', 'Anglais', 'Français', 'Portugais', 'Néerlandais', 'Danois'],
+            pt: ['Espanhol', 'Inglês', 'Francês', 'Português', 'Neerlandês', 'Dinamarquês'],
+            nl: ['Spaans', 'Engels', 'Frans', 'Portugees', 'Nederlands', 'Deens'],
+            da: ['Spansk', 'Engelsk', 'Fransk', 'Portugisisk', 'Hollandsk', 'Dansk']
+        };
+
+        function limpiarPrefijoPais(texto) {
+            return texto.replace(/^(ar|es|en|fr|pt|nl|da)\b[\s,.-]*/i, '').trim();
+        }
+
+        function actualizarRelojArgentina() {
+            const fechaEl = document.getElementById('fecha-argentina');
+            const horaEl = document.getElementById('hora-digital-argentina');
+            const husoEl = document.getElementById('huso-argentina');
+            if (!fechaEl || !horaEl || !husoEl) return;
+
+            const ahora = new Date();
+            const locale = localesMapa[idiomaActual] || 'es-ES';
+            const siglaTZ = siglasHusoHorario[idiomaActual] || 'ART';
+
+            const fechaRaw = ahora.toLocaleDateString(locale, {
+                timeZone: 'America/Argentina/Buenos_Aires',
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            const fechaLimpia = limpiarPrefijoPais(fechaRaw);
+            const fechaCapitalizada = fechaLimpia.charAt(0).toUpperCase() + fechaLimpia.slice(1);
+
+            const horaStr = ahora.toLocaleTimeString(locale, {
+                timeZone: 'America/Argentina/Buenos_Aires',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+
+            fechaEl.textContent = fechaCapitalizada;
+            horaEl.textContent = horaStr;
+            husoEl.textContent = siglaTZ;
+        }
+
+        function traducir(lang) {
+            idiomaActual = lang;
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('.trad').forEach(el => {
+                const nuevoTexto = el.getAttribute('data-' + lang);
+                if (nuevoTexto) {
+                    el.innerText = nuevoTexto;
+                }
+            });
+
+            const tituloEl = document.querySelector('.header-title');
+            if (tituloEl) {
+                document.title = tituloEl.innerText + ' - La ruta del sabor';
+            }
+
+            const idiomas = NOMBRES_IDIOMAS[lang] || NOMBRES_IDIOMAS.es;
+            document.querySelectorAll('.header-right .flag-icon').forEach((bandera, indice) => {
+                if (idiomas[indice]) {
+                    bandera.setAttribute('title', idiomas[indice]);
+                }
+            });
+
+            actualizarRelojArgentina();
+        }
+
+        traducir('es');
+        setInterval(actualizarRelojArgentina, 1000);
+    </script>
+</body>
+</html>
