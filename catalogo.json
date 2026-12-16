@@ -1,7 +1,7 @@
 [
   {
     "tipo": "pdf",
-    "archivo": "archivos/Prueba1.pdf",
+    "archivo": "Archivos/Prueba1.pdf",
     "titulo": {
       "es": "Prueba 1",
       "en": "Test 1",
