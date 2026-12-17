@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Ruta del Sabor — En Test</title>
+    <link rel="icon" href="icono_redondo.ico" sizes="any">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --colibri-esmeralda: #007A5E;
+            --colibri-verde: #2E9E44;
+            --colibri-naranja: #F26522;
+            --colibri-amarillo: #FDB813;
+            --colibri-fondo: #CFECE3;
+            --header-bg-claro: #FFF3C4;
+        }
+
+        body {
+            font-family: 'Verdana', sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            text-align: center;
+            background-color: var(--colibri-fondo);
+            color: #263238;
+        }
+
+        .logo-test {
+            height: 220px;
+            width: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--colibri-verde);
+            box-shadow: 0 8px 22px rgba(0, 122, 94, 0.22);
+            user-select: none;
+        }
+
+        .cartel-test {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--header-bg-claro);
+            color: var(--colibri-esmeralda);
+            border: 3px solid var(--colibri-naranja);
+            border-radius: 999px;
+            padding: 12px 32px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 2em;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 18px rgba(38, 50, 56, 0.14);
+        }
+
+        .punto-test {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--colibri-naranja);
+            box-shadow: 0 0 10px rgba(242, 101, 34, 0.75);
+            animation: pulsoTest 1.6s ease-in-out infinite;
+        }
+
+        @keyframes pulsoTest {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.6; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .punto-test {
+                animation: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo-test {
+                height: 170px;
+                width: 170px;
+            }
+            .cartel-test {
+                font-size: 1.55em;
+                padding: 10px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="Logo_Colibri.jpeg" alt="Logo La ruta del sabor" class="logo-test">
+
+    <div class="cartel-test">
+        <span class="punto-test" aria-hidden="true"></span>
+        <span>EN TEST</span>
+    </div>
+</body>
+</html>
