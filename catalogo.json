@@ -10,5 +10,17 @@
       "nl": "Test 1",
       "da": "Test 1"
     }
+  },
+  {
+    "tipo": "pdf",
+    "archivo": "./Archivos/CANELONES DE CENTOLLA FUEGUINA.pdf",
+    "titulo": {
+      "es": "Canelones de centolla fueguina",
+      "en": "Fuegian king crab cannelloni",
+      "fr": "Cannellonis de crabe royal de Terre de Feu",
+      "pt": "Canelones de centolla fueguina",
+      "nl": "Cannelloni van Vuurlandse koningskrab",
+      "da": "Cannelloni med kongekrabbe fra Ildlandet"
+    }
   }
 ]
