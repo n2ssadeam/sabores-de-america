@@ -1,19 +1,8 @@
 [
   {
     "tipo": "pdf",
-    "archivo": "./Archivos/Prueba1.pdf",
-    "titulo": {
-      "es": "Prueba 1",
-      "en": "Test 1",
-      "fr": "Test 1",
-      "pt": "Teste 1",
-      "nl": "Test 1",
-      "da": "Test 1"
-    }
-  },
-  {
-    "tipo": "pdf",
     "archivo": "./Archivos/CANELONES DE CENTOLLA FUEGUINA.pdf",
+    "fecha": "2026-12-18",
     "titulo": {
       "es": "Canelones de centolla fueguina",
       "en": "Fuegian king crab cannelloni",

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>De Todo un Poco</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2254%22 font-size=%2298%22 text-anchor=%22middle%22 dominant-baseline=%22central%22>&#127758;</text></svg>">
+    <link rel="icon" type="image/x-icon" href="icono_redondo.ico">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
     <style>
         html {
@@ -35,7 +35,7 @@
             color: #263238;
         }
 
-        /* ENCABEZADO EST®¢TICO CON COLOR CLARO VISIBLE */
+        /* ENCABEZADO EST√ÅTICO CON COLOR CLARO VISIBLE */
         .main-header {
             position: sticky;
             top: 0;
@@ -277,7 +277,7 @@
             }
         }
 
-        /* BARRA SUPERIOR DE BUSCADOR Y VOLVER */
+        /* BARRA SUPERIOR DE BUSCADOR, CONTADOR Y VOLVER */
         .barra-navegacion-seccion {
             display: flex;
             flex-wrap: wrap;
@@ -314,6 +314,32 @@
 
         .buscador-input:focus {
             border-color: var(--colibri-turquesa);
+        }
+
+        .contador-archivos {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.94em;
+            font-weight: 600;
+            background-color: #ffffff;
+            border: 1.5px solid var(--colibri-esmeralda);
+            color: #1B4D3E;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            white-space: nowrap;
+        }
+
+        .contador-valor {
+            font-family: 'Verdana', sans-serif;
+            font-weight: 700;
+            font-size: 0.95em;
+            padding: 1px 8px;
+            border-radius: 999px;
+            background-color: #e0f2ec;
+            color: var(--colibri-esmeralda);
         }
 
         .btn-volver-inicio {
@@ -427,6 +453,21 @@
             text-underline-offset: 3px;
         }
 
+        .archivo-fecha {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-family: 'Verdana', sans-serif;
+            font-size: 0.78em;
+            font-weight: 600;
+            color: #37474F;
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--colibri-borde);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
         .mensaje-vacio {
             text-align: left;
             padding: 16px 0;
@@ -494,6 +535,13 @@
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
+        }
+
+        .visor-modal-fecha {
+            font-family: 'Verdana', sans-serif;
+            font-size: 0.82em;
+            font-weight: 600;
+            color: #455A64;
         }
 
         .visor-modal-titulo {
@@ -609,7 +657,7 @@
             width: 100%;
         }
 
-        /* PIE DE P®¢GINA */
+        /* PIE DE P√ÅGINA */
         .main-footer {
             background-color: var(--footer-bg-verde);
             border-top: 2px solid var(--colibri-naranja);
@@ -724,10 +772,14 @@
         </div>
     </header>
 
-    <!-- BARRA SUPERIOR DE BUSCADOR Y VOLVER -->
+    <!-- BARRA SUPERIOR DE BUSCADOR, CONTADOR Y VOLVER -->
     <div class="barra-navegacion-seccion">
         <div class="controles-repositorio">
             <input type="search" id="buscador-archivos" class="buscador-input" placeholder="Buscar por nombre..." oninput="renderizarArchivos()">
+            <span class="contador-archivos" id="contador-archivos-wrap">
+                <span id="etiqueta-contador-archivos">Archivos</span>
+                <span class="contador-valor" id="contador-archivos">0</span>
+            </span>
         </div>
 
         <a href="index.html" class="btn-volver-inicio trad"
@@ -751,6 +803,7 @@
                 <div class="visor-modal-titulo-wrap">
                     <div class="visor-modal-meta">
                         <span id="visor-badge-tipo" class="badge-tipo badge-pdf">&#128196; PDF</span>
+                        <span id="visor-fecha" class="visor-modal-fecha"></span>
                     </div>
                     <h2 id="visor-titulo" class="visor-modal-titulo">Vista previa</h2>
                 </div>
@@ -788,6 +841,7 @@
             {
                 tipo: "pdf",
                 archivo: "Archivos/Prueba1.pdf",
+                fecha: "2026-12-18",
                 titulo: {
                     es: "Prueba 1 - Documento de prueba",
                     en: "Test 1 - Sample Document",
@@ -800,12 +854,12 @@
         ];
 
         const TEXTOS_UI = {
-            es: { buscar: "Buscar por nombre...", vacio: "No se encontraron archivos con esa b\u00fasqueda.", pdf: "PDF", imagen: "Imagen", audio: "Audio" },
-            en: { buscar: "Search by name...", vacio: "No files found matching that search.", pdf: "PDF", imagen: "Image", audio: "Audio" },
-            fr: { buscar: "Rechercher par nom...", vacio: "Aucun fichier trouv\u00e9 avec cette recherche.", pdf: "PDF", imagen: "Image", audio: "Audio" },
-            pt: { buscar: "Buscar por nome...", vacio: "Nenhum arquivo encontrado com essa busca.", pdf: "PDF", imagen: "Imagem", audio: "\u00c1udio" },
-            nl: { buscar: "Zoek op naam...", vacio: "Geen bestanden gevonden met die zoekopdracht.", pdf: "PDF", imagen: "Afbeelding", audio: "Audio" },
-            da: { buscar: "S\u00f8g efter navn...", vacio: "Ingen filer fundet med den s\u00f8gning.", pdf: "PDF", imagen: "Billede", audio: "Lyd" }
+            es: { buscar: "Buscar por nombre...", vacio: "No se encontraron archivos con esa b\u00fasqueda.", pdf: "PDF", imagen: "Imagen", audio: "Audio", archivos: "Archivos" },
+            en: { buscar: "Search by name...", vacio: "No files found matching that search.", pdf: "PDF", imagen: "Image", audio: "Audio", archivos: "Files" },
+            fr: { buscar: "Rechercher par nom...", vacio: "Aucun fichier trouv\u00e9 avec cette recherche.", pdf: "PDF", imagen: "Image", audio: "Audio", archivos: "Fichiers" },
+            pt: { buscar: "Buscar por nome...", vacio: "Nenhum arquivo encontrado com essa busca.", pdf: "PDF", imagen: "Imagem", audio: "\u00c1udio", archivos: "Arquivos" },
+            nl: { buscar: "Zoek op naam...", vacio: "Geen bestanden gevonden met die zoekopdracht.", pdf: "PDF", imagen: "Afbeelding", audio: "Audio", archivos: "Bestanden" },
+            da: { buscar: "S\u00f8g efter navn...", vacio: "Ingen filer fundet med den s\u00f8gning.", pdf: "PDF", imagen: "Billede", audio: "Lyd", archivos: "Filer" }
         };
 
         const localesMapa = { es: 'es-ES', en: 'en-US', fr: 'fr-FR', pt: 'pt-PT', nl: 'nl-NL', da: 'da-DK' };
@@ -844,6 +898,34 @@
             document.getElementById('fecha-argentina').textContent = fechaCapitalizada;
             document.getElementById('hora-digital-argentina').textContent = horaStr;
             document.getElementById('huso-argentina').textContent = siglaTZ;
+        }
+
+        function actualizarContadorArchivos() {
+            const ui = TEXTOS_UI[idiomaActual] || TEXTOS_UI.es;
+            const etiquetaEl = document.getElementById('etiqueta-contador-archivos');
+            const valorEl = document.getElementById('contador-archivos');
+
+            if (etiquetaEl) etiquetaEl.textContent = ui.archivos;
+            if (valorEl) valorEl.textContent = String(archivosFiltradosActuales.length);
+        }
+
+        function formatearFechaSubida(fechaIso) {
+            if (!fechaIso) return '';
+            const partes = String(fechaIso).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!partes) return String(fechaIso);
+
+            const anio = Number(partes[1]);
+            const mes = Number(partes[2]) - 1;
+            const dia = Number(partes[3]);
+            const fechaUtc = new Date(Date.UTC(anio, mes, dia, 12, 0, 0));
+            const locale = localesMapa[idiomaActual] || 'es-ES';
+
+            return fechaUtc.toLocaleDateString(locale, {
+                timeZone: 'America/Argentina/Buenos_Aires',
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
         }
 
         function obtenerNombreArchivo(item) {
@@ -921,6 +1003,8 @@
                 return nombre.includes(textoBusqueda);
             });
 
+            actualizarContadorArchivos();
+
             if (archivosFiltradosActuales.length === 0) {
                 contenedor.innerHTML = `<div class="mensaje-vacio">${ui.vacio}</div>`;
                 return;
@@ -929,11 +1013,14 @@
             const filasHtml = archivosFiltradosActuales.map((item, idx) => {
                 const nombre = obtenerNombreArchivo(item);
                 const meta = obtenerMetaTipo(item.tipo, ui);
+                const fechaTexto = formatearFechaSubida(item.fecha);
+                const fechaHtml = fechaTexto ? `<span class="archivo-fecha">${fechaTexto}</span>` : '';
 
                 return `
                     <li class="archivo-fila" tabindex="0" role="button" onclick="abrirTarjeta(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirTarjeta(${idx});}">
                         <span class="badge-tipo ${meta.clase}">${meta.texto}</span>
                         <span class="archivo-titulo">${nombre}</span>
+                        ${fechaHtml}
                     </li>
                 `;
             }).join('');
@@ -953,11 +1040,14 @@
 
             const modal = document.getElementById('visor-modal');
             const badgeEl = document.getElementById('visor-badge-tipo');
+            const fechaEl = document.getElementById('visor-fecha');
             const tituloEl = document.getElementById('visor-titulo');
             const cuerpo = document.getElementById('visor-cuerpo');
 
             badgeEl.className = `badge-tipo ${meta.clase}`;
             badgeEl.textContent = meta.texto;
+
+            if (fechaEl) fechaEl.textContent = formatearFechaSubida(item.fecha);
 
             tituloEl.textContent = nombre;
 
@@ -1009,9 +1099,8 @@
                 if (texto) el.innerHTML = texto;
             });
 
-           		
-			const tituloEl = document.querySelector('.header-title');
-			if (tituloEl) document.title = tituloEl.textContent;
+            const tituloEl = document.querySelector('.header-title');
+            if (tituloEl) document.title = tituloEl.textContent;
 
             const ui = TEXTOS_UI[lang] || TEXTOS_UI.es;
             const buscador = document.getElementById('buscador-archivos');
@@ -1028,9 +1117,10 @@
 
         async function cargarCatalogo() {
             try {
-                const resp = await fetch('catalogo.json', { cache: 'no-store' });
+                const resp = await fetch('./catalogo.json', { cache: 'no-store' });
                 if (!resp.ok) throw new Error('No se encontr\u00f3 catalogo.json');
-                catalogoArchivos = await resp.json();
+                const data = await resp.json();
+                catalogoArchivos = Array.isArray(data) ? data : CATALOGO_EJEMPLO;
             } catch (err) {
                 catalogoArchivos = CATALOGO_EJEMPLO;
             }
