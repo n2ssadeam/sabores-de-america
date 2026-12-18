@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>El Atlas del Sabor</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 100%22><text x=%225%22 y=%22.9em%22 font-size=%2290%22>🌎</text></svg>">
+    <link rel="icon" type="image/x-icon" href="icono_redondo.ico">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
     <style>
         html {
@@ -335,7 +335,7 @@
             padding-bottom: 44px;
         }
 
-        /* BLOQUE FIJO EN EL BODY: FILTRO + VOLVER + TÍTULOS DE REGIONES */
+        /* BLOQUE FIJO EN EL BODY: FILTRO + CONTADORES + VOLVER + TÍTULOS DE REGIONES */
         .cabecera-fija-body {
             position: sticky;
             top: var(--header-height);
@@ -399,6 +399,50 @@
         .filtro-limpiar-btn:hover {
             color: var(--colibri-naranja);
             font-weight: bold;
+        }
+
+        .contadores-filtro {
+            grid-column: 2 / 4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .contador-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.92em;
+            font-weight: 600;
+            background-color: #ffffff;
+            border: 1.5px solid var(--colibri-esmeralda);
+            color: #1B4D3E;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            white-space: nowrap;
+        }
+
+        .contador-badge.territorios {
+            border-color: var(--colibri-turquesa);
+            color: #005b70;
+        }
+
+        .contador-valor {
+            font-family: 'Verdana', sans-serif;
+            font-weight: 700;
+            font-size: 0.95em;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background-color: #e0f2ec;
+            color: var(--colibri-esmeralda);
+        }
+
+        .contador-badge.territorios .contador-valor {
+            background-color: #e0f4f8;
+            color: var(--colibri-turquesa);
         }
 
         .volver-index-box {
@@ -485,9 +529,9 @@
             padding: 8px 5% 6px 5%;
             flex-shrink: 0;
         }
-        
+
         .titulos-fijos h2 {
-            color: #1F7FDD; font-size: 1.1em; border-bottom: 2px solid #1F7FDD; 
+            color: #1F7FDD; font-size: 1.1em; border-bottom: 2px solid #1F7FDD;
             padding: 10px; margin: 0;
             background-color: #b3e5fc;
             cursor: pointer;
@@ -498,10 +542,10 @@
             background-color: #1F7FDD;
             color: #ffffff;
         }
-        
-        .contenedor-seccion { 
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; 
-            padding: 10px 5% 44px 5%; 
+
+        .contenedor-seccion {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+            padding: 10px 5% 44px 5%;
             flex: 1;
             min-height: 0;
             align-items: start;
@@ -511,7 +555,7 @@
         .columna { position: relative; display: flex; flex-direction: column; }
 
         .lista-paises-wrapper { padding-top: 0; }
-        
+
         .lista-paises { list-style: none; padding: 0; margin: 0; }
         .lista-paises li { display: flex; align-items: center; margin-bottom: 10px; padding: 0 4px; }
 
@@ -553,11 +597,10 @@
         .lista-paises-sub {
             padding-left: 10px;
         }
-        
+
         .pais-link { text-decoration: none; color: #333; display: flex; align-items: center; font-size: 0.95em; transition: transform 0.2s; }
         .pais-link:hover { transform: scale(1.05); color: #1F7FDD; font-weight: bold; }
         .bandera { width: 36px; margin-right: 11px; border: 1px solid #ddd; flex-shrink: 0; }
-        
 
         #map-popup {
             position: absolute;
@@ -570,7 +613,7 @@
             width: 380px;
             overflow: hidden;
         }
-        
+
         .popup-header {
             background-color: #1F7FDD;
             color: #ffffff;
@@ -581,19 +624,19 @@
             align-items: center;
             user-select: none;
         }
-        
+
         .popup-title { font-weight: bold; font-size: 0.95em; }
-        
+
         .popup-close {
             background: none; border: none; color: #ffffff;
             font-size: 1.2em; font-weight: bold; cursor: pointer;
             padding: 0 5px; line-height: 1;
         }
         .popup-close:hover { color: #ffc107; }
-        
+
         .popup-body { position: relative; width: 100%; height: 290px; background-color: #b3e5fc; }
         #map-popup iframe { width: 100%; height: 100%; border: none; }
-        
+
         .drag-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: none; z-index: 10; }
 
         /* PIE DE PÁGINA FIJO */
@@ -654,9 +697,13 @@
                 gap: 10px;
             }
             .filtro-global-box,
+            .contadores-filtro,
             .volver-index-box {
                 grid-column: 1;
                 justify-self: stretch;
+            }
+            .contadores-filtro {
+                justify-content: center;
             }
             .btn-volver-index {
                 justify-content: center;
@@ -695,12 +742,12 @@
                     data-da="Smagsruten">La ruta del sabor</h1>
             </a>
             <p class="header-subtitle trad"
-               data-es="América recorrida a través de su cultura, historia, gastronomía, y turismo"
-               data-en="America explored through its culture, history, gastronomy, and tourism"
-               data-fr="L'Amérique parcourue à travers sa culture, son histoire, sa gastronomie et son tourisme"
-               data-pt="A América percorrida através de sua cultura, história, gastronomia e turismo"
-               data-nl="Amerika doorkruist via zijn cultuur, geschiedenis, gastronomie en toerisme"
-               data-da="Amerika udforsket gennem sin kultur, historie, gastronomi og turisme">América recorrida a través de su cultura, historia, gastronomía, y turismo</p>
+               data-es="Información de todas las regiones y países"
+               data-en="Information from all regions and countries"
+               data-fr="Informations de toutes les régions et pays"
+               data-pt="Informações de todas as regiões e países"
+               data-nl="Informatie uit alle regio's en landen"
+               data-da="Information fra alle regioner og lande">Información de todas las regiones y países</p>
         </div>
 
         <div class="header-right-column">
@@ -736,6 +783,28 @@
                 <input type="text" id="filtro-global-input" class="filtro-global-input" placeholder="Filtrar país o región..." oninput="filtrarTodo(this)" onfocus="mostrarDropdownSiAplica(this)">
                 <button type="button" id="filtro-limpiar-btn" class="filtro-limpiar-btn" onclick="limpiarFiltroGlobal(this)">×</button>
             </div>
+            <div class="contadores-filtro" id="contadores-filtro">
+                <span class="contador-badge paises">
+                    <span class="trad"
+                          data-es="Países"
+                          data-en="Countries"
+                          data-fr="Pays"
+                          data-pt="Países"
+                          data-nl="Landen"
+                          data-da="Lande">Países</span>
+                    <span class="contador-valor" id="contador-paises">0</span>
+                </span>
+                <span class="contador-badge territorios">
+                    <span class="trad"
+                          data-es="Territorios"
+                          data-en="Territories"
+                          data-fr="Territoires"
+                          data-pt="Territórios"
+                          data-nl="Gebieden"
+                          data-da="Territorier">Territorios</span>
+                    <span class="contador-valor" id="contador-territorios">0</span>
+                </span>
+            </div>
             <div class="volver-index-box">
                 <a href="index.html" class="btn-volver-index trad"
                    data-es="← Volver al inicio"
@@ -749,10 +818,10 @@
         </div>
 
         <div class="titulos-fijos">
-            <h2 class="trad" data-es="América del Norte" data-en="North America" data-fr="Amérique du Nord" data-pt="América do Norte" data-nl="Noord-Amerika" data-da="Nordamerika" data-map="45.0000,-100.0000" data-zoom="3" onclick="abrirMapaRegion(event)">América del Norte</h2>
-            <h2 class="trad" data-es="América Central" data-en="Central America" data-fr="Amérique centrale" data-pt="América Central" data-nl="Centraal-Amerika" data-da="Mellemamerika" data-map="12.7690,-85.6024" data-zoom="4" onclick="abrirMapaRegion(event)">América Central</h2>
-            <h2 class="trad" data-es="Caribe" data-en="Caribbean" data-fr="Caraïbes" data-pt="Caribe" data-nl="Caraïben" data-da="Caribien" data-map="18.2208,-66.5901" data-zoom="4" onclick="abrirMapaRegion(event)">Caribe</h2>
-            <h2 class="trad" data-es="América del Sur" data-en="South America" data-fr="Amérique du Sul" data-pt="América do Sul" data-nl="Zuid-Amerika" data-da="Sydamerika" data-map="-14.2350,-51.9253" data-zoom="3" onclick="abrirMapaRegion(event)">América del Sur</h2>
+            <h2 class="trad" data-es="América del Norte" data-en="North America" data-fr="Amérique du Nord" data-pt="América do Norte" data-nl="Noord-Amerika" data-da="Nordamerika" data-map="45.0000,-100.0000" data-zoom="3" oncontextmenu="abrirMapaRegion(event)">América del Norte</h2>
+            <h2 class="trad" data-es="América Central" data-en="Central America" data-fr="Amérique centrale" data-pt="América Central" data-nl="Centraal-Amerika" data-da="Mellemamerika" data-map="12.7690,-85.6024" data-zoom="4" oncontextmenu="abrirMapaRegion(event)">América Central</h2>
+            <h2 class="trad" data-es="Caribe" data-en="Caribbean" data-fr="Caraïbes" data-pt="Caribe" data-nl="Caraïben" data-da="Caribien" data-map="18.2208,-66.5901" data-zoom="4" oncontextmenu="abrirMapaRegion(event)">Caribe</h2>
+            <h2 class="trad" data-es="América del Sur" data-en="South America" data-fr="Amérique du Sud" data-pt="América do Sul" data-nl="Zuid-Amerika" data-da="Sydamerika" data-map="-14.2350,-51.9253" data-zoom="3" oncontextmenu="abrirMapaRegion(event)">América del Sur</h2>
         </div>
     </div>
 
@@ -760,130 +829,130 @@
         <div class="columna">
             <div class="lista-paises-wrapper">
             <ul class="lista-paises">
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mx.svg" class="bandera"> <span class="trad" data-es="Archipiélago de las Tres Marías" data-en="Las Tres Marías Islands" data-fr="Îles Marías" data-pt="Ilhas Três Marias" data-nl="Tres Marías-eilanden" data-da="Tres Marías-øerne" data-map="21.4167,-106.5833" data-zoom="9">Archipiélago de las Tres Marías</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mx.svg" class="bandera"> <span class="trad" data-es="Archipiélago de Revillagigedo" data-en="Revillagigedo Archipelago" data-fr="Archipel de Revillagigedo" data-pt="Arquipélago de Revillagigedo" data-nl="Revillagigedo-archipel" data-da="Revillagigedo-øerne" data-map="18.7900,-112.0700" data-zoom="8">Archipiélago de Revillagigedo</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bm.svg" class="bandera"> <span class="trad" data-es="Bermudas" data-en="Bermuda" data-fr="Bermudes" data-pt="Bermudas" data-nl="Bermuda" data-da="Bermuda" data-map="32.3192,-64.7671" data-zoom="10">Bermudas</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ca.svg" class="bandera"> <span class="trad" data-es="Canadá" data-en="Canada" data-fr="Canada" data-pt="Canadá" data-nl="Canada" data-da="Canada" data-map="56.1304,-106.3468" data-zoom="4">Canadá</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cp.svg" class="bandera"> <span class="trad" data-es="Isla Clipperton" data-en="Clipperton Island" data-fr="Île Clipperton" data-pt="Ilha de Clipperton" data-nl="Clipperton" data-da="Clippertonøen" data-map="10.3000,-109.2167" data-zoom="11">Isla Clipperton</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mx.svg" class="bandera"> <span class="trad" data-es="Isla de Guadalupe" data-en="Guadalupe Island" data-fr="Île Guadalupe" data-pt="Ilha de Guadalupe" data-nl="Guadalupe-eiland" data-da="Guadalupeøen" data-map="29.0333,-118.2833" data-zoom="9">Isla de Guadalupe</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/us.svg" class="bandera"> <span class="trad" data-es="Estados Unidos" data-en="United States" data-fr="États-Unis" data-pt="Estados Unidos" data-nl="Verenigde Staten" data-da="USA" data-map="39.8283,-98.5795" data-zoom="4">Estados Unidos</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gl.svg" class="bandera"> <span class="trad" data-es="Groenlandia" data-en="Greenland" data-fr="Groenland" data-pt="Groenlândia" data-nl="Groenland" data-da="Grønland" data-map="71.7069,-42.6043" data-zoom="4">Groenlandia</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/us.svg" class="bandera"> <span class="trad" data-es="Islas Aleutianas" data-en="Aleutian Islands" data-fr="Îles Aléoutiennes" data-pt="Ilhas Aleutas" data-nl="Aleoeten" data-da="Aleuterne" data-map="52.0000,-174.0000" data-zoom="5">Islas Aleutianas</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mx.svg" class="bandera"> <span class="trad" data-es="México" data-en="Mexico" data-fr="Mexique" data-pt="México" data-nl="Mexico" data-da="Mexico" data-map="23.6345,-102.5528" data-zoom="5">México</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pm.svg" class="bandera"> <span class="trad" data-es="San Pedro y Miquelón" data-en="Saint Pierre and Miquelon" data-fr="Saint-Pierre-et-Miquelon" data-pt="São Pedro e Miquelon" data-nl="Saint-Pierre en Miquelon" data-da="Saint-Pierre og Miquelon" data-map="46.9419,-56.2711" data-zoom="9">San Pedro y Miquelón</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mx.svg" class="bandera"> <span class="trad" data-es="Archipiélago de las Tres Marías (México)" data-en="Las Tres Marías Islands (Mexico)" data-fr="Îles Marías (Mexique)" data-pt="Ilhas Três Marias (México)" data-nl="Tres Marías-eilanden (Mexico)" data-da="Tres Marías-øerne (Mexico)" data-map="21.4167,-106.5833" data-zoom="9">Archipiélago de las Tres Marías (México)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mx.svg" class="bandera"> <span class="trad" data-es="Archipiélago de Revillagigedo (México)" data-en="Revillagigedo Archipelago (Mexico)" data-fr="Archipel de Revillagigedo (Mexique)" data-pt="Arquipélago de Revillagigedo (México)" data-nl="Revillagigedo-archipel (Mexico)" data-da="Revillagigedo-øerne (Mexico)" data-map="18.7900,-112.0700" data-zoom="8">Archipiélago de Revillagigedo (México)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bm.svg" class="bandera"> <span class="trad" data-es="Bermudas (Reino Unido)" data-en="Bermuda (United Kingdom)" data-fr="Bermudes (Royaume-Uni)" data-pt="Bermudas (Reino Unido)" data-nl="Bermuda (Verenigd Koninkrijk)" data-da="Bermuda (Storbritannien)" data-map="32.3192,-64.7671" data-zoom="10">Bermudas (Reino Unido)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ca.svg" class="bandera"> <span class="trad" data-es="Canadá" data-en="Canada" data-fr="Canada" data-pt="Canadá" data-nl="Canada" data-da="Canada" data-map="56.1304,-106.3468" data-zoom="4">Canadá</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cp.svg" class="bandera"> <span class="trad" data-es="Isla Clipperton (Francia)" data-en="Clipperton Island (France)" data-fr="Île Clipperton (France)" data-pt="Ilha de Clipperton (França)" data-nl="Clipperton (Frankrijk)" data-da="Clippertonøen (Frankrig)" data-map="10.3000,-109.2167" data-zoom="11">Isla Clipperton (Francia)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mx.svg" class="bandera"> <span class="trad" data-es="Isla de Guadalupe (México)" data-en="Guadalupe Island (Mexico)" data-fr="Île Guadalupe (Mexique)" data-pt="Ilha de Guadalupe (México)" data-nl="Guadalupe-eiland (Mexico)" data-da="Guadalupeøen (Mexico)" data-map="29.0333,-118.2833" data-zoom="9">Isla de Guadalupe (México)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/us.svg" class="bandera"> <span class="trad" data-es="Estados Unidos" data-en="United States" data-fr="États-Unis" data-pt="Estados Unidos" data-nl="Verenigde Staten" data-da="USA" data-map="39.8283,-98.5795" data-zoom="4">Estados Unidos</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gl.svg" class="bandera"> <span class="trad" data-es="Groenlandia (Dinamarca)" data-en="Greenland (Denmark)" data-fr="Groenland (Danemark)" data-pt="Groenlândia (Dinamarca)" data-nl="Groenland (Denemarken)" data-da="Grønland (Danmark)" data-map="71.7069,-42.6043" data-zoom="4">Groenlandia (Dinamarca)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/us.svg" class="bandera"> <span class="trad" data-es="Islas Aleutianas (Estados Unidos)" data-en="Aleutian Islands (United States)" data-fr="Îles Aléoutiennes (États-Unis)" data-pt="Ilhas Aleutas (Estados Unidos)" data-nl="Aleoeten (Verenigde Staten)" data-da="Aleuterne (USA)" data-map="52.0000,-174.0000" data-zoom="5">Islas Aleutianas (Estados Unidos)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mx.svg" class="bandera"> <span class="trad" data-es="México" data-en="Mexico" data-fr="Mexique" data-pt="México" data-nl="Mexico" data-da="Mexico" data-map="23.6345,-102.5528" data-zoom="5">México</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pm.svg" class="bandera"> <span class="trad" data-es="San Pedro y Miquelón (Francia)" data-en="Saint Pierre and Miquelon (France)" data-fr="Saint-Pierre-et-Miquelon (France)" data-pt="São Pedro e Miquelon (França)" data-nl="Saint-Pierre en Miquelon (Frankrijk)" data-da="Saint-Pierre og Miquelon (Frankrig)" data-map="46.9419,-56.2711" data-zoom="9">San Pedro y Miquelón (Francia)</span></a></li>
             </ul>
             </div>
         </div>
         <div class="columna">
             <div class="lista-paises-wrapper">
             <ul class="lista-paises">
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pa.svg" class="bandera"> <span class="trad" data-es="Archipiélago de las Perlas" data-en="Pearl Islands" data-fr="Archipel des Perles" data-pt="Arquipélago das Pérolas" data-nl="Pareleilanden" data-da="Perleøerne" data-map="8.3909,-79.0260" data-zoom="8">Archipiélago de las Perlas</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bz.svg" class="bandera"> <span class="trad" data-es="Belice" data-en="Belize" data-fr="Belize" data-pt="Belize" data-nl="Belize" data-da="Belize" data-map="17.1899,-88.4976" data-zoom="7">Belice</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/hn.svg" class="bandera"> <span class="trad" data-es="Cayos Cochinos" data-en="Hog Cay" data-fr="Cayos Cochinos" data-pt="Cayos Cochinos" data-nl="Cayos Cochinos" data-da="Cayos Cochinos" data-map="15.9736,-86.4739" data-zoom="10">Cayos Cochinos</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cr.svg" class="bandera"> <span class="trad" data-es="Costa Rica" data-en="Costa Rica" data-fr="Costa Rica" data-pt="Costa Rica" data-nl="Costa Rica" data-da="Costa Rica" data-map="9.7489,-83.7534" data-zoom="7">Costa Rica</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/sv.svg" class="bandera"> <span class="trad" data-es="El Salvador" data-en="El Salvador" data-fr="Salvador" data-pt="El Salvador" data-nl="El Salvador" data-da="El Salvador" data-map="13.7942,-88.8965" data-zoom="8">El Salvador</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gt.svg" class="bandera"> <span class="trad" data-es="Guatemala" data-en="Guatemala" data-fr="Guatemala" data-pt="Guatemala" data-nl="Guatemala" data-da="Guatemala" data-map="15.7835,-90.2308" data-zoom="7">Guatemala</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/hn.svg" class="bandera"> <span class="trad" data-es="Honduras" data-en="Honduras" data-fr="Honduras" data-pt="Honduras" data-nl="Honduras" data-da="Honduras" data-map="15.2000,-86.2419" data-zoom="7">Honduras</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pa.svg" class="bandera"> <span class="trad" data-es="Isla de Coiba" data-en="Coiba Island" data-fr="Île Coiba" data-pt="Ilha de Coiba" data-nl="Coiba" data-da="Coibaøen" data-map="7.4333,-81.7333" data-zoom="9">Isla de Coiba</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cr.svg" class="bandera"> <span class="trad" data-es="Isla del Coco" data-en="Cocos Island" data-fr="Île Cocos" data-pt="Ilha do Coco" data-nl="Cocoseiland" data-da="Cocosøen" data-map="5.5180,-87.0697" data-zoom="10">Isla del Coco</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ni.svg" class="bandera"> <span class="trad" data-es="Isla Ometepe" data-en="Ometepe Island" data-fr="Île d'Ometepe" data-pt="Ilha de Ometepe" data-nl="Ometepe" data-da="Ometepe" data-map="11.5000,-85.5833" data-zoom="10">Isla Ometepe</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ni.svg" class="bandera"> <span class="trad" data-es="Nicaragua" data-en="Nicaragua" data-fr="Nicaragua" data-pt="Nicaragua" data-nl="Nicaragua" data-da="Nicaragua" data-map="12.8654,-85.2072" data-zoom="7">Nicaragua</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pa.svg" class="bandera"> <span class="trad" data-es="Panamá" data-en="Panama" data-fr="Panama" data-pt="Panamá" data-nl="Panama" data-da="Panama" data-map="8.5380,-80.7821" data-zoom="7">Panamá</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/co.svg" class="bandera"> <span class="trad" data-es="Urabá chocoano" data-en="Chocó Urabá" data-fr="Urabá du Chocó" data-pt="Urabá Chocoano" data-nl="Chocó Urabá" data-da="Chocó Urabá" data-map="7.8833,-76.6333" data-zoom="8">Urabá chocoano</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pa.svg" class="bandera"> <span class="trad" data-es="Archipiélago de las Perlas (Panamá)" data-en="Pearl Islands (Panama)" data-fr="Archipel des Perles (Panama)" data-pt="Arquipélago das Pérolas (Panamá)" data-nl="Pareleilanden (Panama)" data-da="Perleøerne (Panama)" data-map="8.3909,-79.0260" data-zoom="8">Archipiélago de las Perlas (Panamá)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bz.svg" class="bandera"> <span class="trad" data-es="Belice" data-en="Belize" data-fr="Belize" data-pt="Belize" data-nl="Belize" data-da="Belize" data-map="17.1899,-88.4976" data-zoom="7">Belice</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/hn.svg" class="bandera"> <span class="trad" data-es="Cayos Cochinos (Honduras)" data-en="Hog Cay (Honduras)" data-fr="Cayos Cochinos (Honduras)" data-pt="Cayos Cochinos (Honduras)" data-nl="Cayos Cochinos (Honduras)" data-da="Cayos Cochinos (Honduras)" data-map="15.9736,-86.4739" data-zoom="10">Cayos Cochinos (Honduras)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cr.svg" class="bandera"> <span class="trad" data-es="Costa Rica" data-en="Costa Rica" data-fr="Costa Rica" data-pt="Costa Rica" data-nl="Costa Rica" data-da="Costa Rica" data-map="9.7489,-83.7534" data-zoom="7">Costa Rica</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/sv.svg" class="bandera"> <span class="trad" data-es="El Salvador" data-en="El Salvador" data-fr="Salvador" data-pt="El Salvador" data-nl="El Salvador" data-da="El Salvador" data-map="13.7942,-88.8965" data-zoom="8">El Salvador</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gt.svg" class="bandera"> <span class="trad" data-es="Guatemala" data-en="Guatemala" data-fr="Guatemala" data-pt="Guatemala" data-nl="Guatemala" data-da="Guatemala" data-map="15.7835,-90.2308" data-zoom="7">Guatemala</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/hn.svg" class="bandera"> <span class="trad" data-es="Honduras" data-en="Honduras" data-fr="Honduras" data-pt="Honduras" data-nl="Honduras" data-da="Honduras" data-map="15.2000,-86.2419" data-zoom="7">Honduras</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pa.svg" class="bandera"> <span class="trad" data-es="Isla de Coiba (Panamá)" data-en="Coiba Island (Panama)" data-fr="Île Coiba (Panama)" data-pt="Ilha de Coiba (Panamá)" data-nl="Coiba (Panama)" data-da="Coibaøen (Panama)" data-map="7.4333,-81.7333" data-zoom="9">Isla de Coiba (Panamá)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cr.svg" class="bandera"> <span class="trad" data-es="Isla del Coco (Costa Rica)" data-en="Cocos Island (Costa Rica)" data-fr="Île Cocos (Costa Rica)" data-pt="Ilha do Coco (Costa Rica)" data-nl="Cocoseiland (Costa Rica)" data-da="Cocosøen (Costa Rica)" data-map="5.5180,-87.0697" data-zoom="10">Isla del Coco (Costa Rica)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ni.svg" class="bandera"> <span class="trad" data-es="Isla Ometepe (Nicaragua)" data-en="Ometepe Island (Nicaragua)" data-fr="Île d'Ometepe (Nicaragua)" data-pt="Ilha de Ometepe (Nicarágua)" data-nl="Ometepe (Nicaragua)" data-da="Ometepe (Nicaragua)" data-map="11.5000,-85.5833" data-zoom="10">Isla Ometepe (Nicaragua)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ni.svg" class="bandera"> <span class="trad" data-es="Nicaragua" data-en="Nicaragua" data-fr="Nicaragua" data-pt="Nicarágua" data-nl="Nicaragua" data-da="Nicaragua" data-map="12.8654,-85.2072" data-zoom="7">Nicaragua</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pa.svg" class="bandera"> <span class="trad" data-es="Panamá" data-en="Panama" data-fr="Panama" data-pt="Panamá" data-nl="Panama" data-da="Panama" data-map="8.5380,-80.7821" data-zoom="7">Panamá</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/co.svg" class="bandera"> <span class="trad" data-es="Urabá chocoano (Colombia)" data-en="Chocó Urabá (Colombia)" data-fr="Urabá du Chocó (Colombie)" data-pt="Urabá Chocoano (Colômbia)" data-nl="Chocó Urabá (Colombia)" data-da="Chocó Urabá (Colombia)" data-map="7.8833,-76.6333" data-zoom="8">Urabá chocoano (Colombia)</span></a></li>
             </ul>
             </div>
         </div>
         <div class="columna">
             <div class="lista-paises-wrapper">
-                <div class="subtitulo-caribe trad" data-es="Antillas Mayores" data-en="Greater Antilles" data-fr="Grandes Antilles" data-pt="Grandes Antilhas" data-nl="Grote Antillen" data-da="Store Antiller" data-map="19.5000,-72.5000" data-zoom="5" onclick="abrirMapaRegion(event)">Antillas Mayores</div>
+                <div class="subtitulo-caribe trad" data-es="Antillas Mayores" data-en="Greater Antilles" data-fr="Grandes Antilles" data-pt="Grandes Antilhas" data-nl="Grote Antillen" data-da="Store Antiller" data-map="19.5000,-72.5000" data-zoom="5" oncontextmenu="abrirMapaRegion(event)">Antillas Mayores</div>
                 <ul class="lista-paises">
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cu.svg" class="bandera"> <span class="trad" data-es="Cuba" data-en="Cuba" data-fr="Cuba" data-pt="Cuba" data-nl="Cuba" data-da="Cuba" data-map="21.5218,-77.7812" data-zoom="6">Cuba</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ht.svg" class="bandera"> <span class="trad" data-es="Haití" data-en="Haiti" data-fr="Haïti" data-pt="Haiti" data-nl="Haïti" data-da="Haiti" data-map="18.9712,-72.2852" data-zoom="8">Haití</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cu.svg" class="bandera"> <span class="trad" data-es="Isla de la Juventud" data-en="Isle of Youth" data-fr="Île de la Jeunesse" data-pt="Ilha da Juventude" data-nl="Isla de la Juventud" data-da="Isla de la Juventud" data-map="21.7073,-82.8221" data-zoom="8">Isla de la Juventud</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pr.svg" class="bandera"> <span class="trad" data-es="Islas Vírgenes Españolas" data-en="Spanish Virgin Islands" data-fr="Îles Vierges espagnoles" data-pt="Ilhas Virgens Espanholas" data-nl="Spaanse Maagdeneilanden" data-da="Spanske Jomfruøer" data-map="18.1486,-65.4401" data-zoom="10">Islas Vírgenes Españolas</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/jm.svg" class="bandera"> <span class="trad" data-es="Jamaica" data-en="Jamaica" data-fr="Jamaica" data-pt="Jamaica" data-nl="Jamaica" data-da="Jamaica" data-map="18.1096,-77.2975" data-zoom="8">Jamaica</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pr.svg" class="bandera"> <span class="trad" data-es="Puerto Rico" data-en="Puerto Rico" data-fr="Porto Rico" data-pt="Porto Rico" data-nl="Puerto Rico" data-da="Puerto Rico" data-map="18.2208,-66.5901" data-zoom="8">Puerto Rico</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/do.svg" class="bandera"> <span class="trad" data-es="República Dominicana" data-en="Dominican Republic" data-fr="République dominicaine" data-pt="República Dominicana" data-nl="Dominicaanse Republiek" data-da="Den Dominikanske Republik" data-map="18.7357,-70.1627" data-zoom="7">República Dominicana</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cu.svg" class="bandera"> <span class="trad" data-es="Cuba" data-en="Cuba" data-fr="Cuba" data-pt="Cuba" data-nl="Cuba" data-da="Cuba" data-map="21.5218,-77.7812" data-zoom="6">Cuba</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ht.svg" class="bandera"> <span class="trad" data-es="Haití" data-en="Haiti" data-fr="Haïti" data-pt="Haiti" data-nl="Haïti" data-da="Haiti" data-map="18.9712,-72.2852" data-zoom="8">Haití</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cu.svg" class="bandera"> <span class="trad" data-es="Isla de la Juventud (Cuba)" data-en="Isle of Youth (Cuba)" data-fr="Île de la Jeunesse (Cuba)" data-pt="Ilha da Juventude (Cuba)" data-nl="Isla de la Juventud (Cuba)" data-da="Isla de la Juventud (Cuba)" data-map="21.7073,-82.8221" data-zoom="8">Isla de la Juventud (Cuba)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pr.svg" class="bandera"> <span class="trad" data-es="Islas Vírgenes Españolas (EE. UU. / Puerto Rico)" data-en="Spanish Virgin Islands (U.S. / Puerto Rico)" data-fr="Îles Vierges espagnoles (É.-U. / Porto Rico)" data-pt="Ilhas Virgens Espanholas (EUA / Porto Rico)" data-nl="Spaanse Maagdeneilanden (VS / Puerto Rico)" data-da="Spanske Jomfruøer (USA / Puerto Rico)" data-map="18.1486,-65.4401" data-zoom="10">Islas Vírgenes Españolas (EE. UU. / Puerto Rico)</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/jm.svg" class="bandera"> <span class="trad" data-es="Jamaica" data-en="Jamaica" data-fr="Jamaïque" data-pt="Jamaica" data-nl="Jamaica" data-da="Jamaica" data-map="18.1096,-77.2975" data-zoom="8">Jamaica</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pr.svg" class="bandera"> <span class="trad" data-es="Puerto Rico (Estados Unidos)" data-en="Puerto Rico (United States)" data-fr="Porto Rico (États-Unis)" data-pt="Porto Rico (Estados Unidos)" data-nl="Puerto Rico (Verenigde Staten)" data-da="Puerto Rico (USA)" data-map="18.2208,-66.5901" data-zoom="8">Puerto Rico (Estados Unidos)</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/do.svg" class="bandera"> <span class="trad" data-es="República Dominicana" data-en="Dominican Republic" data-fr="République dominicaine" data-pt="República Dominicana" data-nl="Dominicaanse Republiek" data-da="Den Dominikanske Republik" data-map="18.7357,-70.1627" data-zoom="7">República Dominicana</span></a></li>
                 </ul>
 
-                <div class="subtitulo-caribe trad" data-es="Antillas Menores" data-en="Lesser Antilles" data-fr="Petites Antilles" data-pt="Pequenas Antilhas" data-nl="Kleine Antillen" data-da="Små Antiller" data-map="15.0000,-61.5000" data-zoom="6" onclick="abrirMapaRegion(event)">Antillas Menores</div>
+                <div class="subtitulo-caribe trad" data-es="Antillas Menores" data-en="Lesser Antilles" data-fr="Petites Antilles" data-pt="Pequenas Antilhas" data-nl="Kleine Antillen" data-da="Små Antiller" data-map="15.0000,-61.5000" data-zoom="6" oncontextmenu="abrirMapaRegion(event)">Antillas Menores</div>
 
-                <div class="subtitulo-caribe-nivel2 trad" data-es="Islas de Sotavento" data-en="Leeward Islands" data-fr="Îles Sous-le-Vent" data-pt="Ilhas de Sotavento" data-nl="Bovenwindse Eilanden (Sotavento)" data-da="Læøerne" data-map="17.3500,-62.7500" data-zoom="7" onclick="abrirMapaRegion(event)">Islas de Sotavento</div>
+                <div class="subtitulo-caribe-nivel2 trad" data-es="Islas de Sotavento" data-en="Leeward Islands" data-fr="Îles Sous-le-Vent" data-pt="Ilhas de Sotavento" data-nl="Bovenwindse Eilanden (Sotavento)" data-da="Læøerne" data-map="17.3500,-62.7500" data-zoom="7" oncontextmenu="abrirMapaRegion(event)">Islas de Sotavento</div>
                 <ul class="lista-paises lista-paises-sub">
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ai.svg" class="bandera"> <span class="trad" data-es="Anguila" data-en="Anguilla" data-fr="Anguilla" data-pt="Anguila" data-nl="Anguilla" data-da="Anguilla" data-map="18.2206,-63.0686" data-zoom="10">Anguila</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ag.svg" class="bandera"> <span class="trad" data-es="Antigua y Barbuda" data-en="Antigua and Barbuda" data-fr="Antigua-et-Barbuda" data-pt="Antigua e Barbuda" data-nl="Antigua en Barbuda" data-da="Antigua og Barbuda" data-map="17.0608,-61.7964" data-zoom="9">Antigua y Barbuda</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gp.svg" class="bandera"> <span class="trad" data-es="Guadalupe" data-en="Guadeloupe" data-fr="Guadeloupe" data-pt="Guadalupe" data-nl="Guadeloupe" data-da="Guadeloupe" data-map="16.2650,-61.5510" data-zoom="9">Guadalupe</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/vg.svg" class="bandera"> <span class="trad" data-es="Islas Vírgenes Británicas" data-en="British Virgin Islands" data-fr="Îles Vierges britanniques" data-pt="Ilhas Virgens Britânicas" data-nl="Britse Maagdeneilanden" data-da="De Britiske Jomfruøer" data-map="18.4207,-64.6400" data-zoom="9">Islas Vírgenes Británicas</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/vi.svg" class="bandera"> <span class="trad" data-es="Islas Vírgenes de EE. UU." data-en="U.S. Virgin Islands" data-fr="Îles Vierges des États-Unis" data-pt="Ilhas Virgens dos EUA" data-nl="Amerikaanse Maagdeneilanden" data-da="De Amerikanske Jomfruøer" data-map="18.3358,-64.8963" data-zoom="9">Islas Vírgenes de EE. UU.</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mq.svg" class="bandera"> <span class="trad" data-es="Martinica" data-en="Martinique" data-fr="Martinique" data-pt="Martinica" data-nl="Martinique" data-da="Martinique" data-map="14.6415,-61.0242" data-zoom="9">Martinica</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ms.svg" class="bandera"> <span class="trad" data-es="Montserrat" data-en="Montserrat" data-fr="Montserrat" data-pt="Montserrat" data-nl="Montserrat" data-da="Montserrat" data-map="16.7425,-62.1874" data-zoom="10">Montserrat</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bq.svg" class="bandera"> <span class="trad" data-es="Saba" data-en="Saba" data-fr="Saba" data-pt="Saba" data-nl="Saba" data-da="Saba" data-map="17.6355,-63.2327" data-zoom="11">Saba</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bl.svg" class="bandera"> <span class="trad" data-es="San Bartolomé" data-en="Saint Barthelemy" data-fr="Saint-Barthélemy" data-pt="São Bartolomeu" data-nl="Saint-Barthélemy" data-da="Saint-Barthélemy" data-map="17.9000,-62.8333" data-zoom="11">San Bartolomé</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/kn.svg" class="bandera"> <span class="trad" data-es="San Cristóbal y Nieves" data-en="Saint Kitts and Nevis" data-fr="Saint-Christophe-et-Niévès" data-pt="São Cristóvão e Névis" data-nl="Saint Kitts en Nevis" data-da="Saint Kitts og Nevis" data-map="17.3578,-62.7830" data-zoom="9">San Cristóbal y Nieves</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bq.svg" class="bandera"> <span class="trad" data-es="San Eustaquio" data-en="Sint Eustatius" data-fr="Saint-Eustache" data-pt="Santo Eustáquio" data-nl="Sint Eustatius" data-da="Sint Eustatius" data-map="17.4890,-62.9736" data-zoom="11">San Eustaquio</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/fr.svg" class="bandera"> <span class="trad" data-es="San Martín (Francia)" data-en="Saint Martin (France)" data-fr="Saint-Martin (France)" data-pt="São Martinho (França)" data-nl="Saint-Martin (Frankrijk)" data-da="Saint-Martin (Frankrig)" data-map="18.0708,-63.0501" data-zoom="10">San Martín (Francia)</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/sx.svg" class="bandera"> <span class="trad" data-es="Sint Maarten" data-en="Sint Maarten" data-fr="Saint-Martin (Pays-Bas)" data-pt="Sint Maarten" data-nl="Sint Maarten" data-da="Sint Maarten" data-map="18.0425,-63.0548" data-zoom="10">Sint Maarten</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ai.svg" class="bandera"> <span class="trad" data-es="Anguila (Reino Unido)" data-en="Anguilla (United Kingdom)" data-fr="Anguilla (Royaume-Uni)" data-pt="Anguila (Reino Unido)" data-nl="Anguilla (Verenigd Koninkrijk)" data-da="Anguilla (Storbritannien)" data-map="18.2206,-63.0686" data-zoom="10">Anguila (Reino Unido)</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ag.svg" class="bandera"> <span class="trad" data-es="Antigua y Barbuda" data-en="Antigua and Barbuda" data-fr="Antigua-et-Barbuda" data-pt="Antigua e Barbuda" data-nl="Antigua en Barbuda" data-da="Antigua og Barbuda" data-map="17.0608,-61.7964" data-zoom="9">Antigua y Barbuda</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gp.svg" class="bandera"> <span class="trad" data-es="Guadalupe (Francia)" data-en="Guadeloupe (France)" data-fr="Guadeloupe (France)" data-pt="Guadalupe (França)" data-nl="Guadeloupe (Frankrijk)" data-da="Guadeloupe (Frankrig)" data-map="16.2650,-61.5510" data-zoom="9">Guadalupe (Francia)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/vg.svg" class="bandera"> <span class="trad" data-es="Islas Vírgenes Británicas (Reino Unido)" data-en="British Virgin Islands (United Kingdom)" data-fr="Îles Vierges britanniques (Royaume-Uni)" data-pt="Ilhas Virgens Britânicas (Reino Unido)" data-nl="Britse Maagdeneilanden (Verenigd Koninkrijk)" data-da="De Britiske Jomfruøer (Storbritannien)" data-map="18.4207,-64.6400" data-zoom="9">Islas Vírgenes Británicas (Reino Unido)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/vi.svg" class="bandera"> <span class="trad" data-es="Islas Vírgenes de EE. UU. (Estados Unidos)" data-en="U.S. Virgin Islands (United States)" data-fr="Îles Vierges des États-Unis (États-Unis)" data-pt="Ilhas Virgens dos EUA (Estados Unidos)" data-nl="Amerikaanse Maagdeneilanden (Verenigde Staten)" data-da="De Amerikanske Jomfruøer (USA)" data-map="18.3358,-64.8963" data-zoom="9">Islas Vírgenes de EE. UU. (Estados Unidos)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/mq.svg" class="bandera"> <span class="trad" data-es="Martinica (Francia)" data-en="Martinique (France)" data-fr="Martinique (France)" data-pt="Martinica (França)" data-nl="Martinique (Frankrijk)" data-da="Martinique (Frankrig)" data-map="14.6415,-61.0242" data-zoom="9">Martinica (Francia)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ms.svg" class="bandera"> <span class="trad" data-es="Montserrat (Reino Unido)" data-en="Montserrat (United Kingdom)" data-fr="Montserrat (Royaume-Uni)" data-pt="Montserrat (Reino Unido)" data-nl="Montserrat (Verenigd Koninkrijk)" data-da="Montserrat (Storbritannien)" data-map="16.7425,-62.1874" data-zoom="10">Montserrat (Reino Unido)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bq.svg" class="bandera"> <span class="trad" data-es="Saba (Países Bajos)" data-en="Saba (Netherlands)" data-fr="Saba (Pays-Bas)" data-pt="Saba (Países Baixos)" data-nl="Saba (Nederland)" data-da="Saba (Nederlandene)" data-map="17.6355,-63.2327" data-zoom="11">Saba (Países Bajos)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bl.svg" class="bandera"> <span class="trad" data-es="San Bartolomé (Francia)" data-en="Saint Barthelemy (France)" data-fr="Saint-Barthélemy (France)" data-pt="São Bartolomeu (França)" data-nl="Saint-Barthélemy (Frankrijk)" data-da="Saint-Barthélemy (Frankrig)" data-map="17.9000,-62.8333" data-zoom="11">San Bartolomé (Francia)</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/kn.svg" class="bandera"> <span class="trad" data-es="San Cristóbal y Nieves" data-en="Saint Kitts and Nevis" data-fr="Saint-Christophe-et-Niévès" data-pt="São Cristóvão e Névis" data-nl="Saint Kitts en Nevis" data-da="Saint Kitts og Nevis" data-map="17.3578,-62.7830" data-zoom="9">San Cristóbal y Nieves</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bq.svg" class="bandera"> <span class="trad" data-es="San Eustaquio (Países Bajos)" data-en="Sint Eustatius (Netherlands)" data-fr="Saint-Eustache (Pays-Bas)" data-pt="Santo Eustáquio (Países Baixos)" data-nl="Sint Eustatius (Nederland)" data-da="Sint Eustatius (Nederlandene)" data-map="17.4890,-62.9736" data-zoom="11">San Eustaquio (Países Bajos)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/fr.svg" class="bandera"> <span class="trad" data-es="San Martín (Francia)" data-en="Saint Martin (France)" data-fr="Saint-Martin (France)" data-pt="São Martinho (França)" data-nl="Saint-Martin (Frankrijk)" data-da="Saint-Martin (Frankrig)" data-map="18.0708,-63.0501" data-zoom="10">San Martín (Francia)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/sx.svg" class="bandera"> <span class="trad" data-es="Sint Maarten (Países Bajos)" data-en="Sint Maarten (Netherlands)" data-fr="Saint-Martin (Pays-Bas)" data-pt="Sint Maarten (Países Baixos)" data-nl="Sint Maarten (Nederland)" data-da="Sint Maarten (Nederlandene)" data-map="18.0425,-63.0548" data-zoom="10">Sint Maarten (Países Bajos)</span></a></li>
                 </ul>
 
-                <div class="subtitulo-caribe-nivel2 trad" data-es="Islas de Barlovento" data-en="Windward Islands" data-fr="Îles du Vent" data-pt="Ilhas de Barlavento" data-nl="Benedenwindse Eilanden (Barlovento)" data-da="Vindøerne" data-map="13.5000,-61.1000" data-zoom="7" onclick="abrirMapaRegion(event)">Islas de Barlovento</div>
+                <div class="subtitulo-caribe-nivel2 trad" data-es="Islas de Barlovento" data-en="Windward Islands" data-fr="Îles du Vent" data-pt="Ilhas de Barlavento" data-nl="Benedenwindse Eilanden (Barlovento)" data-da="Vindøerne" data-map="13.5000,-61.1000" data-zoom="7" oncontextmenu="abrirMapaRegion(event)">Islas de Barlovento</div>
                 <ul class="lista-paises lista-paises-sub">
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bb.svg" class="bandera"> <span class="trad" data-es="Barbados" data-en="Barbados" data-fr="Barbade" data-pt="Barbados" data-nl="Barbados" data-da="Barbados" data-map="13.1939,-59.5432" data-zoom="10">Barbados</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/dm.svg" class="bandera"> <span class="trad" data-es="Dominica" data-en="Dominica" data-fr="Dominique" data-pt="Dominica" data-nl="Dominica" data-da="Dominica" data-map="15.4150,-61.3710" data-zoom="9">Dominica</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gd.svg" class="bandera"> <span class="trad" data-es="Granada" data-en="Grenada" data-fr="Grenade" data-pt="Granada" data-nl="Grenada" data-da="Grenada" data-map="12.1165,-61.6790" data-zoom="10">Granada</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/lc.svg" class="bandera"> <span class="trad" data-es="Santa Lucía" data-en="Saint Lucia" data-fr="Sainte-Lucie" data-pt="Santa Lúcia" data-nl="Saint Lucia" data-da="Saint Lucia" data-map="13.9094,-60.9789" data-zoom="10">Santa Lucía</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/vc.svg" class="bandera"> <span class="trad" data-es="San Vicente y las Granadinas" data-en="Saint Vincent and the Grenadines" data-fr="Saint-Vincent-et-les-Grenadines" data-pt="São Vicente e Granadinas" data-nl="Saint Vincent en de Grenadines" data-da="Saint Vincent og Grenadinerne" data-map="12.9843,-61.2872" data-zoom="9">San Vicente y las Granadinas</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/tt.svg" class="bandera"> <span class="trad" data-es="Trinidad y Tobago" data-en="Trinidad and Tobago" data-fr="Trinité-et-Tobago" data-pt="Trinidad e Tobago" data-nl="Trinidad en Tobago" data-da="Trinidad og Tobago" data-map="10.6918,-61.2225" data-zoom="8">Trinidad y Tobago</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bb.svg" class="bandera"> <span class="trad" data-es="Barbados" data-en="Barbados" data-fr="Barbade" data-pt="Barbados" data-nl="Barbados" data-da="Barbados" data-map="13.1939,-59.5432" data-zoom="10">Barbados</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/dm.svg" class="bandera"> <span class="trad" data-es="Dominica" data-en="Dominica" data-fr="Dominique" data-pt="Dominica" data-nl="Dominica" data-da="Dominica" data-map="15.4150,-61.3710" data-zoom="9">Dominica</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gd.svg" class="bandera"> <span class="trad" data-es="Granada" data-en="Grenada" data-fr="Grenade" data-pt="Granada" data-nl="Grenada" data-da="Grenada" data-map="12.1165,-61.6790" data-zoom="10">Granada</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/lc.svg" class="bandera"> <span class="trad" data-es="Santa Lucía" data-en="Saint Lucia" data-fr="Sainte-Lucie" data-pt="Santa Lúcia" data-nl="Saint Lucia" data-da="Saint Lucia" data-map="13.9094,-60.9789" data-zoom="10">Santa Lucía</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/vc.svg" class="bandera"> <span class="trad" data-es="San Vicente y las Granadinas" data-en="Saint Vincent and the Grenadines" data-fr="Saint-Vincent-et-les-Grenadines" data-pt="São Vicente e Granadinas" data-nl="Saint Vincent en de Grenadines" data-da="Saint Vincent og Grenadinerne" data-map="12.9843,-61.2872" data-zoom="9">San Vicente y las Granadinas</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/tt.svg" class="bandera"> <span class="trad" data-es="Trinidad y Tobago" data-en="Trinidad and Tobago" data-fr="Trinité-et-Tobago" data-pt="Trinidad e Tobago" data-nl="Trinidad en Tobago" data-da="Trinidad og Tobago" data-map="10.6918,-61.2225" data-zoom="8">Trinidad y Tobago</span></a></li>
                 </ul>
 
-                <div class="subtitulo-caribe-nivel2 trad" data-es="Antillas de Sotavento" data-en="Leeward Antilles" data-fr="Antilles Sous-le-Vent" data-pt="Antilhas de Sotavento" data-nl="Benedenwindse Eilanden (Antillen)" data-da="Læantillerne" data-map="12.2500,-68.9000" data-zoom="7" onclick="abrirMapaRegion(event)">Antillas de Sotavento</div>
+                <div class="subtitulo-caribe-nivel2 trad" data-es="Antillas de Sotavento" data-en="Leeward Antilles" data-fr="Antilles Sous-le-Vent" data-pt="Antilhas de Sotavento" data-nl="Benedenwindse Eilanden (Antillen)" data-da="Læantillerne" data-map="12.2500,-68.9000" data-zoom="7" oncontextmenu="abrirMapaRegion(event)">Antillas de Sotavento</div>
                 <ul class="lista-paises lista-paises-sub">
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Archipiélago de Los Roques" data-en="Los Roques Archipelago" data-fr="Archipel de Los Roques" data-pt="Arquipélago de Los Roques" data-nl="Los Roques-archipel" data-da="Los Roques-øgruppen" data-map="11.8333,-66.7500" data-zoom="9">Archipiélago de Los Roques</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/aw.svg" class="bandera"> <span class="trad" data-es="Aruba" data-en="Aruba" data-fr="Aruba" data-pt="Aruba" data-nl="Aruba" data-da="Aruba" data-map="12.5211,-69.9683" data-zoom="10">Aruba</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bq.svg" class="bandera"> <span class="trad" data-es="Bonaire" data-en="Bonaire" data-fr="Bonaire" data-pt="Bonaire" data-nl="Bonaire" data-da="Bonaire" data-map="12.1784,-68.2385" data-zoom="10">Bonaire</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cw.svg" class="bandera"> <span class="trad" data-es="Curazao" data-en="Curacao" data-fr="Curaçao" data-pt="Curaçao" data-nl="Curaçao" data-da="Curaçao" data-map="12.1696,-68.9900" data-zoom="10">Curazao</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Dependencias Federales" data-en="Federal Dependencies" data-fr="Dépendances fédérales" data-pt="Dependências Federais" data-nl="Federale Afhankelijkheden" data-da="Føderale Afhængigheder" data-map="10.9333,-65.3167" data-zoom="8">Dependencias Federales</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Isla de la Tortuga" data-en="La Tortuga Island" data-fr="Île de la Tortue" data-pt="Ilha de La Tortuga" data-nl="La Tortuga" data-da="La Tortuga" data-map="10.9333,-65.3167" data-zoom="10">Isla de la Tortuga</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Isla de Margarita" data-en="Margarita Island" data-fr="Île de Margarita" data-pt="Ilha de Margarita" data-nl="Margarita" data-da="Margaritaøen" data-map="10.9970,-63.9113" data-zoom="9">Isla de Margarita</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Archipiélago de Los Roques (Venezuela)" data-en="Los Roques Archipelago (Venezuela)" data-fr="Archipel de Los Roques (Venezuela)" data-pt="Arquipélago de Los Roques (Venezuela)" data-nl="Los Roques-archipel (Venezuela)" data-da="Los Roques-øgruppen (Venezuela)" data-map="11.8333,-66.7500" data-zoom="9">Archipiélago de Los Roques (Venezuela)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/aw.svg" class="bandera"> <span class="trad" data-es="Aruba (Países Bajos)" data-en="Aruba (Netherlands)" data-fr="Aruba (Pays-Bas)" data-pt="Aruba (Países Baixos)" data-nl="Aruba (Nederland)" data-da="Aruba (Nederlandene)" data-map="12.5211,-69.9683" data-zoom="10">Aruba (Países Bajos)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bq.svg" class="bandera"> <span class="trad" data-es="Bonaire (Países Bajos)" data-en="Bonaire (Netherlands)" data-fr="Bonaire (Pays-Bas)" data-pt="Bonaire (Países Baixos)" data-nl="Bonaire (Nederland)" data-da="Bonaire (Nederlandene)" data-map="12.1784,-68.2385" data-zoom="10">Bonaire (Países Bajos)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cw.svg" class="bandera"> <span class="trad" data-es="Curazao (Países Bajos)" data-en="Curacao (Netherlands)" data-fr="Curaçao (Pays-Bas)" data-pt="Curaçao (Países Baixos)" data-nl="Curaçao (Nederland)" data-da="Curaçao (Nederlandene)" data-map="12.1696,-68.9900" data-zoom="10">Curazao (Países Bajos)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Dependencias Federales (Venezuela)" data-en="Federal Dependencies (Venezuela)" data-fr="Dépendances fédérales (Venezuela)" data-pt="Dependências Federais (Venezuela)" data-nl="Federale Afhankelijkheden (Venezuela)" data-da="Føderale Afhængigheder (Venezuela)" data-map="10.9333,-65.3167" data-zoom="8">Dependencias Federales (Venezuela)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Isla de la Tortuga (Venezuela)" data-en="La Tortuga Island (Venezuela)" data-fr="Île de la Tortue (Venezuela)" data-pt="Ilha de La Tortuga (Venezuela)" data-nl="La Tortuga (Venezuela)" data-da="La Tortuga (Venezuela)" data-map="10.9333,-65.3167" data-zoom="10">Isla de la Tortuga (Venezuela)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Isla de Margarita (Venezuela)" data-en="Margarita Island (Venezuela)" data-fr="Île de Margarita (Venezuela)" data-pt="Ilha de Margarita (Venezuela)" data-nl="Margarita (Venezuela)" data-da="Margaritaøen (Venezuela)" data-map="10.9970,-63.9113" data-zoom="9">Isla de Margarita (Venezuela)</span></a></li>
                 </ul>
 
-                <div class="subtitulo-caribe trad" data-es="Países y dependencias" data-en="Countries and dependencies" data-fr="Pays et dépendances" data-pt="Países e dependências" data-nl="Landen en afhankelijkheden" data-da="Lande og afhængigheder" data-map="21.0000,-77.0000" data-zoom="5" onclick="abrirMapaRegion(event)">Países y dependencias</div>
+                <div class="subtitulo-caribe trad" data-es="Países y dependencias" data-en="Countries and dependencies" data-fr="Pays et dépendances" data-pt="Países e dependências" data-nl="Landen en afhankelijkheden" data-da="Lande og afhængigheder" data-map="21.0000,-77.0000" data-zoom="5" oncontextmenu="abrirMapaRegion(event)">Países y dependencias</div>
                 <ul class="lista-paises">
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/co.svg" class="bandera"> <span class="trad" data-es="Archipiélago de San Andrés, Providencia y Santa Catalina" data-en="San Andrés, Providencia and Santa Catalina" data-fr="Archipel de San Andrés, Providencia et Santa Catalina" data-pt="Arquipélago de San Andrés, Providência e Santa Catarina" data-nl="San Andrés, Providencia en Santa Catalina" data-da="San Andrés, Providencia og Santa Catalina" data-map="12.5847,-81.7006" data-zoom="8">Archipiélago de San Andrés, Providencia y Santa Catalina</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bs.svg" class="bandera"> <span class="trad" data-es="Bahamas" data-en="Bahamas" data-fr="Bahamas" data-pt="Bahamas" data-nl="Bahama's" data-da="Bahamas" data-map="25.0343,-77.3963" data-zoom="6">Bahamas</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/us.svg" class="bandera"> <span class="trad" data-es="Isla de Navaza" data-en="Navassa Island" data-fr="Île de la Navasse" data-pt="Ilha de Navassa" data-nl="Navassa" data-da="Navassaøen" data-map="18.4000,-75.0167" data-zoom="11">Isla de Navaza</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bs.svg" class="bandera"> <span class="trad" data-es="Islas de Bimini" data-en="Bimini Islands" data-fr="Îles Bimini" data-pt="Ilhas Bimini" data-nl="Bimini-eilanden" data-da="Biminiøerne" data-map="25.7333,-79.2500" data-zoom="9">Islas de Bimini</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/hn.svg" class="bandera"> <span class="trad" data-es="Islas de la Bahía" data-en="Bay Islands" data-fr="Îles de la Baie" data-pt="Ilhas da Baía" data-nl="Baai-eilanden" data-da="Bugtøerne" data-map="16.3500,-86.5000" data-zoom="8">Islas de la Bahía</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ni.svg" class="bandera"> <span class="trad" data-es="Islas del Maíz" data-en="Corn Islands" data-fr="Îles du Maïs" data-pt="Ilhas do Milho" data-nl="Maïseilanden" data-da="Majsøerne" data-map="12.1667,-83.0667" data-zoom="9">Islas del Maíz</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ky.svg" class="bandera"> <span class="trad" data-es="Islas Caimán" data-en="Cayman Islands" data-fr="Îles Caïmans" data-pt="Ilhas Cayman" data-nl="Kaaimaneilanden" data-da="Caymanøerne" data-map="19.3133,-81.2546" data-zoom="9">Islas Caimán</span></a></li>
-                    <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/tc.svg" class="bandera"> <span class="trad" data-es="Islas Turcas y Caicos" data-en="Turks and Caicos" data-fr="Îles Turques-et-Caïques" data-pt="Ilhas Turcas e Caicos" data-nl="Turks- en Caicoseilanden" data-da="Turks- og Caicosøerne" data-map="21.7825,-72.2521" data-zoom="8">Islas Turcas y Caicos</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/co.svg" class="bandera"> <span class="trad" data-es="Archipiélago de San Andrés, Providencia y Santa Catalina (Colombia)" data-en="San Andrés, Providencia and Santa Catalina (Colombia)" data-fr="Archipel de San Andrés, Providencia et Santa Catalina (Colombie)" data-pt="Arquipélago de San Andrés, Providência e Santa Catarina (Colômbia)" data-nl="San Andrés, Providencia en Santa Catalina (Colombia)" data-da="San Andrés, Providencia og Santa Catalina (Colombia)" data-map="12.5847,-81.7006" data-zoom="8">Archipiélago de San Andrés, Providencia y Santa Catalina (Colombia)</span></a></li>
+                    <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bs.svg" class="bandera"> <span class="trad" data-es="Bahamas" data-en="Bahamas" data-fr="Bahamas" data-pt="Bahamas" data-nl="Bahama's" data-da="Bahamas" data-map="25.0343,-77.3963" data-zoom="6">Bahamas</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/us.svg" class="bandera"> <span class="trad" data-es="Isla de Navaza (Estados Unidos)" data-en="Navassa Island (United States)" data-fr="Île de la Navasse (États-Unis)" data-pt="Ilha de Navassa (Estados Unidos)" data-nl="Navassa (Verenigde Staten)" data-da="Navassaøen (USA)" data-map="18.4000,-75.0167" data-zoom="11">Isla de Navaza (Estados Unidos)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bs.svg" class="bandera"> <span class="trad" data-es="Islas de Bimini (Bahamas)" data-en="Bimini Islands (Bahamas)" data-fr="Îles Bimini (Bahamas)" data-pt="Ilhas Bimini (Bahamas)" data-nl="Bimini-eilanden (Bahama's)" data-da="Biminiøerne (Bahamas)" data-map="25.7333,-79.2500" data-zoom="9">Islas de Bimini (Bahamas)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/hn.svg" class="bandera"> <span class="trad" data-es="Islas de la Bahía (Honduras)" data-en="Bay Islands (Honduras)" data-fr="Îles de la Baie (Honduras)" data-pt="Ilhas da Baía (Honduras)" data-nl="Baai-eilanden (Honduras)" data-da="Bugtøerne (Honduras)" data-map="16.3500,-86.5000" data-zoom="8">Islas de la Bahía (Honduras)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ni.svg" class="bandera"> <span class="trad" data-es="Islas del Maíz (Nicaragua)" data-en="Corn Islands (Nicaragua)" data-fr="Îles du Maïs (Nicaragua)" data-pt="Ilhas do Milho (Nicarágua)" data-nl="Maïseilanden (Nicaragua)" data-da="Majsøerne (Nicaragua)" data-map="12.1667,-83.0667" data-zoom="9">Islas del Maíz (Nicaragua)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ky.svg" class="bandera"> <span class="trad" data-es="Islas Caimán (Reino Unido)" data-en="Cayman Islands (United Kingdom)" data-fr="Îles Caïmans (Royaume-Uni)" data-pt="Ilhas Cayman (Reino Unido)" data-nl="Kaaimaneilanden (Verenigd Koninkrijk)" data-da="Caymanøerne (Storbritannien)" data-map="19.3133,-81.2546" data-zoom="9">Islas Caimán (Reino Unido)</span></a></li>
+                    <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/tc.svg" class="bandera"> <span class="trad" data-es="Islas Turcas y Caicos (Reino Unido)" data-en="Turks and Caicos (United Kingdom)" data-fr="Îles Turques-et-Caïques (Royaume-Uni)" data-pt="Ilhas Turcas e Caicos (Reino Unido)" data-nl="Turks- en Caicoseilanden (Verenigd Koninkrijk)" data-da="Turks- og Caicosøerne (Storbritannien)" data-map="21.7825,-72.2521" data-zoom="8">Islas Turcas y Caicos (Reino Unido)</span></a></li>
                 </ul>
             </div>
         </div>
         <div class="columna">
             <div class="lista-paises-wrapper">
             <ul class="lista-paises">
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cl.svg" class="bandera"> <span class="trad" data-es="Archipiélago de Juan Fernández" data-en="Juan Fernández Islands" data-fr="Archipel Juan Fernández" data-pt="Arquipélago de Juan Fernández" data-nl="Juan Fernández-eilanden" data-da="Juan Fernández-øerne" data-map="-33.6417,-78.8292" data-zoom="9">Archipiélago de Juan Fernández</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/br.svg" class="bandera"> <span class="trad" data-es="Archipiélago de San Pedro y San Pablo" data-en="Saint Peter and Saint Paul Archipelago" data-fr="Archipel Saint-Pierre-et-Saint-Paul" data-pt="Arquipélago de São Pedro e São Paulo" data-nl="Sint-Pieter-en-Sint-Paulusarchipel" data-da="Sankt Peter og Sankt Paul-øerne" data-map="0.9183,-29.3456" data-zoom="11">Archipiélago de San Pedro y San Pablo</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ar.svg" class="bandera"> <span class="trad" data-es="Argentina" data-en="Argentina" data-fr="Argentine" data-pt="Argentina" data-nl="Argentinië" data-da="Argentina" data-map="-38.4161,-63.6167" data-zoom="4">Argentina</span></a></li>
-     			<li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bo.svg" class="bandera"> <span class="trad" data-es="Bolivia" data-en="Bolivia" data-fr="Bolivie" data-pt="Bolívia" data-nl="Bolivia" data-da="Bolivia" data-map="-16.2902,-63.5887" data-zoom="5">Bolivia</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/br.svg" class="bandera"> <span class="trad" data-es="Brasil" data-en="Brazil" data-fr="Brésil" data-pt="Brasil" data-nl="Brazilië" data-da="Brasilien" data-map="-14.2350,-51.9253" data-zoom="4">Brasil</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cl.svg" class="bandera"> <span class="trad" data-es="Chile" data-en="Chile" data-fr="Chili" data-pt="Chile" data-nl="Chili" data-da="Chile" data-map="-35.6751,-71.5430" data-zoom="4">Chile</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/co.svg" class="bandera"> <span class="trad" data-es="Colombia" data-en="Colombia" data-fr="Colombie" data-pt="Colômbia" data-nl="Colombia" data-da="Colombia" data-map="4.5709,-74.2973" data-zoom="5">Colombia</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ec.svg" class="bandera"> <span class="trad" data-es="Ecuador" data-en="Ecuador" data-fr="Équateur" data-pt="Equador" data-nl="Ecuador" data-da="Ecuador" data-map="-1.8312,-78.1834" data-zoom="6">Ecuador</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/br.svg" class="bandera"> <span class="trad" data-es="Fernando de Noronha" data-en="Fernando de Noronha" data-fr="Fernando de Noronha" data-pt="Fernando de Noronha" data-nl="Fernando de Noronha" data-da="Fernando de Noronha" data-map="-3.8576,-32.4297" data-zoom="10">Fernando de Noronha</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gf.svg" class="bandera"> <span class="trad" data-es="Guayana Francesa" data-en="French Guiana" data-fr="Guyane française" data-pt="Guiana Francesa" data-nl="Frans-Guyana" data-da="Frans Guyana" data-map="3.9339,-53.1258" data-zoom="6">Guayana Francesa</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gy.svg" class="bandera"> <span class="trad" data-es="Guyana" data-en="Guyana" data-fr="Guyana" data-pt="Guiana" data-nl="Guyana" data-da="Guyana" data-map="4.8604,-58.9302" data-zoom="6">Guyana</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cl.svg" class="bandera"> <span class="trad" data-es="Isla de Pascua (Rapa Nui)" data-en="Easter Island (Rapa Nui)" data-fr="Île de Pâques (Rapa Nui)" data-pt="Ilha de Páscoa (Rapa Nui)" data-nl="Paaseiland (Rapa Nui)" data-da="Påskeøen (Rapa Nui)" data-map="-27.1200,-109.3500" data-zoom="10">Isla de Pascua (Rapa Nui)</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ar.svg" class="bandera"> <span class="trad" data-es="Isla Grande de Tierra del Fuego" data-en="Tierra del Fuego" data-fr="Terre de Feu" data-pt="Terra do Fogo" data-nl="Vuurland" data-da="Ildlandet" data-map="-54.0000,-68.0000" data-zoom="7">Isla Grande de Tierra del Fuego</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ec.svg" class="bandera"> <span class="trad" data-es="Islas Galápagos" data-en="Galápagos Islands" data-fr="Îles Galápagos" data-pt="Ilhas Galápagos" data-nl="Galapagoseilanden" data-da="Galápagosøerne" data-map="-0.9538,-90.9656" data-zoom="7">Islas Galápagos</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gb.svg" class="bandera"> <span class="trad" data-es="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur)" data-en="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur)" data-fr="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur)" data-pt="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur)" data-nl="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur)" data-da="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur)" data-map="-54.4000,-36.7000" data-zoom="7">South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur)</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gb.svg" class="bandera"> <span class="trad" data-es="Falkland Islands (Islas Malvinas)" data-en="Falkland Islands (Islas Malvinas)" data-fr="Falkland Islands (Islas Malvinas)" data-pt="Falkland Islands (Islas Malvinas)" data-nl="Falkland Islands (Islas Malvinas)" data-da="Falkland Islands (Islas Malvinas)" data-map="-51.6938,-57.8570" data-zoom="8">Falkland Islands (Islas Malvinas)</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/py.svg" class="bandera"> <span class="trad" data-es="Paraguay" data-en="Paraguay" data-fr="Paraguay" data-pt="Paraguai" data-nl="Paraguay" data-da="Paraguay" data-map="-23.4425,-58.4438" data-zoom="6">Paraguay</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pe.svg" class="bandera"> <span class="trad" data-es="Perú" data-en="Peru" data-fr="Pérou" data-pt="Peru" data-nl="Peru" data-da="Peru" data-map="-9.1900,-75.0152" data-zoom="5">Perú</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/sr.svg" class="bandera"> <span class="trad" data-es="Surinam" data-en="Suriname" data-fr="Suriname" data-pt="Suriname" data-nl="Suriname" data-da="Surinam" data-map="3.9193,-56.0278" data-zoom="6">Surinam</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/br.svg" class="bandera"> <span class="trad" data-es="Trindade y Martín Vaz" data-en="Trindade and Martim Vaz" data-fr="Trindade et Martim Vaz" data-pt="Trindade e Martim Vaz" data-nl="Trindade en Martim Vaz" data-da="Trindade og Martim Vaz" data-map="-20.5114,-29.3222" data-zoom="10">Trindade y Martín Vaz</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/uy.svg" class="bandera"> <span class="trad" data-es="Uruguay" data-en="Uruguay" data-fr="Uruguay" data-pt="Uruguai" data-nl="Uruguay" data-da="Uruguay" data-map="-32.5228,-55.7658" data-zoom="6">Uruguay</span></a></li>
-                <li><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Venezuela" data-en="Venezuela" data-fr="Venezuela" data-pt="Venezuela" data-nl="Venezuela" data-da="Venezuela" data-map="6.4238,-66.5897" data-zoom="5">Venezuela</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cl.svg" class="bandera"> <span class="trad" data-es="Archipiélago de Juan Fernández (Chile)" data-en="Juan Fernández Islands (Chile)" data-fr="Archipel Juan Fernández (Chili)" data-pt="Arquipélago de Juan Fernández (Chile)" data-nl="Juan Fernández-eilanden (Chili)" data-da="Juan Fernández-øerne (Chile)" data-map="-33.6417,-78.8292" data-zoom="9">Archipiélago de Juan Fernández (Chile)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/br.svg" class="bandera"> <span class="trad" data-es="Archipiélago de San Pedro y San Pablo (Brasil)" data-en="Saint Peter and Saint Paul Archipelago (Brazil)" data-fr="Archipel Saint-Pierre-et-Saint-Paul (Brésil)" data-pt="Arquipélago de São Pedro e São Paulo (Brasil)" data-nl="Sint-Pieter-en-Sint-Paulusarchipel (Brazilië)" data-da="Sankt Peter og Sankt Paul-øerne (Brasilien)" data-map="0.9183,-29.3456" data-zoom="11">Archipiélago de San Pedro y San Pablo (Brasil)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ar.svg" class="bandera"> <span class="trad" data-es="Argentina" data-en="Argentina" data-fr="Argentine" data-pt="Argentina" data-nl="Argentinië" data-da="Argentina" data-map="-38.4161,-63.6167" data-zoom="4">Argentina</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/bo.svg" class="bandera"> <span class="trad" data-es="Bolivia" data-en="Bolivia" data-fr="Bolivie" data-pt="Bolívia" data-nl="Bolivia" data-da="Bolivia" data-map="-16.2902,-63.5887" data-zoom="5">Bolivia</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/br.svg" class="bandera"> <span class="trad" data-es="Brasil" data-en="Brazil" data-fr="Brésil" data-pt="Brasil" data-nl="Brazilië" data-da="Brasilien" data-map="-14.2350,-51.9253" data-zoom="4">Brasil</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cl.svg" class="bandera"> <span class="trad" data-es="Chile" data-en="Chile" data-fr="Chili" data-pt="Chile" data-nl="Chili" data-da="Chile" data-map="-35.6751,-71.5430" data-zoom="4">Chile</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/co.svg" class="bandera"> <span class="trad" data-es="Colombia" data-en="Colombia" data-fr="Colombie" data-pt="Colômbia" data-nl="Colombia" data-da="Colombia" data-map="4.5709,-74.2973" data-zoom="5">Colombia</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ec.svg" class="bandera"> <span class="trad" data-es="Ecuador" data-en="Ecuador" data-fr="Équateur" data-pt="Equador" data-nl="Ecuador" data-da="Ecuador" data-map="-1.8312,-78.1834" data-zoom="6">Ecuador</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/br.svg" class="bandera"> <span class="trad" data-es="Fernando de Noronha (Brasil)" data-en="Fernando de Noronha (Brazil)" data-fr="Fernando de Noronha (Brésil)" data-pt="Fernando de Noronha (Brasil)" data-nl="Fernando de Noronha (Brazilië)" data-da="Fernando de Noronha (Brasilien)" data-map="-3.8576,-32.4297" data-zoom="10">Fernando de Noronha (Brasil)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gf.svg" class="bandera"> <span class="trad" data-es="Guayana Francesa (Francia)" data-en="French Guiana (France)" data-fr="Guyane française (France)" data-pt="Guiana Francesa (França)" data-nl="Frans-Guyana (Frankrijk)" data-da="Frans Guyana (Frankrig)" data-map="3.9339,-53.1258" data-zoom="6">Guayana Francesa (Francia)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gy.svg" class="bandera"> <span class="trad" data-es="Guyana" data-en="Guyana" data-fr="Guyana" data-pt="Guiana" data-nl="Guyana" data-da="Guyana" data-map="4.8604,-58.9302" data-zoom="6">Guyana</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/cl.svg" class="bandera"> <span class="trad" data-es="Isla de Pascua (Rapa Nui) (Chile)" data-en="Easter Island (Rapa Nui) (Chile)" data-fr="Île de Pâques (Rapa Nui) (Chili)" data-pt="Ilha de Páscoa (Rapa Nui) (Chile)" data-nl="Paaseiland (Rapa Nui) (Chili)" data-da="Påskeøen (Rapa Nui) (Chile)" data-map="-27.1200,-109.3500" data-zoom="10">Isla de Pascua (Rapa Nui) (Chile)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ar.svg" class="bandera"> <span class="trad" data-es="Isla Grande de Tierra del Fuego (Argentina / Chile)" data-en="Tierra del Fuego (Argentina / Chile)" data-fr="Terre de Feu (Argentine / Chili)" data-pt="Terra do Fogo (Argentina / Chile)" data-nl="Vuurland (Argentinië / Chili)" data-da="Ildlandet (Argentina / Chile)" data-map="-54.0000,-68.0000" data-zoom="7">Isla Grande de Tierra del Fuego (Argentina / Chile)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ec.svg" class="bandera"> <span class="trad" data-es="Islas Galápagos (Ecuador)" data-en="Galápagos Islands (Ecuador)" data-fr="Îles Galápagos (Équateur)" data-pt="Ilhas Galápagos (Equador)" data-nl="Galapagoseilanden (Ecuador)" data-da="Galápagosøerne (Ecuador)" data-map="-0.9538,-90.9656" data-zoom="7">Islas Galápagos (Ecuador)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gb.svg" class="bandera"> <span class="trad" data-es="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur) (Reino Unido)" data-en="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur) (United Kingdom)" data-fr="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur) (Royaume-Uni)" data-pt="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur) (Reino Unido)" data-nl="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur) (Verenigd Koninkrijk)" data-da="South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur) (Storbritannien)" data-map="-54.4000,-36.7000" data-zoom="7">South Georgia and the South Sandwich Islands (Islas Georgias del Sur y Sandwich del Sur) (Reino Unido)</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/gb.svg" class="bandera"> <span class="trad" data-es="Falkland Islands (Islas Malvinas) (Reino Unido)" data-en="Falkland Islands (Islas Malvinas) (United Kingdom)" data-fr="Falkland Islands (Islas Malvinas) (Royaume-Uni)" data-pt="Falkland Islands (Islas Malvinas) (Reino Unido)" data-nl="Falkland Islands (Islas Malvinas) (Verenigd Koninkrijk)" data-da="Falkland Islands (Islas Malvinas) (Storbritannien)" data-map="-51.6938,-57.8570" data-zoom="8">Falkland Islands (Islas Malvinas) (Reino Unido)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/py.svg" class="bandera"> <span class="trad" data-es="Paraguay" data-en="Paraguay" data-fr="Paraguay" data-pt="Paraguai" data-nl="Paraguay" data-da="Paraguay" data-map="-23.4425,-58.4438" data-zoom="6">Paraguay</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/pe.svg" class="bandera"> <span class="trad" data-es="Perú" data-en="Peru" data-fr="Pérou" data-pt="Peru" data-nl="Peru" data-da="Peru" data-map="-9.1900,-75.0152" data-zoom="5">Perú</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/sr.svg" class="bandera"> <span class="trad" data-es="Surinam" data-en="Suriname" data-fr="Suriname" data-pt="Suriname" data-nl="Suriname" data-da="Surinam" data-map="3.9193,-56.0278" data-zoom="6">Surinam</span></a></li>
+                <li data-tipo="territorio"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/br.svg" class="bandera"> <span class="trad" data-es="Trindade y Martín Vaz (Brasil)" data-en="Trindade and Martim Vaz (Brazil)" data-fr="Trindade et Martim Vaz (Brésil)" data-pt="Trindade e Martim Vaz (Brasil)" data-nl="Trindade en Martim Vaz (Brazilië)" data-da="Trindade og Martim Vaz (Brasilien)" data-map="-20.5114,-29.3222" data-zoom="10">Trindade y Martín Vaz (Brasil)</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/uy.svg" class="bandera"> <span class="trad" data-es="Uruguay" data-en="Uruguay" data-fr="Uruguay" data-pt="Uruguai" data-nl="Uruguay" data-da="Uruguay" data-map="-32.5228,-55.7658" data-zoom="6">Uruguay</span></a></li>
+                <li data-tipo="pais"><a href="#" class="pais-link"><img src="https://flagicons.lipis.dev/flags/4x3/ve.svg" class="bandera"> <span class="trad" data-es="Venezuela" data-en="Venezuela" data-fr="Venezuela" data-pt="Venezuela" data-nl="Venezuela" data-da="Venezuela" data-map="6.4238,-66.5897" data-zoom="5">Venezuela</span></a></li>
             </ul>
             </div>
         </div>
@@ -918,6 +987,20 @@
             const headerEl = document.querySelector('.main-header');
             if (!headerEl) return;
             document.documentElement.style.setProperty('--header-height', headerEl.offsetHeight + 'px');
+        }
+
+        function actualizarContadoresFiltro() {
+            const items = Array.from(document.querySelectorAll('.contenedor-seccion .lista-paises > li'));
+            const visibles = items.filter(li => li.style.display !== 'none');
+
+            const totalPaises = visibles.filter(li => li.getAttribute('data-tipo') === 'pais').length;
+            const totalTerritorios = visibles.filter(li => li.getAttribute('data-tipo') === 'territorio').length;
+
+            const elPaises = document.getElementById('contador-paises');
+            const elTerritorios = document.getElementById('contador-territorios');
+
+            if (elPaises) elPaises.textContent = String(totalPaises);
+            if (elTerritorios) elTerritorios.textContent = String(totalTerritorios);
         }
 
         const localesMapa = {
@@ -978,8 +1061,7 @@
 
         const MENSAJES_IDIOMA = {
             'es': {
-                region: 'Click izquierdo para ver el mapa',
-                pais: 'Click derecho para ver el mapa',
+                region: 'Click derecho para ver el mapa',
                 sinInfo: 'Información no disponible',
                 volverAtlas: '← Volver a Atlas',
                 filtro: 'Filtrar país...',
@@ -987,8 +1069,7 @@
                 idiomas: ['Español', 'Inglés', 'Francés', 'Português', 'Neerlandés', 'Danés']
             },
             'en': {
-                region: 'Left-click to view the map',
-                pais: 'Right-click to view the map',
+                region: 'Right-click to view the map',
                 sinInfo: 'Information not available',
                 volverAtlas: '← Back to Atlas',
                 filtro: 'Filter country...',
@@ -996,8 +1077,7 @@
                 idiomas: ['Spanish', 'English', 'French', 'Portuguese', 'Dutch', 'Danish']
             },
             'fr': {
-                region: 'Clic gauche pour voir la carte',
-                pais: 'Clic droit pour voir la carte',
+                region: 'Clic droit pour voir la carte',
                 sinInfo: 'Information non disponible',
                 volverAtlas: '← Retour à l’Atlas',
                 filtro: 'Filtrer un pays...',
@@ -1005,8 +1085,7 @@
                 idiomas: ['Espagnol', 'Anglais', 'Français', 'Portugais', 'Néerlandais', 'Danois']
             },
             'pt': {
-                region: 'Clique esquerdo para ver o mapa',
-                pais: 'Clique direito para ver o mapa',
+                region: 'Clique direito para ver o mapa',
                 sinInfo: 'Informação não disponível',
                 volverAtlas: '← Voltar ao Atlas',
                 filtro: 'Filtrar país...',
@@ -1014,8 +1093,7 @@
                 idiomas: ['Espanhol', 'Inglês', 'Francês', 'Português', 'Neerlandés', 'Dinamarquês']
             },
             'nl': {
-                region: 'Links klikken om de kaart te bekijken',
-                pais: 'Rechts klikken om de kaart te bekijken',
+                region: 'Rechts klikken om de kaart te bekijken',
                 sinInfo: 'Informatie niet beschikbaar',
                 volverAtlas: '← Terug naar Atlas',
                 filtro: 'Land filteren...',
@@ -1023,8 +1101,7 @@
                 idiomas: ['Spaans', 'Engels', 'Frans', 'Portugees', 'Nederlands', 'Deens']
             },
             'da': {
-                region: 'Venstreklik for at se kortet',
-                pais: 'Højreklik for at se kortet',
+                region: 'Højreklik for at se kortet',
                 sinInfo: 'Information ikke tilgængelig',
                 volverAtlas: '← Tilbage til Atlas',
                 filtro: 'Filtrer land...',
@@ -1037,15 +1114,9 @@
             return MENSAJES_IDIOMA[lang] || MENSAJES_IDIOMA['en'];
         }
 
-        function actualizarTooltipsPais() {
-            const textoPais = obtenerTextosIdioma(idiomaActual).pais;
-            document.querySelectorAll('.pais-link').forEach(link => {
-                link.setAttribute('title', textoPais);
-            });
-        }
-
         function limpiarNombreArchivoPais(nombre) {
             return (nombre || '')
+                .replace(/\s*\([^)]*\)\s*/g, ' ')
                 .trim()
                 .replace(/[\\/:*?"<>|]/g, '')
                 .replace(/\s+/g, ' ');
@@ -1129,15 +1200,6 @@
                     }
                 });
 
-                opcion.addEventListener('contextmenu', function(event) {
-                    event.preventDefault();
-                    if (spanTrad) {
-                        const consultaMapa = spanTrad.getAttribute('data-map') || spanTrad.textContent;
-                        const zoomMapa = parseInt(spanTrad.getAttribute('data-zoom'), 10) || 6;
-                        mostrarMapa(event.pageX, event.pageY, spanTrad.textContent, zoomMapa, consultaMapa);
-                    }
-                });
-
                 dropdown.appendChild(opcion);
             });
 
@@ -1160,6 +1222,7 @@
                 });
                 columnas.forEach(col => actualizarSubtitulosColumna(col));
                 renderizarDropdownGlobal([], '');
+                actualizarContadoresFiltro();
                 return;
             }
 
@@ -1193,6 +1256,7 @@
 
             columnas.forEach(col => actualizarSubtitulosColumna(col));
             renderizarDropdownGlobal(visiblesOrdenados, inputEl.value);
+            actualizarContadoresFiltro();
         }
 
         function actualizarSubtitulosColumna(columna) {
@@ -1339,7 +1403,7 @@
                 const rutaArchivo = encodeURIComponent(nombreArchivo);
 
                 link.setAttribute('href', rutaArchivo);
-                link.setAttribute('title', 'Click derecho para ver el mapa');
+                link.removeAttribute('title');
 
                 if (!link.dataset.clickBound) {
                     link.dataset.clickBound = '1';
@@ -1348,22 +1412,10 @@
                         abrirPaginaPais(link);
                     });
                 }
-
-                if (!link.dataset.mapaBound) {
-                    link.dataset.mapaBound = '1';
-                    link.addEventListener('contextmenu', function(event) {
-                        event.preventDefault();
-                        const spanTrad = link.querySelector('.trad');
-                        const nombrePais = spanTrad.textContent;
-                        const consultaMapa = spanTrad.getAttribute('data-map') || nombrePais;
-                        const zoomMapa = parseInt(spanTrad.getAttribute('data-zoom'), 10) || 6;
-                        mostrarMapa(event.pageX, event.pageY, nombrePais, zoomMapa, consultaMapa);
-                    });
-                }
             });
 
             document.querySelectorAll('.titulos-fijos h2, .subtitulo-caribe, .subtitulo-caribe-nivel2').forEach(titulo => {
-                titulo.setAttribute('title', 'Click izquierdo para ver el mapa');
+                titulo.setAttribute('title', 'Click derecho para ver el mapa');
             });
         }
 
@@ -1372,33 +1424,34 @@
             const titulo = popup.querySelector('.popup-title');
             const iframe = document.getElementById('map-iframe');
             const queryMapa = consulta || nombre;
-            
+
             titulo.textContent = nombre;
-            
+
             iframe.src = "about:blank";
-            
+
             setTimeout(() => {
                 iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(queryMapa)}&hl=${idiomaActual}&z=${zoom}&output=embed`;
             }, 50);
-            
+
             popup.style.left = (x + 10) + 'px';
             popup.style.top = (y + 10) + 'px';
             popup.style.display = 'block';
         }
 
         function abrirMapaRegion(event) {
+            event.preventDefault();
             event.stopPropagation();
             const tituloEl = event.currentTarget;
             const nombreRegion = tituloEl.textContent;
             const consultaMapa = tituloEl.getAttribute('data-map') || nombreRegion;
             const zoomRegion = parseInt(tituloEl.getAttribute('data-zoom'), 10) || 3;
-            
+
             mostrarMapa(event.pageX, event.pageY, nombreRegion, zoomRegion, consultaMapa);
         }
 
         function cerrarMapa() {
             document.getElementById('map-popup').style.display = 'none';
-            document.getElementById('map-iframe').src = "about:blank"; 
+            document.getElementById('map-iframe').src = "about:blank";
         }
 
         function traducir(lang) {
@@ -1429,8 +1482,6 @@
                 titulo.setAttribute('title', textosDefinidos.region);
             });
 
-            actualizarTooltipsPais();
-
             const banderas = document.querySelectorAll('.header-right .flag-icon');
             banderas.forEach((bandera, indice) => {
                 if (textosDefinidos.idiomas[indice]) {
@@ -1438,6 +1489,7 @@
                 }
             });
 
+            actualizarContadoresFiltro();
             actualizarRelojArgentina();
             actualizarAlturaHeader();
         }
