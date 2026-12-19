@@ -30,6 +30,7 @@
             --whatsapp-verde: #25D366;
             --whatsapp-oscuro: #075E54;
             --card-ancho: 270px;
+            --card-gap: 16px;
         }
 
         body {
@@ -330,6 +331,9 @@
                 animation: none;
                 opacity: 1;
             }
+            .modulos-track {
+                transition: none !important;
+            }
         }
 
         /* BANNER CANAL DE YOUTUBE + CHONGUI BELL */
@@ -489,55 +493,67 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 18px;
             width: 100%;
-            max-width: 1240px;
+            max-width: 1280px;
             box-sizing: border-box;
-            overflow: hidden;
         }
 
+        /* FLECHAS GRANDES SIN CÍRCULO */
         .carousel-arrow {
-            flex: 0 0 40px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 2px solid var(--colibri-verde);
-            background-color: #ffffff;
+            flex: 0 0 64px;
+            width: 64px;
+            height: 84px;
+            border: none;
+            border-radius: 0;
+            background: transparent;
             color: var(--colibri-esmeralda);
-            font-size: 1.5em;
-            font-weight: bold;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3.8em;
+            font-weight: 700;
             line-height: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 3px 10px rgba(0, 122, 94, 0.16);
-            transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+            box-shadow: none;
+            text-shadow: 0 3px 10px rgba(0, 122, 94, 0.22);
+            transition: transform 0.18s ease, color 0.18s ease, text-shadow 0.18s ease;
             user-select: none;
+            padding: 0 0 6px 0;
         }
 
         .carousel-arrow:hover {
-            transform: scale(1.08);
-            background-color: var(--colibri-naranja);
-            border-color: var(--colibri-naranja);
-            color: #ffffff;
+            transform: scale(1.2);
+            color: var(--colibri-naranja);
+            text-shadow: 0 4px 14px rgba(242, 101, 34, 0.32);
         }
 
         .carousel-arrow:active {
-            transform: scale(0.96);
+            transform: scale(0.95);
+        }
+
+        /* VENTANA EXACTA: SOLO MUESTRA TARJETAS COMPLETAS */
+        .modulos-viewport {
+            overflow: hidden;
+            padding: 6px 0;
+            box-sizing: border-box;
+            flex: 0 0 auto;
         }
 
         .modulos-track {
             display: flex;
             flex-wrap: nowrap;
             align-items: stretch;
-            justify-content: center;
-            gap: 16px;
-            overflow: hidden;
-            padding: 3px;
+            justify-content: flex-start;
+            gap: var(--card-gap);
             box-sizing: border-box;
-            flex: 1 1 auto;
-            min-width: 0;
+            will-change: transform;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modulos-track.sin-transicion {
+            transition: none !important;
         }
 
         .modulo-card {
@@ -570,7 +586,7 @@
             box-shadow: 0 8px 18px rgba(230, 81, 0, 0.16);
         }
 
-        /* CAJA UNIFORME PARA QUE ATLAS Y DE TODO UN POCO TENGAN EL MISMO TAMAÑO */
+        /* CAJA UNIFORME PARA LOGOS DE TARJETAS */
         .modulo-logo-box {
             width: 100%;
             height: 140px;
@@ -593,8 +609,16 @@
             transition: transform 0.2s ease;
         }
 
+        .modulo-logo-img--detodounpoco {
+            transform: scale(1.07);
+        }
+
         .modulo-card:hover .modulo-logo-img {
             transform: scale(1.04);
+        }
+
+        .modulo-card:hover .modulo-logo-img--detodounpoco {
+            transform: scale(1.10);
         }
 
         .modulo-video-wrapper {
@@ -1138,17 +1162,14 @@
                 padding: 6px 2% 12px 2%;
             }
             .modulos-carousel-wrapper {
-                gap: 6px;
+                gap: 8px;
             }
             .carousel-arrow {
-                flex: 0 0 36px;
-                width: 36px;
-                height: 36px;
-                font-size: 1.35em;
-            }
-            .modulos-track {
-                flex-wrap: nowrap;
-                gap: 12px;
+                flex: 0 0 44px;
+                width: 44px;
+                height: 64px;
+                font-size: 2.9em;
+                padding-bottom: 4px;
             }
             .modulo-card {
                 min-height: 185px;
@@ -1287,53 +1308,83 @@
     </section>
 
     <main class="main-content-area" id="seccion-tarjetas">
-        <div class="modulos-carousel-wrapper">
+        <div class="modulos-carousel-wrapper" id="modulos-carousel-wrapper">
             <button type="button" class="carousel-arrow" id="btn-prev-modulo" onclick="moverCarrusel(-1)" title="Tarjeta anterior" aria-label="Tarjeta anterior">‹</button>
 
-            <div class="modulos-track" id="modulos-track">
-                <!-- 1) ATLAS DEL SABOR -->
-                <a href="Atlas_1.html" class="modulo-card" style="background-color: #FFF0B8;">
-                    <div class="modulo-logo-box">
-                        <img src="Atlas_Del_Sabor.png" alt="Logo Atlas del Sabor" class="modulo-logo-img">
-                    </div>
-                    <p class="modulo-desc trad"
-                       data-es="Información de todas las regiones y países"
-                       data-en="Information from all regions and countries"
-                       data-fr="Informations de toutes les régions et pays"
-                       data-pt="Informações de todas as regiões e países"
-                       data-nl="Informatie uit alle regio's en landen"
-                       data-da="Information fra alle regioner og lande">Información de todas las regiones y países</p>
-                </a>
+            <div class="modulos-viewport" id="modulos-viewport">
+                <div class="modulos-track" id="modulos-track">
+                    <!-- 1) ATLAS DEL SABOR -->
+                    <a href="Atlas_1.html" class="modulo-card" style="background-color: #FFF0B8;">
+                        <div class="modulo-logo-box">
+                            <img src="Atlas_Del_Sabor.png" alt="Logo Atlas del Sabor" class="modulo-logo-img">
+                        </div>
+                        <p class="modulo-desc trad"
+                           data-es="Raíces e identidades que hacen de nuestro continente un lugar único."
+                           data-en="Roots and identities that make our continent a unique place."
+                           data-fr="Racines et identités qui font de notre continent un lieu unique."
+                           data-pt="Raízes e identidades que fazem do nosso continente um lugar único."
+                           data-nl="Wortels en identiteiten die ons continent tot een unieke plek maken."
+                           data-da="Rødder og identiteter, der gør vores kontinent til et unikt sted.">Raíces e identidades que hacen de nuestro continente un lugar único.</p>
+                    </a>
 
-                <!-- 2) DE TODO UN POCO -->
-                <a href="detodounpoco.html" class="modulo-card" style="background-color: #FFF0B8;">
-                    <div class="modulo-logo-box">
-                        <img src="De_Todo_Un_Poco_2.jpeg" alt="Logo De Todo un Poco" class="modulo-logo-img">
-                    </div>
-                    <p class="modulo-desc trad"
-                       data-es="Cada rincón tiene su historia y su preparación."
-                       data-en="Every corner has its history and its preparation."
-                       data-fr="Chaque recoin a son histoire et sa préparation."
-                       data-pt="Cada cantinho tem sua história e sua preparação."
-                       data-nl="Elk hoekje heeft zijn geschiedenis en zijn bereiding."
-                       data-da="Hvert hjørne har sin historie og sin tilberedning.">Cada rincón tiene su historia y su preparación.</p>
-                </a>
+                    <!-- 2) DE TODO UN POCO -->
+                    <a href="detodounpoco.html" class="modulo-card" style="background-color: #FFF0B8;">
+                        <div class="modulo-logo-box">
+                            <img src="De_Todo_Un_Poco_2.jpeg" alt="Logo De Todo un Poco" class="modulo-logo-img modulo-logo-img--detodounpoco">
+                        </div>
+                        <p class="modulo-desc trad"
+                           data-es="Cada rincón tiene su historia y su preparación."
+                           data-en="Every corner has its history and its preparation."
+                           data-fr="Chaque recoin a son histoire et sa préparation."
+                           data-pt="Cada cantinho tem sua história e sua preparação."
+                           data-nl="Elk hoekje heeft zijn geschiedenis en zijn bereiding."
+                           data-da="Hvert hjørne har sin historie og sin tilberedning.">Cada rincón tiene su historia y su preparación.</p>
+                    </a>
 
-                <!-- 3) VOCES DE AMÉRICA -->
-                <a href="vocesdelacocina.html" class="modulo-card" style="background-color: #FFF0B8;">
-                    <div class="modulo-video-wrapper" style="background: transparent;">
-                        <video id="video-voces-america" class="modulo-video" autoplay muted loop playsinline preload="auto" poster="Voces_de_America.png" aria-label="Voces de América">
-                            <source src="voces.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <p class="modulo-desc trad"
-                       data-es="Un espacio para preguntar, aprender y disfrutar juntos."
-                       data-en="A space to ask, learn, and enjoy together."
-                       data-fr="Un espace pour poser des questions, apprendre et profiter ensemble."
-                       data-pt="Um espaço para perguntar, aprender e aproveitar juntos."
-                       data-nl="Een plek om vragen te stellen, te leren en samen te genieten."
-                       data-da="Et rum til at spørge, lære og nyde sammen.">Un espacio para preguntar, aprender y disfrutar juntos.</p>
-                </a>
+                    <!-- 3) VOCES DE AMÉRICA -->
+                    <a href="vocesdelacocina.html" class="modulo-card" style="background-color: #FFF0B8;">
+                        <div class="modulo-video-wrapper" style="background: transparent;">
+                            <video id="video-voces-america" class="modulo-video" autoplay muted loop playsinline preload="auto" poster="Voces_de_America.png" aria-label="Voces de América">
+                                <source src="voces.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <p class="modulo-desc trad"
+                           data-es="Un espacio para preguntar, aprender y disfrutar juntos."
+                           data-en="A space to ask, learn, and enjoy together."
+                           data-fr="Un espace pour poser des questions, apprendre et profiter ensemble."
+                           data-pt="Um espaço para perguntar, aprender e aproveitar juntos."
+                           data-nl="Een plek om vragen te stellen, te leren en samen te genieten."
+                           data-da="Et rum til at spørge, lære og nyde sammen.">Un espacio para preguntar, aprender y disfrutar juntos.</p>
+                    </a>
+
+                    <!-- 4) CLUB DE LOS GASTRONAUTAS -->
+                    <a href="construccion.html" class="modulo-card" style="background-color: #FFF0B8;">
+                        <div class="modulo-logo-box">
+                            <img src="Club_De_Los_Gastronautas.png" alt="Logo Club de los Gastronautas" class="modulo-logo-img">
+                        </div>
+                        <p class="modulo-desc trad"
+                           data-es="Unidos por la pasión de descubrir y compartir"
+                           data-en="United by the passion to discover and share"
+                           data-fr="Unis par la passion de découvrir et de partager"
+                           data-pt="Unidos pela paixão de descobrir e compartilhar"
+                           data-nl="Verenigd door de passie om te ontdekken en te delen"
+                           data-da="Forenet af passionen for at opdage og dele">Unidos por la pasión de descubrir y compartir</p>
+                    </a>
+
+                    <!-- 5) ENTUSIASTAS DEL SABOR -->
+                    <a href="construccion.html" class="modulo-card" style="background-color: #FFF0B8;">
+                        <div class="modulo-logo-box">
+                            <img src="Entusiastas del Sabor.png" alt="Logo Entusiastas del Sabor" class="modulo-logo-img">
+                        </div>
+                        <p class="modulo-desc trad"
+                           data-es="Confían en nosotros y nos ayudan a crecer"
+                           data-en="They trust us and help us grow"
+                           data-fr="Ils nous font confiance et nous aident à grandir"
+                           data-pt="Confiam em nós e nos ajudam a crescer"
+                           data-nl="Ze vertrouwen op ons en helpen ons groeien"
+                           data-da="De stoler på os og hjælper os med at vokse">Confían en nosotros y nos ayudan a crecer</p>
+                    </a>
+                </div>
             </div>
 
             <button type="button" class="carousel-arrow" id="btn-next-modulo" onclick="moverCarrusel(1)" title="Siguiente tarjeta" aria-label="Siguiente tarjeta">›</button>
@@ -1707,6 +1758,10 @@
             if (input) input.value = '';
         }
 
+        /* CARRUSEL SUAVE CON VENTANA EXACTA (SIN TARJETAS CORTADAS) */
+        let carruselAnimando = false;
+        let pasoCarruselPx = 286;
+
         function actualizarVisibilidadFlechas() {
             const track = document.getElementById('modulos-track');
             const prevBtn = document.getElementById('btn-prev-modulo');
@@ -1714,23 +1769,84 @@
             if (!track || !prevBtn || !nextBtn) return;
 
             const cantidadTarjetas = track.querySelectorAll('.modulo-card').length;
-            const displayValue = cantidadTarjetas > 3 ? 'inline-flex' : 'none';
+            const visibles = window.innerWidth <= 850 ? 1 : 3;
+            const displayValue = cantidadTarjetas > visibles ? 'inline-flex' : 'none';
             prevBtn.style.display = displayValue;
             nextBtn.style.display = displayValue;
         }
 
+        function ajustarAnchoTarjetas() {
+            const wrapper = document.getElementById('modulos-carousel-wrapper');
+            const viewport = document.getElementById('modulos-viewport');
+            const track = document.getElementById('modulos-track');
+            const prevBtn = document.getElementById('btn-prev-modulo');
+            const nextBtn = document.getElementById('btn-next-modulo');
+            if (!wrapper || !viewport || !track) return;
+
+            const visibles = window.innerWidth <= 850 ? 1 : 3;
+            const gap = window.innerWidth <= 850 ? 12 : 16;
+            const arrowGap = window.innerWidth <= 850 ? 8 : 18;
+
+            const btnW = (prevBtn && prevBtn.style.display !== 'none') ? prevBtn.offsetWidth : 0;
+            const btnW2 = (nextBtn && nextBtn.style.display !== 'none') ? nextBtn.offsetWidth : 0;
+            const espacioFlechas = btnW + btnW2 + (btnW ? arrowGap : 0) + (btnW2 ? arrowGap : 0);
+
+            const anchoDisponible = Math.max(200, wrapper.clientWidth - espacioFlechas);
+            const anchoTarjeta = Math.floor((anchoDisponible - gap * (visibles - 1)) / visibles);
+            const anchoFinal = Math.max(180, Math.min(315, anchoTarjeta));
+
+            const anchoViewportExacto = anchoFinal * visibles + gap * (visibles - 1);
+
+            track.style.setProperty('--card-ancho', anchoFinal + 'px');
+            track.style.setProperty('--card-gap', gap + 'px');
+            viewport.style.width = anchoViewportExacto + 'px';
+
+            pasoCarruselPx = anchoFinal + gap;
+
+            track.classList.add('sin-transicion');
+            track.style.transform = 'translateX(0px)';
+            void track.offsetWidth;
+            track.classList.remove('sin-transicion');
+        }
+
         function moverCarrusel(direccion) {
             const track = document.getElementById('modulos-track');
-            if (!track) return;
+            if (!track || carruselAnimando) return;
             const tarjetas = Array.from(track.querySelectorAll('.modulo-card'));
-            if (tarjetas.length <= 3) return;
+            const visibles = window.innerWidth <= 850 ? 1 : 3;
+            if (tarjetas.length <= visibles) return;
+
+            carruselAnimando = true;
 
             if (direccion > 0) {
-                track.appendChild(tarjetas[0]);
-            } else if (direccion < 0) {
+                track.style.transform = `translateX(-${pasoCarruselPx}px)`;
+                const onEnd = (e) => {
+                    if (e.propertyName !== 'transform') return;
+                    track.removeEventListener('transitionend', onEnd);
+                    track.classList.add('sin-transicion');
+                    track.appendChild(tarjetas[0]);
+                    track.style.transform = 'translateX(0px)';
+                    void track.offsetWidth;
+                    track.classList.remove('sin-transicion');
+                    carruselAnimando = false;
+                    reproducirVideoVoces();
+                };
+                track.addEventListener('transitionend', onEnd);
+            } else {
+                track.classList.add('sin-transicion');
                 track.insertBefore(tarjetas[tarjetas.length - 1], tarjetas[0]);
+                track.style.transform = `translateX(-${pasoCarruselPx}px)`;
+                void track.offsetWidth;
+                track.classList.remove('sin-transicion');
+                track.style.transform = 'translateX(0px)';
+                const onEnd = (e) => {
+                    if (e.propertyName !== 'transform') return;
+                    track.removeEventListener('transitionend', onEnd);
+                    carruselAnimando = false;
+                    reproducirVideoVoces();
+                };
+                track.addEventListener('transitionend', onEnd);
             }
-            reproducirVideoVoces();
         }
 
         document.addEventListener('keydown', (e) => {
@@ -1740,25 +1856,10 @@
             if (e.key === 'ArrowRight') moverCarrusel(1);
         });
 
-        function ajustarAnchoTarjetas() {
-            const track = document.getElementById('modulos-track');
-            if (!track) return;
-
-            const estilos = window.getComputedStyle(track);
-            const gap = parseFloat(estilos.gap || estilos.columnGap) || 16;
-            const padIzq = parseFloat(estilos.paddingLeft) || 0;
-            const padDer = parseFloat(estilos.paddingRight) || 0;
-            const anchoInterior = track.clientWidth - padIzq - padDer;
-
-            const tarjetasVisibles = window.innerWidth <= 850 ? 1 : 3;
-            const anchoTarjeta = Math.floor((anchoInterior - gap * (tarjetasVisibles - 1)) / tarjetasVisibles);
-            const anchoFinal = Math.max(180, Math.min(315, anchoTarjeta));
-
-            track.style.setProperty('--card-ancho', anchoFinal + 'px');
-            track.scrollLeft = 0;
-        }
-
-        window.addEventListener('resize', ajustarAnchoTarjetas);
+        window.addEventListener('resize', () => {
+            actualizarVisibilidadFlechas();
+            ajustarAnchoTarjetas();
+        });
 
         actualizarVisibilidadFlechas();
         mostrarMenuChat();
