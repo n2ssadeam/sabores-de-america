@@ -17,6 +17,7 @@
             --colibri-verde: #2E9E44;
             --colibri-turquesa: #0099B8;
             --colibri-naranja: #F26522;
+            --colibri-naranja-oscuro: #C84B11;
             --colibri-amarillo: #FDB813;
             /* Fondo del body en la gama del logo */
             --colibri-fondo: #CFECE3;
@@ -24,6 +25,7 @@
             /* Color claro visible elegido para el header: Amarillo Manteca / Vainilla Claro */
             --header-bg-claro: #FFF3C4;
             --header-borde-claro: #F3D98B;
+            --footer-bg-verde: #96D4B8;
             /* Colores genéricos del país (fáciles de cambiar al clonar la plantilla) */
             --pais-primario: #74ACDF;
             --pais-secundario: #FFFFFF;
@@ -290,7 +292,7 @@
             flex-wrap: wrap;
             justify-content: flex-end;
             gap: 10px;
-            padding: 12px 5% 0 5%;
+            padding: 10px 2% 0 2%;
             flex-shrink: 0;
         }
 
@@ -324,76 +326,441 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 16px 5% 48px 5%;
-            gap: 22px;
+            padding: 6px 2% 64px 2%;
+            gap: 14px;
         }
 
-        .pais-container {
+        .pais-container,
+        .ficha-comun-wrapper {
             width: 100%;
-            max-width: 1240px;
+            max-width: 1760px;
             display: flex;
             flex-direction: column;
-            gap: 22px;
+            align-items: stretch;
+            gap: 14px;
         }
 
-        /* =========================================================
-           FRANJA COMÚN HORIZONTAL (IZQUIERDA A DERECHA)
-           1) Bandera | 2) Reloj Analógico | 3) Identidad + Mapa Google | 4) Prácticos | 5) En un vistazo
-           ========================================================= */
+        .ficha-comun-wrapper {
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .ficha-externa-titulo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.65em;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--colibri-esmeralda);
+            margin: 0 0 0 4px;
+            letter-spacing: 0.4px;
+            align-self: flex-start;
+        }
+
+        /* FRANJA COMÚN HORIZONTAL */
         .ficha-comun-strip {
-            background-color: #FFF3C4;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: var(--header-bg-claro);
             border: 2px solid var(--header-borde-claro);
             border-top: 6px solid var(--pais-primario);
             border-radius: 16px;
-            padding: 18px 22px;
+            padding: 18px 20px;
             box-shadow: 0 6px 18px rgba(38, 50, 56, 0.12);
             display: grid;
-            grid-template-columns: auto auto 1.45fr 1fr 0.95fr;
-            gap: 20px;
-            align-items: start;
+            grid-template-columns: 310px 240px 235px minmax(0, 1.5fr);
+            gap: 14px 16px;
+            align-items: stretch;
+            overflow: hidden;
         }
 
-        /* 1) Bandera */
+        /* 1) Bandera, Ciudad Capital y Clima */
         .ficha-bandera-box {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
-            align-self: center;
+            gap: 8px;
+            align-self: start;
+            padding-top: 2px;
+            text-align: center;
+            min-width: 0;
         }
 
         .ficha-bandera-img {
-            width: 132px;
+            width: 120px;
             height: auto;
             aspect-ratio: 4 / 3;
             object-fit: cover;
             border-radius: 10px;
             border: 2px solid #ffffff;
             box-shadow: 0 4px 10px rgba(38, 50, 56, 0.22);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ficha-bandera-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 14px rgba(0, 122, 94, 0.28);
         }
 
         .ficha-bandera-label {
-            font-size: 0.72em;
+            font-size: 0.78em;
             font-weight: bold;
-            color: #455A64;
+            color: #111111;
             text-align: center;
-            max-width: 135px;
+            max-width: 180px;
         }
 
-        /* 2) Reloj Analógico */
-        .ficha-reloj-box {
+        .ficha-bandera-label-trigger {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .ficha-bandera-label-trigger:hover,
+        .ficha-bandera-label-trigger:focus-visible {
+            color: var(--colibri-esmeralda);
+            outline: none;
+        }
+
+        .ficha-capital-bandera {
+            margin-top: 23px;
+            padding-top: 0;
+            width: 100%;
+            align-items: center;
+            text-align: center;
+        }
+
+        .ficha-capital-bandera .capital-row-inline {
+            justify-content: center;
+            width: 100%;
+        }
+
+        .ficha-capital-bandera .ficha-dato-valor {
+            font-size: 0.72em;
+            line-height: 1.3;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        /* Pop-up flotante compartido */
+        .map-popup-overlay {
+            position: fixed;
+            z-index: 3000;
+            width: 340px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 2px solid var(--colibri-verde);
+            border-top: 5px solid var(--pais-primario);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(38, 50, 56, 0.28);
+            padding: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px) scale(0.97);
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+            pointer-events: none;
+        }
+
+        .map-popup-overlay.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .map-popup-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            gap: 8px;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .map-popup-header.is-dragging {
+            cursor: grabbing;
+        }
+
+        .map-popup-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.92em;
+            color: var(--colibri-naranja-oscuro);
+            margin: 0;
+        }
+
+        .map-popup-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .map-popup-close {
+            background: transparent;
+            border: none;
+            font-size: 1.2em;
+            line-height: 1;
+            color: var(--colibri-turquesa);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .map-popup-close:hover {
+            background: #ECEFF1;
+            color: var(--colibri-naranja);
+        }
+
+        .map-popup-iframe {
+            width: 100%;
+            height: 220px;
+            border: 0;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .capital-popup-video {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            background: #000000;
+        }
+
+        /* Pop-up calendario */
+        .calendar-popup-overlay {
+            width: 270px;
+            padding: 12px;
+        }
+
+        .calendar-day-banner {
+            background: #E8F5E9;
+            border: 1px solid #A5D6A7;
+            color: var(--colibri-esmeralda);
+            border-radius: 8px;
+            padding: 5px 8px;
+            text-align: center;
+            font-size: 0.82em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            text-align: center;
+            font-size: 0.74em;
+        }
+
+        .calendar-weekday {
+            font-weight: 700;
+            color: var(--colibri-naranja-oscuro);
+            padding: 2px 0;
+        }
+
+        .calendar-day {
+            padding: 4px 0;
+            border-radius: 6px;
+            color: #263238;
+            font-weight: 600;
+        }
+
+        .calendar-day.is-today {
+            background: var(--colibri-naranja);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(242, 101, 34, 0.35);
+        }
+
+        .capital-row-inline {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 8px;
+        }
+
+        .capital-trigger {
+            cursor: pointer;
+            color: var(--colibri-esmeralda);
+            display: inline-block;
+            text-decoration: underline dotted rgba(0, 122, 94, 0.45);
+            text-underline-offset: 3px;
+            transition: color 0.2s;
+        }
+
+        .capital-trigger:hover,
+        .capital-trigger:focus-visible {
+            color: var(--colibri-naranja);
+            outline: none;
+        }
+
+        .clima-inline-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #E2B857;
+            font-size: 0.72em;
+            font-weight: 700;
+            color: #1B4D3E;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+        .clima-inline-label {
+            color: var(--colibri-naranja-oscuro);
+        }
+
+        .ficha-capital-clima {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 5px;
-            padding-right: 16px;
-            border-right: 2px dashed #E2B857;
-            align-self: center;
+            margin-top: 8px;
+        }
+
+        .mejor-mes-visita {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            margin-top: 8px;
+            line-height: 1.3;
+        }
+
+        .mejor-mes-visita .ficha-dato-detalle {
+            white-space: pre-wrap;
+        }
+
+        .cotizacion-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-top: 3px;
+            font-size: 0.78em;
+            font-weight: 700;
+            color: #1B4D3E;
+            font-family: 'Courier New', monospace;
+        }
+
+        .cotizacion-meta {
+            font-family: 'Verdana', sans-serif;
+            font-size: 0.86em;
+            font-weight: normal;
+            color: var(--colibri-turquesa);
+        }
+
+        .aeropuertos-lista,
+        .enlaces-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 2px;
+        }
+
+        .consulados-link,
+        .guia-link {
+            position: relative;
+            z-index: 10;
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 4px;
+            font-size: 0.85em;
+            font-weight: 700;
+            color: var(--colibri-esmeralda);
+            text-decoration: none;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.28;
+        }
+
+        .aeropuerto-link {
+            position: relative;
+            z-index: 10;
+            display: inline;
+            font-size: 0.77em;
+            font-weight: 700;
+            color: var(--colibri-esmeralda);
+            text-decoration: none;
+            white-space: normal;
+            line-height: 1.32;
+        }
+
+        .ficha-capital-clima .consulados-link {
+            font-size: 0.78em;
+            margin-top: 0;
+            white-space: nowrap;
+        }
+
+        .consulados-link {
+            margin-top: 3px;
+        }
+
+        .consulados-link:hover,
+        .aeropuerto-link:hover,
+        .guia-link:hover {
+            color: var(--colibri-naranja);
+            text-decoration: underline;
+        }
+
+        /* 2) Reloj Analógico */
+        .ficha-reloj-box {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            width: 100%;
+            min-width: 0;
+            padding-right: 20px;
+            padding-top: 0;
+            align-self: stretch;
+            box-sizing: border-box;
+        }
+
+        .ficha-reloj-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -6px;
+            bottom: 0;
+            width: 1.5px;
+            background-color: #E2B857;
+        }
+
+        .ficha-reloj-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 2px;
+            margin: 0;
+        }
+
+        .ficha-reloj-header .ficha-info-col-titulo {
+            width: 100%;
+            text-align: center;
+        }
+
+        .ficha-reloj-huso-sub {
+            font-family: 'Courier New', monospace;
+            font-size: 0.72em;
+            font-weight: bold;
+            color: var(--colibri-turquesa);
+            text-align: center;
+            line-height: 1.15;
+            margin-top: 2px;
         }
 
         .analog-clock-svg {
-            width: 96px;
-            height: 96px;
+            width: 118px;
+            height: 118px;
             filter: drop-shadow(0 3px 6px rgba(38, 50, 56, 0.2));
         }
 
@@ -401,32 +768,65 @@
             transition: fill 0.4s ease, stroke 0.4s ease;
         }
 
+        .analog-clock-numbers {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-anchor: middle;
+            dominant-baseline: central;
+            user-select: none;
+            transition: fill 0.4s ease;
+        }
+
         .ficha-reloj-meta {
             display: inline-flex;
+            flex-direction: column;
             align-items: center;
-            gap: 4px;
-            background: #ffffff;
-            border: 1px solid var(--colibri-borde);
-            border-radius: 999px;
-            padding: 2px 9px;
-            font-size: 0.72em;
+            gap: 3px;
+            background: transparent;
+            border: none;
+            padding: 2px 4px;
+            font-size: 0.86em;
             font-weight: bold;
             color: #1B4D3E;
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .ficha-reloj-momento {
+            color: var(--colibri-esmeralda);
+            font-size: 1.02em;
             white-space: nowrap;
         }
 
-        /* 3, 4 y 5) Bloques de información */
+        .ficha-reloj-fecha {
+            color: #263238;
+            font-size: 0.94em;
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .ficha-reloj-fecha:hover,
+        .ficha-reloj-fecha:focus-visible {
+            color: var(--colibri-naranja);
+            outline: none;
+        }
+
+        /* 3 y 4) Identidad y Guía del viajero */
         .ficha-info-col {
             display: flex;
             flex-direction: column;
             gap: 8px;
             min-width: 0;
+            padding-left: 6px;
         }
 
         .ficha-info-col-titulo {
             font-family: 'Fredoka', sans-serif;
-            font-size: 0.92em;
-            color: var(--colibri-esmeralda);
+            font-size: 1.02em;
+            color: var(--colibri-naranja-oscuro);
             text-transform: uppercase;
             letter-spacing: 0.6px;
             border-bottom: 1.5px solid #E2B857;
@@ -434,45 +834,58 @@
             margin: 0 0 2px 0;
         }
 
+        .ficha-info-col .ficha-info-col-titulo {
+            font-size: 0.94em;
+        }
+
         .ficha-dato {
             display: flex;
             flex-direction: column;
-            line-height: 1.25;
+            line-height: 1.3;
+            min-width: 0;
         }
 
         .ficha-dato-label {
-            font-size: 0.72em;
+            font-size: 0.79em;
             font-weight: bold;
-            color: #546E7A;
+            color: var(--colibri-naranja-oscuro);
             text-transform: uppercase;
             letter-spacing: 0.3px;
         }
 
         .ficha-dato-valor {
-            font-size: 0.88em;
+            font-size: 0.95em;
             font-weight: 700;
             color: #1B262C;
         }
 
-        /* MAPA EMBEBIDO DE GOOGLE MAPS EN REGIÓN */
-        .atlas-map-embed-card {
-            background: #ffffff;
-            border: 1.5px solid var(--colibri-borde);
-            border-radius: 10px;
-            padding: 6px;
-            box-shadow: 0 2px 6px rgba(0, 122, 94, 0.1);
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            margin-top: 3px;
+        .ficha-dato-detalle {
+            font-size: 0.87em;
+            font-weight: 600;
+            color: #37474F;
+            line-height: 1.35;
         }
 
-        .atlas-map-iframe {
-            width: 100%;
-            height: 120px;
-            border: 0;
-            border-radius: 7px;
-            display: block;
+        .ficha-dato-nowrap {
+            white-space: nowrap;
+        }
+
+        .ficha-info-col .ficha-dato-label {
+            font-size: 0.71em;
+        }
+
+        .ficha-info-col .ficha-dato-valor {
+            font-size: 0.85em;
+        }
+
+        .ficha-info-col .ficha-dato-detalle {
+            font-size: 0.76em;
+            line-height: 1.32;
+        }
+
+        .ficha-info-col .consulados-link,
+        .ficha-info-col .guia-link {
+            font-size: 0.77em;
         }
 
         .atlas-map-footer {
@@ -496,20 +909,40 @@
             text-decoration: underline;
         }
 
-        @media (max-width: 1120px) {
+        /* PIE DE PÁGINA FIJO */
+        .main-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1000;
+            background-color: var(--footer-bg-verde);
+            border-top: 2px solid var(--colibri-naranja);
+            text-align: center;
+            padding: 11px 5%;
+            font-size: 0.82em;
+            font-weight: 600;
+            color: #1B4D3E;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 1240px) {
             .ficha-comun-strip {
-                grid-template-columns: auto auto 1.4fr 1fr;
+                grid-template-columns: 295px 235px 1fr;
             }
-            .ficha-info-col.col-extra {
+            .ficha-info-col.col-viajero {
                 grid-column: 1 / -1;
-                flex-direction: row;
-                flex-wrap: wrap;
-                gap: 18px;
-                border-top: 1.5px dashed #E2B857;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px 24px;
+                border-top: 1.5px solid #E2B857;
                 padding-top: 12px;
+                padding-left: 0;
             }
-            .ficha-info-col.col-extra .ficha-info-col-titulo {
-                width: 100%;
+            .ficha-info-col.col-viajero .ficha-info-col-titulo {
+                grid-column: 1 / -1;
             }
         }
 
@@ -528,13 +961,24 @@
                 grid-template-columns: 1fr 1fr;
                 text-align: center;
             }
+            .ficha-bandera-box,
             .ficha-reloj-box {
-                border-right: none;
+                justify-self: center;
+            }
+            .ficha-reloj-box {
+                min-width: 0;
                 padding-right: 0;
+            }
+            .ficha-reloj-box::after {
+                display: none;
             }
             .ficha-info-col {
                 grid-column: 1 / -1;
                 text-align: left;
+                padding-left: 0;
+            }
+            .ficha-info-col.col-viajero {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -566,12 +1010,12 @@
 
         <div class="header-right-column">
             <div class="header-right">
-                <img src="https://flagicons.lipis.dev/flags/4x3/es.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('es')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/gb.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('en')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/fr.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('fr')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/pt.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('pt')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/nl.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('nl')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/dk.svg" class="flag-icon" onclick="event.stopPropagation(); traducir('da')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/es.svg" alt="Español" class="flag-icon" onclick="event.stopPropagation(); traducir('es')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/gb.svg" alt="English" class="flag-icon" onclick="event.stopPropagation(); traducir('en')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/fr.svg" alt="Français" class="flag-icon" onclick="event.stopPropagation(); traducir('fr')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/pt.svg" alt="Português" class="flag-icon" onclick="event.stopPropagation(); traducir('pt')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/nl.svg" alt="Nederlands" class="flag-icon" onclick="event.stopPropagation(); traducir('nl')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/dk.svg" alt="Dansk" class="flag-icon" onclick="event.stopPropagation(); traducir('da')">
             </div>
 
             <!-- RELOJ DE ESCRITORIO DIGITAL -->
@@ -610,140 +1054,510 @@
     <main class="pais-main-content">
         <div class="pais-container">
 
-            <!-- FRANJA COMÚN PARA TODOS LOS PAÍSES Y TERRITORIOS (IZQUIERDA A DERECHA) -->
-            <section class="ficha-comun-strip" aria-label="Ficha común del país o territorio">
-                <!-- 1) BANDERA -->
-                <div class="ficha-bandera-box">
-                    <img src="https://flagicons.lipis.dev/flags/4x3/ar.svg"
-                         alt="Bandera de Argentina"
-                         title="República Argentina"
-                         class="ficha-bandera-img">
-                    <span class="ficha-bandera-label trad"
-                          data-es="República Argentina"
-                          data-en="Argentine Republic"
-                          data-fr="République argentine"
-                          data-pt="República Argentina"
-                          data-nl="Argentijnse Republiek"
-                          data-da="Den Argentinske Republik">República Argentina</span>
-                </div>
+            <!-- FRANJA COMÚN PARA TODOS LOS PAÍSES Y TERRITORIOS -->
+            <div class="ficha-comun-wrapper">
+                <h2 class="ficha-externa-titulo trad"
+                    data-es="Información general"
+                    data-en="General information"
+                    data-fr="Informations générales"
+                    data-pt="Informações gerais"
+                    data-nl="Algemene informatie"
+                    data-da="Generel information">Información general</h2>
 
-                <!-- 2) RELOJ ANALÓGICO EN VIVO -->
-                <div class="ficha-reloj-box" title="Hora local en vivo">
-                    <svg class="analog-clock-svg" viewBox="0 0 100 100" aria-label="Reloj analógico">
-                        <circle id="analog-face" class="reloj-face" cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#007A5E" stroke-width="4" />
-                        <g id="analog-ticks" stroke="#263238" stroke-linecap="round">
-                            <line x1="50" y1="8" x2="50" y2="15" stroke-width="2.6" />
-                            <line x1="50" y1="85" x2="50" y2="92" stroke-width="2.6" />
-                            <line x1="8" y1="50" x2="15" y2="50" stroke-width="2.6" />
-                            <line x1="85" y1="50" x2="92" y2="50" stroke-width="2.6" />
-                            <line x1="71" y1="13.6" x2="68.5" y2="18" stroke-width="1.6" />
-                            <line x1="86.4" y1="29" x2="82" y2="31.5" stroke-width="1.6" />
-                            <line x1="86.4" y1="71" x2="82" y2="68.5" stroke-width="1.6" />
-                            <line x1="71" y1="86.4" x2="68.5" y2="82" stroke-width="1.6" />
-                            <line x1="29" y1="86.4" x2="31.5" y2="82" stroke-width="1.6" />
-                            <line x1="13.6" y1="71" x2="18" y2="68.5" stroke-width="1.6" />
-                            <line x1="13.6" y1="29" x2="18" y2="31.5" stroke-width="1.6" />
-                            <line x1="29" y1="13.6" x2="31.5" y2="18" stroke-width="1.6" />
-                        </g>
-                        <line id="hand-hour" x1="50" y1="50" x2="50" y2="27" stroke="#263238" stroke-width="4" stroke-linecap="round" />
-                        <line id="hand-minute" x1="50" y1="50" x2="50" y2="18" stroke="#263238" stroke-width="2.6" stroke-linecap="round" />
-                        <line id="hand-second" x1="50" y1="54" x2="50" y2="15" stroke="#F26522" stroke-width="1.5" stroke-linecap="round" />
-                        <circle cx="50" cy="50" r="3.2" fill="#F26522" />
-                    </svg>
-                    <span class="ficha-reloj-meta" id="analog-meta">☀️ UTC-3</span>
-                </div>
+                <section class="ficha-comun-strip" aria-label="Información general del país o territorio">
+                    <!-- 1) BANDERA + CIUDAD CAPITAL + CLIMA Y SMN -->
+                    <div class="ficha-bandera-box">
+                        <img id="trigger-bandera-mapa"
+                             src="https://flagicons.lipis.dev/flags/4x3/ar.svg"
+                             alt="Bandera de Argentina"
+                             title="Pasá el mouse o hacé clic para ver el mapa"
+                             data-map-query="Argentina"
+                             class="ficha-bandera-img map-popup-trigger">
+                        <span id="trigger-mapa-pais"
+                              class="ficha-bandera-label ficha-bandera-label-trigger map-popup-trigger trad"
+                              tabindex="0"
+                              role="button"
+                              aria-haspopup="dialog"
+                              aria-controls="map-popup"
+                              data-map-query="Argentina"
+                              data-es="República Argentina"
+                              data-en="Argentine Republic"
+                              data-fr="République argentine"
+                              data-pt="República Argentina"
+                              data-nl="Argentijnse Republiek"
+                              data-da="Den Argentinske Republik"
+                              title="Pasá el mouse o hacé clic para ver el mapa">República Argentina</span>
 
-                <!-- 3) IDENTIDAD Y REGIÓN (CON MAPA DE GOOGLE MAPS) -->
-                <div class="ficha-info-col">
-                    <h2 class="ficha-info-col-titulo trad"
-                        data-es="Identidad"
-                        data-en="Identity"
-                        data-fr="Identité"
-                        data-pt="Identidade"
-                        data-nl="Identiteit"
-                        data-da="Identitet">Identidad</h2>
-                    <div class="ficha-dato">
-                        <span class="ficha-dato-label">Capital</span>
-                        <span class="ficha-dato-valor">Buenos Aires</span>
-                    </div>
-                    <div class="ficha-dato">
-                        <span class="ficha-dato-label">Región</span>
-                        <div class="atlas-map-embed-card">
-                            <iframe
-                                class="atlas-map-iframe"
-                                title="Mapa de Argentina en Google Maps"
-                                loading="lazy"
-                                referrerpolicy="no-referrer-when-downgrade"
-                                src="https://www.google.com/maps?q=Argentina&z=3&output=embed">
-                            </iframe>
-                            <div class="atlas-map-footer">
-                                <span class="ficha-dato-valor">Cono Sur · América del Sur</span>
-                                <a class="atlas-map-link"
-                                   href="https://www.google.com/maps/search/?api=1&query=Argentina"
+                        <div class="ficha-dato ficha-capital-bandera" id="trigger-capital-fila">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Ciudad capital"
+                                  data-en="Capital city"
+                                  data-fr="Ville capitale"
+                                  data-pt="Cidade capital"
+                                  data-nl="Hoofdstad"
+                                  data-da="Hovedstad">Ciudad capital</span>
+                            <div class="capital-row-inline">
+                                <span id="trigger-capital-video"
+                                      class="ficha-dato-valor capital-trigger trad"
+                                      tabindex="0"
+                                      role="button"
+                                      aria-haspopup="dialog"
+                                      aria-controls="capital-popup"
+                                      data-es="Ciudad Autónoma de Buenos Aires – CABA"
+                                      data-en="Autonomous City of Buenos Aires – CABA"
+                                      data-fr="Ville autonome de Buenos Aires – CABA"
+                                      data-pt="Cidade Autônoma de Buenos Aires – CABA"
+                                      data-nl="Autonome Stad Buenos Aires – CABA"
+                                      data-da="Autonome By Buenos Aires – CABA"
+                                      title="Pasá el mouse o hacé clic para ver el video">Ciudad Autónoma de Buenos Aires – CABA</span>
+                            </div>
+
+                            <div class="ficha-capital-clima">
+                                <span class="clima-inline-badge" title="Pronóstico Actual">
+                                    <span class="clima-inline-label trad"
+                                          data-es="Pronóstico Actual:"
+                                          data-en="Current Forecast:"
+                                          data-fr="Prévisions actuelles :"
+                                          data-pt="Previsão Atual:"
+                                          data-nl="Actuele voorspelling:"
+                                          data-da="Aktuel prognose:">Pronóstico Actual:</span>
+                                    <span id="clima-actual-valor">🌡️ -- °C</span>
+                                </span>
+                                <a id="link-smn-oficial"
+                                   class="consulados-link trad"
+                                   href="https://www.argentina.gob.ar/smn"
                                    target="_blank"
-                                   rel="noopener noreferrer">Abrir ↗</a>
+                                   rel="noopener noreferrer"
+                                   onclick="event.stopPropagation();"
+                                   data-es="🌦️ Servicio Meteorológico (Oficial) ↗"
+                                   data-en="🌦️ Meteorological Service (Official) ↗"
+                                   data-fr="🌦️ Service Météorologique (Officiel) ↗"
+                                   data-pt="🌦️ Serviço Meteorológico (Oficial) ↗"
+                                   data-nl="🌦️ Meteorologische Dienst (Officieel) ↗"
+                                   data-da="🌦️ Meteorologisk Tjeneste (Officiel) ↗">🌦️ Servicio Meteorológico (Oficial) ↗</a>
                             </div>
                         </div>
                     </div>
-                    <div class="ficha-dato">
-                        <span class="ficha-dato-label">Estatus · Gentilicio</span>
-                        <span class="ficha-dato-valor">País soberano · Argentino/a</span>
-                    </div>
-                </div>
 
-                <!-- 4) DATOS PRÁCTICOS -->
-                <div class="ficha-info-col">
-                    <h2 class="ficha-info-col-titulo trad"
-                        data-es="Datos prácticos"
-                        data-en="Key facts"
-                        data-fr="Infos pratiques"
-                        data-pt="Dados práticos"
-                        data-nl="Praktische info"
-                        data-da="Praktiske fakta">Datos prácticos</h2>
-                    <div class="ficha-dato">
-                        <span class="ficha-dato-label">Idioma</span>
-                        <span class="ficha-dato-valor">Español</span>
-                    </div>
-                    <div class="ficha-dato">
-                        <span class="ficha-dato-label">Moneda</span>
-                        <span class="ficha-dato-valor">Peso argentino (ARS)</span>
-                    </div>
-                    <div class="ficha-dato">
-                        <span class="ficha-dato-label">Tel. · Dominio</span>
-                        <span class="ficha-dato-valor">+54 · .ar</span>
-                    </div>
-                </div>
+                    <!-- 2) RELOJ ANALÓGICO EN VIVO -->
+                    <div class="ficha-reloj-box" title="Hora local en vivo">
+                        <div class="ficha-reloj-header">
+                            <h3 class="ficha-info-col-titulo trad"
+                                data-es="Hora oficial"
+                                data-en="Official time"
+                                data-fr="Heure officielle"
+                                data-pt="Hora oficial"
+                                data-nl="Officiële tijd"
+                                data-da="Officiel tid">Hora oficial</h3>
+                            <span class="ficha-reloj-huso-sub" id="analog-huso">ART · UTC-3</span>
+                        </div>
 
-                <!-- 5) CONTEXTO RÁPIDO -->
-                <div class="ficha-info-col col-extra">
-                    <h2 class="ficha-info-col-titulo trad"
-                        data-es="En un vistazo"
-                        data-en="At a glance"
-                        data-fr="En un coup d'œil"
-                        data-pt="Em resumo"
-                        data-nl="In een oogopslag"
-                        data-da="Overblik">En un vistazo</h2>
-                    <div class="ficha-dato">
-                        <span class="ficha-dato-label">Mejor época</span>
-                        <span class="ficha-dato-valor">Primavera y otoño</span>
+                        <svg class="analog-clock-svg" viewBox="0 0 100 100" aria-label="Reloj analógico">
+                            <circle id="analog-face" class="reloj-face" cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#007A5E" stroke-width="4" />
+                            <g id="analog-ticks" stroke="#263238" stroke-linecap="round">
+                                <line x1="50" y1="6.5" x2="50" y2="10.5" stroke-width="2" />
+                                <line x1="50" y1="89.5" x2="50" y2="93.5" stroke-width="2" />
+                                <line x1="6.5" y1="50" x2="10.5" y2="50" stroke-width="2" />
+                                <line x1="89.5" y1="50" x2="93.5" y2="50" stroke-width="2" />
+                            </g>
+                            <g id="analog-numbers" class="analog-clock-numbers" fill="#263238">
+                                <text x="50" y="16">12</text>
+                                <text x="67" y="20.5">1</text>
+                                <text x="79.5" y="33">2</text>
+                                <text x="84" y="50">3</text>
+                                <text x="79.5" y="67">4</text>
+                                <text x="67" y="79.5">5</text>
+                                <text x="50" y="84">6</text>
+                                <text x="33" y="79.5">7</text>
+                                <text x="20.5" y="67">8</text>
+                                <text x="16" y="50">9</text>
+                                <text x="20.5" y="33">10</text>
+                                <text x="33" y="20.5">11</text>
+                            </g>
+                            <line id="hand-hour" x1="50" y1="50" x2="50" y2="27" stroke="#263238" stroke-width="3.8" stroke-linecap="round" />
+                            <line id="hand-minute" x1="50" y1="50" x2="50" y2="19" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+                            <line id="hand-second" x1="50" y1="54" x2="50" y2="15" stroke="#F26522" stroke-width="1.4" stroke-linecap="round" />
+                            <circle cx="50" cy="50" r="3" fill="#F26522" />
+                        </svg>
+
+                        <div class="ficha-reloj-meta" id="analog-meta">
+                            <span class="ficha-reloj-momento" id="analog-momento">🌅 Mañana</span>
+                            <span class="ficha-reloj-fecha"
+                                  id="analog-fecha"
+                                  tabindex="0"
+                                  role="button"
+                                  aria-haspopup="dialog"
+                                  aria-controls="calendar-popup"
+                                  title="Pasá el mouse o hacé clic para ver el calendario">20 de diciembre de 2026</span>
+                        </div>
                     </div>
-                    <div class="ficha-dato">
-                        <span class="ficha-dato-label">Emblema culinario</span>
-                        <span class="ficha-dato-valor">Asado · Mate · Empanadas</span>
+
+                    <!-- 3) IDENTIDAD -->
+                    <div class="ficha-info-col">
+                        <h3 class="ficha-info-col-titulo trad"
+                            data-es="Identidad"
+                            data-en="Identity"
+                            data-fr="Identité"
+                            data-pt="Identidade"
+                            data-nl="Identiteit"
+                            data-da="Identitet">Identidad</h3>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Idioma"
+                                  data-en="Language"
+                                  data-fr="Langue"
+                                  data-pt="Idioma"
+                                  data-nl="Taal"
+                                  data-da="Sprog">Idioma</span>
+                            <span class="ficha-dato-valor trad"
+                                  data-es="Español"
+                                  data-en="Spanish"
+                                  data-fr="Espagnol"
+                                  data-pt="Espanhol"
+                                  data-nl="Spaans"
+                                  data-da="Spansk">Español</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Población actual"
+                                  data-en="Current population"
+                                  data-fr="Population actuelle"
+                                  data-pt="População atual"
+                                  data-nl="Huidige bevolking"
+                                  data-da="Nuværende befolkning">Población actual</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="≈ 46,6 millones (estimación)"
+                                  data-en="≈ 46.6 million (estimate)"
+                                  data-fr="≈ 46,6 millions (estimation)"
+                                  data-pt="≈ 46,6 milhões (estimativa)"
+                                  data-nl="≈ 46,6 miljoen (schatting)"
+                                  data-da="≈ 46,6 millioner (estimat)">≈ 46,6 millones (estimación)</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Tipo de gobierno"
+                                  data-en="Government type"
+                                  data-fr="Type de gouvernement"
+                                  data-pt="Tipo de governo"
+                                  data-nl="Regeringsvorm"
+                                  data-da="Styreform">Tipo de gobierno</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="República Presidencialista Federal"
+                                  data-en="Federal Presidential Republic"
+                                  data-fr="République présidentielle fédérale"
+                                  data-pt="República Presidencialista Federal"
+                                  data-nl="Federale presidentiële republiek"
+                                  data-da="Føderal præsidentiel republik">República Presidencialista Federal</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Independencia"
+                                  data-en="Independence"
+                                  data-fr="Indépendance"
+                                  data-pt="Independência"
+                                  data-nl="Onafhankelijkheid"
+                                  data-da="Uafhængighed">Independencia</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="9 de julio de 1816 (de España)"
+                                  data-en="July 9, 1816 (from Spain)"
+                                  data-fr="9 juillet 1816 (de l'Espagne)"
+                                  data-pt="9 de julho de 1816 (da Espanha)"
+                                  data-nl="9 juli 1816 (van Spanje)"
+                                  data-da="9. juli 1816 (fra Spanien)">9 de julio de 1816 (de España)</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Comunicaciones y red"
+                                  data-en="Communications & web"
+                                  data-fr="Communications et web"
+                                  data-pt="Comunicações e rede"
+                                  data-nl="Communicatie en web"
+                                  data-da="Kommunikation og net">Comunicaciones y red</span>
+                            <span class="ficha-dato-detalle ficha-dato-nowrap trad"
+                                  data-es="📞 Código telefónico: +54"
+                                  data-en="📞 Calling code: +54"
+                                  data-fr="📞 Indicatif : +54"
+                                  data-pt="📞 Código do país: +54"
+                                  data-nl="📞 Landnummer: +54"
+                                  data-da="📞 Landekode: +54">📞 Código telefónico: +54</span>
+                            <span class="ficha-dato-detalle ficha-dato-nowrap trad"
+                                  data-es="🌐 Dominio de internet: .ar"
+                                  data-en="🌐 Internet domain: .ar"
+                                  data-fr="🌐 Domaine internet : .ar"
+                                  data-pt="🌐 Domínio de internet: .ar"
+                                  data-nl="🌐 Internetdomein: .ar"
+                                  data-da="🌐 Internetdomæne: .ar">🌐 Dominio de internet: .ar</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Moneda y cotización"
+                                  data-en="Currency & exchange rate"
+                                  data-fr="Monnaie et taux"
+                                  data-pt="Moeda e cotação"
+                                  data-nl="Valuta en koers"
+                                  data-da="Valuta og kurs">Moneda y cotización</span>
+                            <span class="ficha-dato-valor trad"
+                                  data-es="Peso argentino (ARS)"
+                                  data-en="Argentine peso (ARS)"
+                                  data-fr="Peso argentin (ARS)"
+                                  data-pt="Peso argentino (ARS)"
+                                  data-nl="Argentijnse peso (ARS)"
+                                  data-da="Argentinsk peso (ARS)">Peso argentino (ARS)</span>
+                            <div class="cotizacion-lista" id="cotizacion-ars">
+                                <span id="rate-usd">1 USD ≈ cargando…</span>
+                                <span id="rate-eur">1 EUR ≈ cargando…</span>
+                                <span id="rate-brl">1 BRL ≈ cargando…</span>
+                                <span class="cotizacion-meta" id="rate-status"></span>
+                            </div>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Religión oficial"
+                                  data-en="Official religion"
+                                  data-fr="Religion officielle"
+                                  data-pt="Religião oficial"
+                                  data-nl="Officiële religie"
+                                  data-da="Officiel religion">Religión oficial</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="Sin religión oficial (libertad de culto)."
+                                  data-en="No official religion (freedom of worship)."
+                                  data-fr="Sans religion officielle (liberté de culte)."
+                                  data-pt="Sem religião oficial (liberdade de culto)."
+                                  data-nl="Geen officiële religie (godsdienstvrijheid)."
+                                  data-da="Ingen officiel religion (religionsfrihed).">Sin religión oficial (libertad de culto).</span>
+                        </div>
                     </div>
-                    <div class="ficha-dato">
-                        <span class="ficha-dato-label">Población aprox.</span>
-                        <span class="ficha-dato-valor">46 millones</span>
+
+                    <!-- 4) GUÍA DEL VIAJERO -->
+                    <div class="ficha-info-col col-viajero">
+                        <h3 class="ficha-info-col-titulo trad"
+                            data-es="Guía del viajero"
+                            data-en="Traveler's guide"
+                            data-fr="Guide du voyageur"
+                            data-pt="Guia do viajante"
+                            data-nl="Reisgids"
+                            data-da="Rejseguide">Guía del viajero</h3>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="🛂 Documentación"
+                                  data-en="🛂 Documentation"
+                                  data-fr="🛂 Documentation"
+                                  data-pt="🛂 Documentação"
+                                  data-nl="🛂 Documentatie"
+                                  data-da="🛂 Dokumentation">🛂 Documentación</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="Pasaporte vigente (o DNI para países Mercosur). Muchas nacionalidades no requieren visa por turismo hasta 90 días."
+                                  data-en="Valid passport (or national ID for Mercosur). Many nationalities do not need a tourist visa for up to 90 days."
+                                  data-fr="Passeport valide (ou carte d'identité Mercosur). Sans visa touristique jusqu'à 90 jours pour de nombreuses nationalités."
+                                  data-pt="Passaporte válido (ou RG para Mercosul). Muitas nacionalidades não precisam de visto de turismo por até 90 dias."
+                                  data-nl="Geldig paspoort (of ID voor Mercosur). Veel nationaliteiten hebben geen toeristenvisum nodig tot 90 dagen."
+                                  data-da="Gyldigt pas (eller ID for Mercosur). Mange nationaliteter behøver ikke turistvisum i op til 90 dage.">Pasaporte vigente (o DNI para países Mercosur). Muchas nacionalidades no requieren visa por turismo hasta 90 días.</span>
+                            <a class="consulados-link trad"
+                               href="https://turismo.buenosaires.gob.ar/es/article/visa-embajadas-y-consulados"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               data-es="🏛️ Ver embajadas y consulados en Argentina ↗"
+                               data-en="🏛️ View embassies & consulates in Argentina ↗"
+                               data-fr="🏛️ Voir ambassades et consulats en Argentine ↗"
+                               data-pt="🏛️ Ver embaixadas e consulados na Argentina ↗"
+                               data-nl="🏛️ Bekijk ambassades en consulaten in Argentinië ↗"
+                               data-da="🏛️ Se ambassader og konsulater i Argentina ↗">🏛️ Ver embajadas y consulados en Argentina ↗</a>
+                            <div class="ficha-dato" style="margin-top:6px;">
+                                <span class="ficha-dato-label trad"
+                                      data-es="💉 Vacunas"
+                                      data-en="💉 Vaccines"
+                                      data-fr="💉 Vaccins"
+                                      data-pt="💉 Vacinas"
+                                      data-nl="💉 Vaccinaties"
+                                      data-da="💉 Vaccinationer">💉 Vacunas</span>
+                                <span class="ficha-dato-detalle trad"
+                                      data-es="Sin vacunas obligatorias de rutina para ingresar."
+                                      data-en="No routine mandatory vaccines for entry."
+                                      data-fr="Pas de vaccins obligatoires de routine à l'entrée."
+                                      data-pt="Sem vacinas obrigatórias de rotina na entrada."
+                                      data-nl="Geen verplichte standaardvaccinaties bij binnenkomst."
+                                      data-da="Ingen obligatoriske rutinevacciner ved indrejse.">Sin vacunas obligatorias de rutina para ingresar.</span>
+                                <a class="consulados-link trad"
+                                   href="https://www.argentina.gob.ar/salud/vacunas"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-es="🏥 Ministerio de Salud (oficial) ↗"
+                                   data-en="🏥 Ministry of Health (official) ↗"
+                                   data-fr="🏥 Ministère de la Santé (officiel) ↗"
+                                   data-pt="🏥 Ministério da Saúde (oficial) ↗"
+                                   data-nl="🏥 Ministerie van Volksgezondheid (officieel) ↗"
+                                   data-da="🏥 Sundhedsministeriet (officiel) ↗">🏥 Ministerio de Salud (oficial) ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Aeropuertos principales"
+                                  data-en="Main airports"
+                                  data-fr="Principaux aéroports"
+                                  data-pt="Principais aeroportos"
+                                  data-nl="Belangrijkste luchthavens"
+                                  data-da="Vigtigste lufthavne">Aeropuertos principales</span>
+                            <div class="aeropuertos-lista">
+                                <a class="aeropuerto-link trad"
+                                   href="https://www.aeropuertosargentina.com/es/eze"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-es="✈️ Ezeiza (EZE) – Internacional ↗"
+                                   data-en="✈️ Ezeiza (EZE) – International ↗"
+                                   data-fr="✈️ Ezeiza (EZE) – International ↗"
+                                   data-pt="✈️ Ezeiza (EZE) – Internacional ↗"
+                                   data-nl="✈️ Ezeiza (EZE) – Internationaal ↗"
+                                   data-da="✈️ Ezeiza (EZE) – International ↗">✈️ Ezeiza (EZE) – Internacional ↗</a>
+                                <a class="aeropuerto-link trad"
+                                   href="https://www.aeropuertosargentina.com/es/aep"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-es="🛫 Aeroparque Jorge Newbery (AEP) – Doméstico y regional ↗"
+                                   data-en="🛫 Aeroparque Jorge Newbery (AEP) – Domestic & regional ↗"
+                                   data-fr="🛫 Aeroparque Jorge Newbery (AEP) – Domestique et régional ↗"
+                                   data-pt="🛫 Aeroparque Jorge Newbery (AEP) – Doméstico e regional ↗"
+                                   data-nl="🛫 Aeroparque Jorge Newbery (AEP) – Binnenlands en regionaal ↗"
+                                   data-da="🛫 Aeroparque Jorge Newbery (AEP) – Indenrigs og regional ↗">🛫 Aeroparque Jorge Newbery (AEP) – Doméstico y regional ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="🧭 Turismo"
+                                  data-en="🧭 Tourism"
+                                  data-fr="🧭 Tourisme"
+                                  data-pt="🧭 Turismo"
+                                  data-nl="🧭 Toerisme"
+                                  data-da="🧭 Turisme">🧭 Turismo</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="Lugares, alojamiento, transporte y actividades"
+                                  data-en="Places, accommodation, transport and activities"
+                                  data-fr="Lieux, hébergement, transport et activités"
+                                  data-pt="Lugares, hospedagem, transporte e atividades"
+                                  data-nl="Plaatsen, accommodatie, vervoer en activiteiten"
+                                  data-da="Steder, overnatning, transport og aktiviteter">Lugares, alojamiento, transporte y actividades</span>
+                            <div class="enlaces-lista">
+                                <a class="guia-link trad"
+                                   href="https://www.argentina.travel"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-es="🌐 www.argentina.travel (oficial) ↗"
+                                   data-en="🌐 www.argentina.travel (official) ↗"
+                                   data-fr="🌐 www.argentina.travel (officiel) ↗"
+                                   data-pt="🌐 www.argentina.travel (oficial) ↗"
+                                   data-nl="🌐 www.argentina.travel (officieel) ↗"
+                                   data-da="🌐 www.argentina.travel (officiel) ↗">🌐 www.argentina.travel (oficial) ↗</a>
+                            </div>
+                            <div class="mejor-mes-visita">
+                                <span class="ficha-dato-label trad"
+                                      data-es="📅 Mejores meses para visitar"
+                                      data-en="📅 Best months to visit"
+                                      data-fr="📅 Meilleurs mois pour visiter"
+                                      data-pt="📅 Melhores meses para visitar"
+                                      data-nl="📅 Beste maanden om te bezoeken"
+                                      data-da="📅 Bedste måneder at besøge">📅 Mejores meses para visitar</span>
+                                <span class="ficha-dato-detalle trad"
+                                      data-es="Mar–May y Sep–Nov  |  Dic–Feb (Patagonia)"
+                                      data-en="Mar–May &amp; Sep–Nov  |  Dec–Feb (Patagonia)"
+                                      data-fr="Mars–Mai et Sept.–Nov.  |  Déc.–Févr. (Patagonie)"
+                                      data-pt="Mar–Mai e Set–Nov  |  Dez–Fev (Patagônia)"
+                                      data-nl="Mrt–Mei en Sep–Nov  |  Dec–Feb (Patagonië)"
+                                      data-da="Mar–Maj og Sep–Nov  |  Dec–Feb (Patagonien)">Mar–May y Sep–Nov  |  Dic–Feb (Patagonia)</span>
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </div>
 
         </div>
     </main>
 
+    <!-- PIE DE PÁGINA FIJO -->
+    <footer class="main-footer">
+        <span class="trad"
+              data-es="© 2026 Sabores de América — Todos los derechos reservados."
+              data-en="© 2026 Flavors of America — All rights reserved."
+              data-fr="© 2026 Saveurs d'Amérique — Tous droits réservés."
+              data-pt="© 2026 Sabores da América — Todos os direitos reservados."
+              data-nl="© 2026 Smaken van Amerika — Alle rechten voorbehouden."
+              data-da="© 2026 Amerikas Smage — Alle rettigheder forbeholdes.">© 2026 Sabores de América — Todos los derechos reservados.</span>
+    </footer>
+
+    <!-- POP-UP FLOTANTE DE GOOGLE MAPS -->
+    <div id="map-popup" class="map-popup-overlay" role="dialog" aria-label="Mapa en Google Maps">
+        <div class="map-popup-header">
+            <h3 id="map-popup-title" class="map-popup-title">República Argentina</h3>
+            <div class="map-popup-actions">
+                <button type="button" id="map-popup-close" class="map-popup-close" aria-label="Cerrar mapa">&times;</button>
+            </div>
+        </div>
+        <iframe id="map-popup-iframe"
+                class="map-popup-iframe"
+                title="Mapa de Argentina en Google Maps"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src=""></iframe>
+        <div class="atlas-map-footer" style="margin-top:6px;">
+            <span style="color:var(--colibri-turquesa);">Google Maps</span>
+            <a id="map-popup-link"
+               class="atlas-map-link"
+               href="https://www.google.com/maps/search/?api=1&query=Argentina"
+               target="_blank"
+               rel="noopener noreferrer">Abrir ↗</a>
+        </div>
+    </div>
+
+    <!-- POP-UP FLOTANTE CON VIDEO DE BUENOS AIRES -->
+    <div id="capital-popup" class="map-popup-overlay" role="dialog" aria-label="Video de Ciudad Autónoma de Buenos Aires – CABA">
+        <div class="map-popup-header" id="capital-popup-drag-handle" title="Arrastrá para mover">
+            <h3 class="map-popup-title">Ciudad Autónoma de Buenos Aires – CABA</h3>
+            <div class="map-popup-actions">
+                <button type="button" id="capital-popup-close" class="map-popup-close" aria-label="Cerrar video">&times;</button>
+            </div>
+        </div>
+        <video id="capital-popup-video"
+               class="capital-popup-video"
+               src="buenos_aires.mp4"
+               autoplay
+               controls
+               muted
+               loop
+               playsinline
+               preload="auto">
+            Tu navegador no soporta la reproducción de video.
+        </video>
+        <div class="atlas-map-footer" style="margin-top:6px;">
+            <span style="color:var(--colibri-turquesa);">Video local: buenos_aires.mp4</span>
+        </div>
+    </div>
+
+    <!-- POP-UP FLOTANTE DEL CALENDARIO -->
+    <div id="calendar-popup" class="map-popup-overlay calendar-popup-overlay" role="dialog" aria-label="Calendario">
+        <div class="map-popup-header">
+            <h3 id="calendar-popup-title" class="map-popup-title">Diciembre 2026</h3>
+            <div class="map-popup-actions">
+                <button type="button" id="calendar-popup-close" class="map-popup-close" aria-label="Cerrar calendario">&times;</button>
+            </div>
+        </div>
+        <div id="calendar-day-banner" class="calendar-day-banner">Hoy es domingo</div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+    </div>
+
     <script>
         let idiomaActual = 'es';
         const TIME_ZONE_PAIS = 'America/Argentina/Buenos_Aires';
+        const CODIGO_MONEDA = 'ARS';
+        const LAT_CAPITAL = -34.6037;
+        const LON_CAPITAL = -58.3816;
 
         const localesMapa = {
             es: 'es-ES',
@@ -763,6 +1577,15 @@
             da: 'UTC-3'
         };
 
+        const MOMENTOS_DIA = {
+            es: { madrugada: 'Madrugada', manana: 'Mañana', tarde: 'Tarde', noche: 'Noche' },
+            en: { madrugada: 'Early morning', manana: 'Morning', tarde: 'Afternoon', noche: 'Night' },
+            fr: { madrugada: 'Nuit', manana: 'Matin', tarde: 'Après-midi', noche: 'Soir / Nuit' },
+            pt: { madrugada: 'Madrugada', manana: 'Manhã', tarde: 'Tarde', noche: 'Noite' },
+            nl: { madrugada: 'Vroege ochtend', manana: 'Ochtend', tarde: 'Middag', noche: 'Nacht' },
+            da: { madrugada: 'Tidlig morgen', manana: 'Morgen', tarde: 'Eftermiddag', noche: 'Nat' }
+        };
+
         const NOMBRES_IDIOMAS = {
             es: ['Español', 'Inglés', 'Francés', 'Portugués', 'Neerlandés', 'Danés'],
             en: ['Spanish', 'English', 'French', 'Portuguese', 'Dutch', 'Danish'],
@@ -772,17 +1595,66 @@
             da: ['Spansk', 'Engelsk', 'Fransk', 'Portugisisk', 'Hollandsk', 'Dansk']
         };
 
+        const DIAS_CORTO_SEMANA = {
+            es: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
+            en: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+            fr: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+            pt: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
+            nl: ['M', 'D', 'W', 'D', 'V', 'Z', 'Z'],
+            da: ['M', 'T', 'O', 'T', 'F', 'L', 'S']
+        };
+
         function limpiarPrefijoPais(texto) {
             return texto.replace(/^(ar|es|en|fr|pt|nl|da)\b[\s,.-]*/i, '').trim();
         }
 
-        function actualizarRelojAnalogico(ahora, siglaTZ) {
+        function obtenerMomentoDelDia(hora24, lang) {
+            const t = MOMENTOS_DIA[lang] || MOMENTOS_DIA.es;
+            if (hora24 >= 0 && hora24 < 6)   return { icono: '🌌', texto: t.madrugada };
+            if (hora24 >= 6 && hora24 < 12)  return { icono: '🌅', texto: t.manana };
+            if (hora24 >= 12 && hora24 < 19) return { icono: '☀️', texto: t.tarde };
+            return { icono: '🌙', texto: t.noche };
+        }
+
+        function obtenerIconoClima(code) {
+            if (code === 0) return '☀️';
+            if (code >= 1 && code <= 3) return '⛅';
+            if (code === 45 || code === 48) return '🌫️';
+            if (code >= 51 && code <= 67) return '🌧️';
+            if (code >= 71 && code <= 77) return '❄️';
+            if (code >= 80 && code <= 82) return '🌦️';
+            if (code >= 95) return '⛈️';
+            return '🌡️';
+        }
+
+        async function cargarTemperaturaActual() {
+            const climaEl = document.getElementById('clima-actual-valor');
+            if (!climaEl) return;
+            try {
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT_CAPITAL}&longitude=${LON_CAPITAL}&current=temperature_2m,weather_code&timezone=${encodeURIComponent(TIME_ZONE_PAIS)}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                const temp = data?.current?.temperature_2m;
+                const code = data?.current?.weather_code;
+                if (typeof temp === 'number') {
+                    const icono = obtenerIconoClima(code);
+                    climaEl.textContent = `${icono} ${Math.round(temp)} °C`;
+                }
+            } catch (e) {
+                climaEl.textContent = '🌡️ -- °C';
+            }
+        }
+
+        function actualizarRelojAnalogico(ahora, siglaTZ, fechaSinDiaCapitalizada) {
             const handHour = document.getElementById('hand-hour');
             const handMinute = document.getElementById('hand-minute');
             const handSecond = document.getElementById('hand-second');
             const face = document.getElementById('analog-face');
             const ticks = document.getElementById('analog-ticks');
-            const meta = document.getElementById('analog-meta');
+            const numbers = document.getElementById('analog-numbers');
+            const fechaAnalogEl = document.getElementById('analog-fecha');
+            const momentoEl = document.getElementById('analog-momento');
+            const husoEl = document.getElementById('analog-huso');
             if (!handHour || !handMinute || !handSecond) return;
 
             const partes = new Intl.DateTimeFormat('en-US', {
@@ -811,12 +1683,17 @@
                 face.setAttribute('fill', esDia ? '#FFFFFF' : '#1E2A38');
                 face.setAttribute('stroke', esDia ? '#007A5E' : '#74ACDF');
                 ticks.setAttribute('stroke', esDia ? '#263238' : '#E0F2F1');
+                if (numbers) numbers.setAttribute('fill', esDia ? '#263238' : '#E0F2F1');
                 handHour.setAttribute('stroke', esDia ? '#263238' : '#FFFFFF');
                 handMinute.setAttribute('stroke', esDia ? '#263238' : '#FFFFFF');
             }
-            if (meta) {
-                meta.textContent = (esDia ? '☀️ ' : '🌙 ') + siglaTZ;
+
+            if (fechaAnalogEl && fechaSinDiaCapitalizada) {
+                fechaAnalogEl.textContent = fechaSinDiaCapitalizada;
             }
+            const momento = obtenerMomentoDelDia(h24, idiomaActual);
+            if (momentoEl) momentoEl.textContent = `${momento.icono} ${momento.texto}`;
+            if (husoEl) husoEl.textContent = `${siglaTZ} · UTC-3`;
         }
 
         function actualizarRelojArgentina() {
@@ -827,17 +1704,26 @@
             const locale = localesMapa[idiomaActual] || 'es-ES';
             const siglaTZ = siglasHusoHorario[idiomaActual] || 'ART';
 
-            if (fechaEl && horaEl && husoEl) {
-                const fechaRaw = ahora.toLocaleDateString(locale, {
-                    timeZone: TIME_ZONE_PAIS,
-                    weekday: 'long',
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                });
-                const fechaLimpia = limpiarPrefijoPais(fechaRaw);
-                const fechaCapitalizada = fechaLimpia.charAt(0).toUpperCase() + fechaLimpia.slice(1);
+            const fechaRaw = ahora.toLocaleDateString(locale, {
+                timeZone: TIME_ZONE_PAIS,
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            const fechaLimpia = limpiarPrefijoPais(fechaRaw);
+            const fechaCapitalizada = fechaLimpia.charAt(0).toUpperCase() + fechaLimpia.slice(1);
 
+            const fechaSinDiaRaw = ahora.toLocaleDateString(locale, {
+                timeZone: TIME_ZONE_PAIS,
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            const fechaSinDiaLimpia = limpiarPrefijoPais(fechaSinDiaRaw);
+            const fechaSinDiaCapitalizada = fechaSinDiaLimpia.charAt(0).toUpperCase() + fechaSinDiaLimpia.slice(1);
+
+            if (fechaEl && horaEl && husoEl) {
                 const horaStr = ahora.toLocaleTimeString(locale, {
                     timeZone: TIME_ZONE_PAIS,
                     hour: '2-digit',
@@ -851,7 +1737,98 @@
                 husoEl.textContent = siglaTZ;
             }
 
-            actualizarRelojAnalogico(ahora, siglaTZ);
+            actualizarRelojAnalogico(ahora, siglaTZ, fechaSinDiaCapitalizada);
+        }
+
+        function renderizarCalendarioPopup() {
+            const titleEl = document.getElementById('calendar-popup-title');
+            const bannerEl = document.getElementById('calendar-day-banner');
+            const gridEl = document.getElementById('calendar-grid');
+            if (!titleEl || !bannerEl || !gridEl) return;
+
+            const locale = localesMapa[idiomaActual] || 'es-ES';
+            const ahora = new Date();
+
+            const partesFecha = new Intl.DateTimeFormat('en-US', {
+                timeZone: TIME_ZONE_PAIS,
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric'
+            }).formatToParts(ahora);
+
+            const year = parseInt(partesFecha.find(p => p.type === 'year').value, 10);
+            const month = parseInt(partesFecha.find(p => p.type === 'month').value, 10) - 1;
+            const today = parseInt(partesFecha.find(p => p.type === 'day').value, 10);
+
+            const mesTitulo = ahora.toLocaleDateString(locale, {
+                timeZone: TIME_ZONE_PAIS,
+                month: 'long',
+                year: 'numeric'
+            });
+            titleEl.textContent = mesTitulo.charAt(0).toUpperCase() + mesTitulo.slice(1);
+
+            const diaNombre = ahora.toLocaleDateString(locale, {
+                timeZone: TIME_ZONE_PAIS,
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
+            bannerEl.textContent = diaNombre.charAt(0).toUpperCase() + diaNombre.slice(1);
+
+            const diasSemana = DIAS_CORTO_SEMANA[idiomaActual] || DIAS_CORTO_SEMANA.es;
+            let html = diasSemana.map(d => `<div class="calendar-weekday">${d}</div>`).join('');
+
+            const primerDiaSemana = (new Date(year, month, 1).getDay() + 6) % 7; // Lunes = 0
+            const totalDiasMes = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < primerDiaSemana; i++) {
+                html += `<div class="calendar-day"></div>`;
+            }
+            for (let dia = 1; dia <= totalDiasMes; dia++) {
+                const clase = dia === today ? 'calendar-day is-today' : 'calendar-day';
+                html += `<div class="${clase}">${dia}</div>`;
+            }
+            gridEl.innerHTML = html;
+        }
+
+        function formatearMoneda(valor) {
+            return new Intl.NumberFormat(localesMapa[idiomaActual] || 'es-ES', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(valor);
+        }
+
+        async function cargarCotizaciones() {
+            const usdEl = document.getElementById('rate-usd');
+            const eurEl = document.getElementById('rate-eur');
+            const brlEl = document.getElementById('rate-brl');
+            const statusEl = document.getElementById('rate-status');
+            if (!usdEl || !eurEl || !brlEl) return;
+
+            try {
+                const [resUsd, resEur, resBrl] = await Promise.all([
+                    fetch('https://open.er-api.com/v6/latest/USD'),
+                    fetch('https://open.er-api.com/v6/latest/EUR'),
+                    fetch('https://open.er-api.com/v6/latest/BRL')
+                ]);
+                const dataUsd = await resUsd.json();
+                const dataEur = await resEur.json();
+                const dataBrl = await resBrl.json();
+
+                const arsPorUsd = dataUsd?.rates?.[CODIGO_MONEDA];
+                const arsPorEur = dataEur?.rates?.[CODIGO_MONEDA];
+                const arsPorBrl = dataBrl?.rates?.[CODIGO_MONEDA];
+
+                if (arsPorUsd) usdEl.textContent = `1 USD = ${formatearMoneda(arsPorUsd)} ${CODIGO_MONEDA}`;
+                if (arsPorEur) eurEl.textContent = `1 EUR = ${formatearMoneda(arsPorEur)} ${CODIGO_MONEDA}`;
+                if (arsPorBrl) brlEl.textContent = `1 BRL = ${formatearMoneda(arsPorBrl)} ${CODIGO_MONEDA}`;
+                if (statusEl) statusEl.textContent = 'Tipo de cambio de referencia';
+            } catch (e) {
+                usdEl.textContent = '1 USD = sin conexión';
+                eurEl.textContent = '1 EUR = sin conexión';
+                brlEl.textContent = '1 BRL = sin conexión';
+                if (statusEl) statusEl.textContent = '';
+            }
         }
 
         function traducir(lang) {
@@ -861,7 +1838,11 @@
             document.querySelectorAll('.trad').forEach(el => {
                 const nuevoTexto = el.getAttribute('data-' + lang);
                 if (nuevoTexto) {
-                    el.innerText = nuevoTexto;
+                    if (el.classList.contains('trad-html')) {
+                        el.innerHTML = nuevoTexto;
+                    } else {
+                        el.innerText = nuevoTexto;
+                    }
                 }
             });
 
@@ -877,11 +1858,201 @@
                 }
             });
 
+            const popupTitle = document.getElementById('map-popup-title');
+            const trigger = document.getElementById('trigger-mapa-pais');
+            if (popupTitle && trigger) {
+                popupTitle.textContent = trigger.innerText;
+            }
+
             actualizarRelojArgentina();
+            renderizarCalendarioPopup();
         }
 
+        function configurarPopupHover(triggers, anchorEl, popup, closeBtn, onOpen, onClose, options = {}) {
+            if (!triggers.length || !popup) return;
+            let closeTimer = null;
+            let manuallyPositioned = false;
+
+            function posicionar() {
+                if (manuallyPositioned) return;
+                const rect = anchorEl.getBoundingClientRect();
+                const margin = 12;
+                const popupWidth = popup.offsetWidth || 340;
+                const popupHeight = popup.offsetHeight || 280;
+
+                let left = rect.left + (rect.width / 2) - (popupWidth / 2);
+                left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
+
+                let top = rect.bottom + 10;
+                if (top + popupHeight > window.innerHeight - margin) {
+                    top = Math.max(margin, rect.top - popupHeight - 10);
+                }
+
+                popup.style.left = `${left}px`;
+                popup.style.top = `${top}px`;
+            }
+
+            function abrir(sourceEl) {
+                clearTimeout(closeTimer);
+                if (onOpen) onOpen(sourceEl);
+                popup.classList.add('is-visible');
+                posicionar();
+            }
+
+            function cerrar() {
+                popup.classList.remove('is-visible');
+                manuallyPositioned = false;
+                if (onClose) onClose();
+            }
+
+            function programarCierre() {
+                if (options.keepOpenOnInteract && popup.matches(':hover')) return;
+                clearTimeout(closeTimer);
+                closeTimer = setTimeout(cerrar, 250);
+            }
+
+            triggers.forEach((el) => {
+                el.addEventListener('mouseenter', () => abrir(el));
+                el.addEventListener('focus', () => abrir(el));
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (popup.classList.contains('is-visible')) {
+                        cerrar();
+                    } else {
+                        abrir(el);
+                    }
+                });
+                el.addEventListener('mouseleave', programarCierre);
+            });
+
+            popup.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+            popup.addEventListener('mouseleave', programarCierre);
+            if (closeBtn) closeBtn.addEventListener('click', cerrar);
+            document.addEventListener('click', (e) => {
+                if (!popup.contains(e.target) && !triggers.some(t => t.contains(e.target))) {
+                    cerrar();
+                }
+            });
+            window.addEventListener('resize', () => {
+                if (popup.classList.contains('is-visible')) posicionar();
+            });
+
+            return {
+                markManuallyPositioned: () => { manuallyPositioned = true; },
+                cerrar
+            };
+        }
+
+        // Pop-up de Google Maps en Bandera y Nombre
+        (function () {
+            const triggers = Array.from(document.querySelectorAll('.map-popup-trigger'));
+            const anchor = document.getElementById('trigger-mapa-pais') || triggers[0];
+            const popup = document.getElementById('map-popup');
+            const iframe = document.getElementById('map-popup-iframe');
+            const titleEl = document.getElementById('map-popup-title');
+            const linkEl = document.getElementById('map-popup-link');
+            const closeBtn = document.getElementById('map-popup-close');
+            let mapLoaded = false;
+
+            configurarPopupHover(triggers, anchor, popup, closeBtn, (sourceEl) => {
+                const query = (sourceEl && sourceEl.getAttribute('data-map-query')) || 'Argentina';
+                if (!mapLoaded && iframe) {
+                    iframe.src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=3&output=embed`;
+                    if (linkEl) linkEl.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+                    mapLoaded = true;
+                }
+                if (titleEl && anchor) titleEl.textContent = anchor.innerText;
+            });
+        })();
+
+        // Pop-up de Calendario en la Fecha
+        (function () {
+            const trigger = document.getElementById('analog-fecha');
+            const popup = document.getElementById('calendar-popup');
+            const closeBtn = document.getElementById('calendar-popup-close');
+            if (!trigger || !popup) return;
+
+            configurarPopupHover([trigger], trigger, popup, closeBtn, () => {
+                renderizarCalendarioPopup();
+            });
+        })();
+
+        // Pop-up con video arrastrable y opaco
+        (function () {
+            const trigger = document.getElementById('trigger-capital-video');
+            const popup = document.getElementById('capital-popup');
+            const handle = document.getElementById('capital-popup-drag-handle');
+            const video = document.getElementById('capital-popup-video');
+            const closeBtn = document.getElementById('capital-popup-close');
+
+            if (!trigger || !popup) return;
+
+            const ctrl = configurarPopupHover(
+                [trigger],
+                trigger,
+                popup,
+                closeBtn,
+                () => {
+                    if (video) {
+                        video.muted = true;
+                        video.currentTime = 0;
+                        const playPromise = video.play();
+                        if (playPromise && typeof playPromise.catch === 'function') {
+                            playPromise.catch(() => {
+                                video.load();
+                                video.play().catch(() => {});
+                            });
+                        }
+                    }
+                },
+                () => {
+                    if (video) video.pause();
+                },
+                { keepOpenOnInteract: true }
+            );
+
+            if (handle) {
+                let dragging = false;
+                let offsetX = 0;
+                let offsetY = 0;
+
+                handle.addEventListener('pointerdown', (e) => {
+                    if (e.target.closest('button')) return;
+                    dragging = true;
+                    const rect = popup.getBoundingClientRect();
+                    offsetX = e.clientX - rect.left;
+                    offsetY = e.clientY - rect.top;
+                    handle.classList.add('is-dragging');
+                    handle.setPointerCapture(e.pointerId);
+                    if (ctrl) ctrl.markManuallyPositioned();
+                });
+
+                handle.addEventListener('pointermove', (e) => {
+                    if (!dragging) return;
+                    const margin = 8;
+                    const maxLeft = window.innerWidth - popup.offsetWidth - margin;
+                    const maxTop = window.innerHeight - popup.offsetHeight - margin;
+                    const left = Math.max(margin, Math.min(e.clientX - offsetX, maxLeft));
+                    const top = Math.max(margin, Math.min(e.clientY - offsetY, maxTop));
+                    popup.style.left = `${left}px`;
+                    popup.style.top = `${top}px`;
+                });
+
+                const stopDrag = () => {
+                    dragging = false;
+                    handle.classList.remove('is-dragging');
+                };
+
+                handle.addEventListener('pointerup', stopDrag);
+                handle.addEventListener('pointercancel', stopDrag);
+            }
+        })();
+
         traducir('es');
+        cargarCotizaciones();
+        cargarTemperaturaActual();
         setInterval(actualizarRelojArgentina, 1000);
+        setInterval(cargarTemperaturaActual, 10 * 60 * 1000);
     </script>
 </body>
 </html>
