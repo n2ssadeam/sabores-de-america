@@ -11,5 +11,19 @@
       "nl": "Cannelloni van Vuurlandse koningskrab",
       "da": "Cannelloni med kongekrabbe fra Ildlandet"
     }
+  },
+  {
+    "tipo": "pdf",
+    "archivo": "./Archivos/CANGREJO EXTASIS.pdf",
+    "fecha": "2026-12-20",
+    "titulo": {
+      "es": "Cangrejo Éxtasis",
+      "en": "Crab Ecstasy",
+      "fr": "Crabe Extase",
+      "pt": "Caranguejo Êxtase",
+      "nl": "Krab Extase",
+      "da": "Krabbe Ekstase"
+    }
   }
 ]
+```[cite: 4, 5]
