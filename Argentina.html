@@ -3,26 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>N2S</title>
+    <title>Argentina - La ruta del sabor</title>
     <link rel="icon" type="image/x-icon" href="icono_redondo.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Pacifico&display=swap" rel="stylesheet">
     <style>
         html {
             scroll-behavior: smooth;
         }
 
         :root {
-            --n2s-rojo: #E53935;
-            --n2s-naranja: #F26522;
-            --n2s-naranja-oscuro: #C84B11;
-            --n2s-amarillo: #FDB813;
-            --n2s-azul: #00A8FF;
-            --n2s-fondo: #111318;
-            --n2s-card: #1A1E26;
-            --n2s-borde: #2E3545;
-            --header-bg: #161922;
-            --header-borde: #F26522;
-            --footer-bg: #161922;
+            /* Paleta extraída del logo */
+            --colibri-esmeralda: #007A5E;
+            --colibri-verde: #2E9E44;
+            --colibri-turquesa: #0099B8;
+            --colibri-naranja: #F26522;
+            --colibri-naranja-oscuro: #C84B11;
+            --colibri-amarillo: #FDB813;
+            /* Fondo del body en la gama del logo */
+            --colibri-fondo: #CFECE3;
+            --colibri-borde: #B2DFDB;
+            /* Color claro visible elegido para el header: Amarillo Manteca / Vainilla Claro */
+            --header-bg-claro: #FFF3C4;
+            --header-borde-claro: #F3D98B;
+            --footer-bg-verde: #96D4B8;
+            /* Colores genéricos del país (fáciles de cambiar al clonar la plantilla) */
+            --pais-primario: #74ACDF;
+            --pais-secundario: #FFFFFF;
+            --pais-acento: #F6B40E;
+            --pais-borde-texto: #2C5E8A;
         }
 
         body {
@@ -32,11 +40,11 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: radial-gradient(circle at top center, #1E2433 0%, var(--n2s-fondo) 58%, #0B0D11 100%);
-            color: #F4F6FA;
+            background-color: var(--colibri-fondo);
+            color: #263238;
         }
 
-        /* ENCABEZADO */
+        /* ENCABEZADO ESTÁTICO IDÉNTICO AL ATLAS */
         .main-header {
             position: sticky;
             top: 0;
@@ -44,11 +52,12 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 3.5%;
-            background-color: var(--header-bg);
-            border-top: 3px solid var(--n2s-azul);
-            border-bottom: 2px solid var(--header-borde);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            padding: 13px 3.5% 12px 3.5%;
+            background-color: var(--header-bg-claro);
+            border-top: 3px solid var(--header-borde-claro);
+            border-bottom: 2px solid var(--colibri-naranja);
+            box-shadow: 0 4px 14px rgba(38, 50, 56, 0.1);
+            overflow: hidden;
             flex-shrink: 0;
         }
 
@@ -57,8 +66,8 @@
             width: 104px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid var(--n2s-amarillo);
-            box-shadow: 0 0 16px rgba(0, 168, 255, 0.35);
+            border: 3px solid var(--colibri-verde);
+            box-shadow: 0 4px 10px rgba(0, 122, 94, 0.2);
             flex-shrink: 0;
             user-select: none;
         }
@@ -69,43 +78,105 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
             padding: 0 1.5%;
+            position: relative;
             min-width: 0;
         }
 
         .header-title-link {
             text-decoration: none;
+            cursor: pointer;
             transition: transform 0.2s ease;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .header-title-link:hover {
-            transform: scale(1.02);
+            transform: scale(1.03);
         }
 
+        /* TÍTULO CON LOS COLORES DE LA BANDERA */
         .header-title {
             font-family: 'Fredoka', sans-serif;
             font-weight: 700;
-            font-size: 3.7em;
-            letter-spacing: 1.5px;
+            font-size: 4.6em;
+            letter-spacing: 2px;
             margin: 0;
             line-height: 1.05;
             text-align: center;
-            background: linear-gradient(90deg, var(--n2s-rojo) 0%, var(--n2s-amarillo) 36%, var(--n2s-azul) 52%, var(--n2s-amarillo) 72%, var(--n2s-rojo) 100%);
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(
+                180deg,
+                #5B9BD5 0%,
+                var(--pais-primario) 34%,
+                var(--pais-secundario) 46%,
+                var(--pais-acento) 52%,
+                var(--pais-secundario) 58%,
+                var(--pais-primario) 70%,
+                #4A89C7 100%
+            );
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 3px 8px rgba(0, 168, 255, 0.25));
+            -webkit-text-stroke: 1.8px var(--pais-borde-texto);
+            filter: drop-shadow(0px 3px 3px rgba(38, 50, 56, 0.25));
+            animation: explosionTitulo 0.95s cubic-bezier(0.175, 0.885, 0.32, 1.38) forwards;
         }
 
-        .header-subtitle {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.38em;
-            font-weight: 600;
-            color: #FFE082;
-            letter-spacing: 0.9px;
-            text-align: center;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+        .explosion-wave {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(246, 180, 14, 0.75) 0%, rgba(116, 172, 223, 0.4) 50%, rgba(116, 172, 223, 0) 75%);
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+            z-index: 1;
+            animation: ondaExplosion 0.9s ease-out 0.1s forwards;
         }
+
+        .chispa {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .chispa-1 { background: var(--pais-primario); animation: chispa1 0.85s ease-out 0.15s forwards; }
+        .chispa-2 { background: var(--pais-acento);   animation: chispa2 0.85s ease-out 0.15s forwards; }
+        .chispa-3 { background: var(--pais-primario); animation: chispa3 0.85s ease-out 0.15s forwards; }
+        .chispa-4 { background: var(--pais-secundario); border: 1px solid var(--pais-primario); animation: chispa4 0.85s ease-out 0.15s forwards; }
+        .chispa-5 { background: var(--pais-acento);   animation: chispa5 0.85s ease-out 0.15s forwards; }
+        .chispa-6 { background: var(--pais-primario); animation: chispa6 0.85s ease-out 0.15s forwards; }
+
+        @keyframes explosionTitulo {
+            0% { opacity: 0; transform: scale(0.05) rotate(-6deg); filter: blur(8px) drop-shadow(0px 3px 3px rgba(38, 50, 56, 0.25)); letter-spacing: -6px; }
+            55% { opacity: 1; transform: scale(1.16) rotate(1.5deg); filter: blur(0px) drop-shadow(0px 4px 8px rgba(116, 172, 223, 0.45)); letter-spacing: 2.5px; }
+            78% { transform: scale(0.95) rotate(-0.8deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); filter: drop-shadow(0px 3px 3px rgba(38, 50, 56, 0.25)); letter-spacing: 2px; }
+        }
+
+        @keyframes ondaExplosion {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(26); }
+        }
+
+        @keyframes chispa1 { 0% { opacity: 1; transform: translate(0, 0) scale(1.2); } 100% { opacity: 0; transform: translate(-150px, -42px) scale(0); } }
+        @keyframes chispa2 { 0% { opacity: 1; transform: translate(0, 0) scale(1.3); } 100% { opacity: 0; transform: translate(155px, -38px) scale(0); } }
+        @keyframes chispa3 { 0% { opacity: 1; transform: translate(0, 0) scale(1.1); } 100% { opacity: 0; transform: translate(-130px, 40px) scale(0); } }
+        @keyframes chispa4 { 0% { opacity: 1; transform: translate(0, 0) scale(1.2); } 100% { opacity: 0; transform: translate(140px, 42px) scale(0); } }
+        @keyframes chispa5 { 0% { opacity: 1; transform: translate(0, 0) scale(1); }   100% { opacity: 0; transform: translate(-45px, -48px) scale(0); } }
+        @keyframes chispa6 { 0% { opacity: 1; transform: translate(0, 0) scale(1); }   100% { opacity: 0; transform: translate(55px, 46px) scale(0); } }
 
         .header-right-column {
             display: flex;
@@ -117,44 +188,61 @@
 
         .header-right {
             display: flex;
-            gap: 8px;
+            gap: 9px;
             align-items: center;
         }
 
         .flag-icon {
-            width: 34px;
+            width: 38px;
             border-radius: 50%;
             border: 2px solid #ffffff;
             cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
             transition: transform 0.2s;
         }
 
         .flag-icon:hover {
-            transform: scale(1.12);
+            transform: scale(1.1);
         }
 
-        /* RELOJ DIGITAL */
+        .desk-clock-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 0;
+            user-select: none;
+        }
+
         .desk-clock-body {
             background: linear-gradient(180deg, #343a40 0%, #1c1f23 100%);
             border: 2px solid #495057;
-            border-radius: 8px;
-            padding: 3px 8px;
+            border-bottom: 3px solid #0d0f11;
+            border-radius: 10px 10px 6px 6px;
+            padding: 4px 10px 5px 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .desk-clock-screen {
             background-color: #090a0c;
-            border-radius: 4px;
-            padding: 2px 9px;
+            border: 1.5px solid #000000;
+            border-radius: 5px;
+            padding: 3px 10px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), inset 0 0 8px rgba(255, 42, 42, 0.16);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1px;
+            gap: 2px;
         }
 
         .desk-clock-date {
-            font-size: 0.62em;
+            font-family: 'Verdana', sans-serif;
+            font-size: 0.66em;
             font-weight: bold;
             color: #ff8a8a;
+            letter-spacing: 0.2px;
             white-space: nowrap;
         }
 
@@ -166,506 +254,776 @@
 
         .desk-clock-digits {
             font-family: 'Courier New', monospace;
-            font-size: 1.05em;
+            font-size: 1.12em;
             font-weight: bold;
             color: #FF2A2A;
+            letter-spacing: 1.2px;
+            text-shadow: 0 0 7px rgba(255, 42, 42, 0.65);
+            line-height: 1.05;
         }
 
         .desk-clock-tz {
             font-family: 'Courier New', monospace;
-            font-size: 0.7em;
+            font-size: 0.72em;
             font-weight: bold;
             color: #ff6b6b;
+            letter-spacing: 0.5px;
         }
 
-        /* NAVEGACIÓN */
-        .barra-navegacion {
+        .desk-clock-stand {
+            width: 58%;
+            height: 4px;
+            background: linear-gradient(180deg, #16181b 0%, #3a4046 100%);
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .header-title, .explosion-wave, .chispa {
+                animation: none;
+                opacity: 1;
+            }
+        }
+
+        .barra-navegacion-pais {
             display: flex;
+            flex-wrap: wrap;
             justify-content: flex-end;
-            padding: 12px 3% 0 3%;
+            gap: 10px;
+            padding: 10px 2% 0 2%;
+            flex-shrink: 0;
         }
 
-        .btn-nav {
+        .btn-volver-atlas {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 8px 18px;
-            background: linear-gradient(180deg, var(--n2s-naranja) 0%, var(--n2s-naranja-oscuro) 100%);
+            padding: 8px 16px;
+            background-color: var(--colibri-verde);
             color: #ffffff;
             text-decoration: none;
             font-family: 'Fredoka', sans-serif;
             font-size: 0.95em;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: transform 0.15s, box-shadow 0.2s;
+            font-weight: 600;
+            border-radius: 7px;
+            border-bottom: 3px solid var(--colibri-esmeralda);
+            box-shadow: 0 2px 6px rgba(0, 122, 94, 0.2);
+            transition: background-color 0.2s, transform 0.15s;
+            white-space: nowrap;
         }
 
-        .btn-nav:hover {
+        .btn-volver-atlas:hover {
+            background-color: var(--colibri-naranja);
+            border-bottom-color: #b8440e;
             transform: translateY(-1px);
-            box-shadow: 0 4px 14px rgba(242, 101, 34, 0.4);
         }
 
-        /* CONTENIDO */
-        .n2s-main {
+        .pais-main-content {
             flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 6px 2% 76px 2%;
+            gap: 14px;
+        }
+
+        .pais-container,
+        .ficha-comun-wrapper {
             width: 100%;
-            max-width: 1580px;
-            margin: 0 auto;
+            max-width: 1760px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 14px;
+        }
+
+        .ficha-comun-wrapper {
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .ficha-comun-strip {
+            width: 100%;
             box-sizing: border-box;
-            padding: 10px 3% 76px 3%;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        /* MENÚ DE REGIONES SIN RECUADRO */
-        .regiones-bloque {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 4px 0;
-            position: relative;
-        }
-
-        .regiones-titulo {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.45em;
-            margin: 0;
-            color: var(--n2s-amarillo);
-            letter-spacing: 0.5px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            width: fit-content;
-            user-select: none;
-        }
-
-        .regiones-titulo::after {
-            content: "🗺️";
-            font-size: 0.8em;
-            opacity: 0.9;
-        }
-
-        .controles-fila {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 10px;
-        }
-
-        .filtros-regiones {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .btn-region {
-            background-color: var(--chip-bg, #232936);
-            color: var(--chip-texto, #FFFFFF);
-            border: 1px solid rgba(0, 0, 0, 0.28);
-            border-radius: 999px;
-            padding: 7px 14px;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 0.84em;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            cursor: pointer;
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-        }
-
-        .btn-region:hover,
-        .btn-region.is-active {
-            transform: translateY(-1px);
-            border-color: #FFFFFF;
-            box-shadow: 0 0 0 2px var(--chip-acento, var(--n2s-azul)), 0 4px 12px rgba(0, 0, 0, 0.35);
-        }
-
-        .buscador-input {
-            background-color: #10131A;
-            color: #FFFFFF;
-            border: 1px solid #3E4860;
-            border-radius: 9px;
-            padding: 8px 14px;
-            width: 260px;
-            max-width: 100%;
-            font-family: 'Verdana', sans-serif;
-            font-size: 0.86em;
-        }
-
-        .buscador-input:focus {
-            outline: none;
-            border-color: var(--n2s-azul);
-            box-shadow: 0 0 0 3px rgba(0, 168, 255, 0.2);
-        }
-
-        /* BARRA NACIONAL CENTRADA (PLATO Y BEBIDA NACIONALES) */
-        .nacional-banner {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            gap: 12px 28px;
-            padding: 12px 18px;
-            border-radius: 12px;
-            background: linear-gradient(90deg, rgba(0, 168, 255, 0.14) 0%, rgba(26, 30, 38, 0.96) 50%, rgba(242, 101, 34, 0.14) 100%);
-            border: 1px solid rgba(116, 172, 223, 0.45);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-        }
-
-        .nacional-items {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 10px 28px;
-            font-size: 0.95em;
-        }
-
-        .nacional-item {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            color: #F4F6FA;
-        }
-
-        .nacional-item strong {
-            color: #FFE082;
-        }
-
-        /* POPUP MAPA ARGENTINA (MOVIBLE Y AGRANDABLE) */
-        .mapa-popup {
-            position: fixed;
-            top: 230px;
-            left: 40px;
-            width: 430px;
-            height: 550px;
-            min-width: 300px;
-            min-height: 360px;
-            max-width: 92vw;
-            max-height: 85vh;
-            z-index: 3500;
-            background: #141822;
-            border: 2px solid var(--n2s-azul);
-            border-radius: 14px;
-            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
-            display: none;
-            flex-direction: column;
-            overflow: hidden;
-            resize: both;
-        }
-
-        .mapa-popup.is-open {
-            display: flex;
-        }
-
-        .mapa-popup-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 12px;
-            background: #1D2332;
-            border-bottom: 1px solid #323B52;
-            cursor: grab;
-            user-select: none;
-        }
-
-        .mapa-popup-header:active {
-            cursor: grabbing;
-        }
-
-        .mapa-popup-titulo {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 0.98em;
-            color: var(--n2s-amarillo);
-            margin: 0;
-        }
-
-        .mapa-popup-controles {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .mapa-btn {
-            background: #2A3245;
-            color: #FFFFFF;
-            border: 1px solid #4A5673;
-            border-radius: 6px;
-            font-size: 0.8em;
-            padding: 2px 7px;
-            cursor: pointer;
-            line-height: 1.3;
-        }
-
-        .mapa-btn:hover {
-            background: var(--n2s-naranja);
-            border-color: var(--n2s-amarillo);
-        }
-
-        .mapa-popup-body {
-            flex: 1;
-            position: relative;
-            overflow: hidden;
-            background: #0C0F16;
-            padding: 8px;
-            box-sizing: border-box;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: grab;
-        }
-
-        .mapa-popup-body.is-panning {
-            cursor: grabbing;
-        }
-
-        .mapa-imagen {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border-radius: 8px;
-            user-select: none;
-            -webkit-user-drag: none;
-            transform-origin: center center;
-            transition: transform 0.08s ease-out;
-        }
-
-        .mapa-atajos {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            padding: 8px 10px;
-            background: #161A26;
-            border-top: 1px solid #2B3348;
-        }
-
-        .mapa-atajo-btn {
-            background: #232936;
-            color: #FFFFFF;
-            border: 1px solid rgba(0, 0, 0, 0.25);
-            border-radius: 999px;
-            padding: 3px 9px;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 0.72em;
-            cursor: pointer;
-        }
-
-        .mapa-atajo-btn:hover {
-            border-color: #FFFFFF;
-        }
-
-        /* GRILLA DE PROVINCIAS */
-        .provincias-grid {
+            background-color: var(--header-bg-claro);
+            border: 2px solid var(--header-borde-claro);
+            border-top: 6px solid var(--pais-primario);
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 6px 18px rgba(38, 50, 56, 0.12);
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 16px;
+            grid-template-columns: 350px 240px 235px minmax(0, 1.5fr);
+            gap: 14px 16px;
+            align-items: stretch;
+            overflow: hidden;
         }
 
-        .provincia-card {
-            background-color: var(--region-bg, var(--n2s-card));
-            color: var(--region-texto, #FFFFFF);
-            border: 1px solid rgba(0, 0, 0, 0.22);
-            border-top: 5px solid var(--region-acento, var(--n2s-amarillo));
-            border-radius: 14px;
-            overflow: hidden;
+        .ficha-bandera-box {
             display: flex;
             flex-direction: column;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+            align-items: center;
+            gap: 8px;
+            align-self: start;
+            padding-top: 2px;
+            text-align: center;
+            min-width: 0;
+        }
+
+        .ficha-bandera-img {
+            width: 120px;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(38, 50, 56, 0.22);
+            cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .provincia-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+        .ficha-bandera-img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 14px rgba(0, 122, 94, 0.28);
         }
 
-        .provincia-media-btn {
-            display: block;
+        .ficha-bandera-label {
+            font-size: 0.78em;
+            font-weight: bold;
+            color: #111111;
+            text-align: center;
+            max-width: 180px;
+        }
+
+        .ficha-bandera-label-trigger {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .ficha-bandera-label-trigger:hover,
+        .ficha-bandera-label-trigger:focus-visible {
+            color: var(--colibri-esmeralda);
+            outline: none;
+        }
+
+        .ficha-capital-bandera {
+            margin-top: 23px;
+            padding-top: 0;
             width: 100%;
-            padding: 0;
-            border: 0;
-            background: #0D1016;
-            cursor: zoom-in;
-        }
-
-        .provincia-media {
-            width: 100%;
-            height: 175px;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.25s ease;
-        }
-
-        .provincia-media-btn:hover .provincia-media {
-            transform: scale(1.04);
-        }
-
-        .provincia-cuerpo {
-            padding: 15px 16px 16px 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-        }
-
-        .provincia-nombre {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.32em;
-            margin: 0;
-            color: var(--region-texto, #FFFFFF);
-        }
-
-        .provincia-meta {
-            font-size: 0.84em;
-            color: var(--region-texto, #FFFFFF);
-            opacity: 0.92;
-            line-height: 1.45;
-        }
-
-        .provincia-gastronomia {
-            margin-top: auto;
-            padding-top: 8px;
-            border-top: 1px dashed var(--region-borde-dato, rgba(255, 255, 255, 0.35));
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            font-size: 0.82em;
-            color: var(--region-texto, #FFFFFF);
-        }
-
-        .provincia-linea {
-            display: inline-flex;
             align-items: center;
-            gap: 6px;
+            text-align: center;
+        }
+
+        .ficha-capital-bandera .capital-row-inline {
+            justify-content: center;
+            width: 100%;
+        }
+
+        .ficha-capital-bandera .ficha-dato-valor {
+            font-size: 0.72em;
+            line-height: 1.3;
+            white-space: nowrap;
+            text-align: center;
+            color: var(--colibri-esmeralda);
+        }
+
+        /* ACCESO DIRECTO N2S */
+        .n2s-fila-territorios {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 34px;
+            width: 100%;
             flex-wrap: wrap;
         }
 
-        .provincia-bebida {
-            color: var(--region-texto, #FFFFFF);
-            opacity: 0.92;
-        }
-
-        .icono-gastro {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-            display: inline-block;
-            vertical-align: middle;
-            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
-        }
-
-        /* LIGHTBOX PARA AGRANDAR FOTO */
-        .foto-lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 4000;
-            background: rgba(5, 7, 11, 0.88);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            box-sizing: border-box;
-        }
-
-        .foto-lightbox.is-open {
-            display: flex;
-        }
-
-        .foto-lightbox-box {
-            position: relative;
-            max-width: 920px;
-            width: 100%;
-            background: #161922;
-            border: 2px solid var(--n2s-azul);
-            border-radius: 14px;
-            padding: 14px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        .n2s-acceso-directo {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            align-items: center;
+            gap: 8px;
         }
 
-        .foto-lightbox-header {
+        .n2s-logo-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: transform 0.18s ease;
+        }
+
+        .n2s-logo-link:hover,
+        .n2s-logo-link:focus-visible {
+            transform: translateY(-2px) scale(1.03);
+            outline: none;
+        }
+
+        .n2s-acceso-logo {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--colibri-amarillo);
+            box-shadow: 0 5px 14px rgba(38, 50, 56, 0.24);
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .n2s-logo-texto {
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            text-align: center;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 0.75px #1B262C;
+            filter: drop-shadow(0 2px 3px rgba(0, 176, 255, 0.35));
+            user-select: none;
+        }
+
+        .n2s-acceso-titulo {
+            font-size: 1.38em;
+            line-height: 1.25;
+            letter-spacing: 0.6px;
+            background: linear-gradient(
+                90deg,
+                #D91E18 0%,
+                #F26522 26%,
+                #00B0FF 50%,
+                #FDB813 76%,
+                #FFE85E 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .n2s-acceso-subtitulo {
+            font-size: 1.04em;
+            line-height: 1.25;
+            white-space: nowrap;
+            max-width: none;
+            background: none;
+            -webkit-background-clip: border-box;
+            -webkit-text-fill-color: #111111;
+            -webkit-text-stroke: 0;
+            filter: none;
+            color: #111111;
+        }
+
+        .map-popup-overlay {
+            position: fixed;
+            z-index: 3000;
+            width: 340px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 2px solid var(--colibri-verde);
+            border-top: 5px solid var(--pais-primario);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(38, 50, 56, 0.28);
+            padding: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px) scale(0.97);
+            transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+            pointer-events: none;
+        }
+
+        .map-popup-overlay.is-visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .map-popup-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            margin-bottom: 6px;
+            gap: 8px;
+            user-select: none;
         }
 
-        .foto-lightbox-title {
+        .map-popup-title {
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.25em;
+            font-size: 0.92em;
+            color: var(--colibri-naranja-oscuro);
             margin: 0;
-            color: var(--n2s-amarillo);
         }
 
-        .foto-lightbox-close {
-            background: #232936;
-            color: #FFFFFF;
-            border: 1px solid #48536B;
-            border-radius: 8px;
-            font-size: 1.25em;
+        .map-popup-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .map-popup-close {
+            background: transparent;
+            border: none;
+            font-size: 1.2em;
             line-height: 1;
-            padding: 4px 10px;
+            color: var(--colibri-turquesa);
             cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
         }
 
-        .foto-lightbox-close:hover {
-            background: var(--n2s-rojo);
+        .map-popup-close:hover {
+            background: #ECEFF1;
+            color: var(--colibri-naranja);
         }
 
-        .foto-lightbox-img {
+        .map-popup-iframe {
             width: 100%;
-            max-height: 75vh;
-            object-fit: contain;
-            border-radius: 10px;
-            background: #0B0D11;
+            height: 220px;
+            border: 0;
+            border-radius: 8px;
+            display: block;
         }
 
-        /* FOOTER */
+        .calendar-popup-overlay {
+            width: 270px;
+            padding: 12px;
+        }
+
+        .calendar-day-banner {
+            background: #E8F5E9;
+            border: 1px solid #A5D6A7;
+            color: var(--colibri-esmeralda);
+            border-radius: 8px;
+            padding: 5px 8px;
+            text-align: center;
+            font-size: 0.82em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 3px;
+            text-align: center;
+            font-size: 0.74em;
+        }
+
+        .calendar-weekday {
+            font-weight: 700;
+            color: var(--colibri-naranja-oscuro);
+            padding: 2px 0;
+        }
+
+        .calendar-day {
+            padding: 4px 0;
+            border-radius: 6px;
+            color: #263238;
+            font-weight: 600;
+        }
+
+        .calendar-day.is-today {
+            background: var(--colibri-naranja);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(242, 101, 34, 0.35);
+        }
+
+        .capital-row-inline {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 8px;
+        }
+
+        .clima-inline-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #E2B857;
+            font-size: 0.72em;
+            font-weight: 700;
+            color: #1B4D3E;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+
+        .clima-inline-label {
+            color: var(--colibri-naranja-oscuro);
+        }
+
+        .ficha-capital-clima {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .mejor-mes-visita {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            margin-top: 8px;
+            line-height: 1.3;
+        }
+
+        .mejor-mes-visita .ficha-dato-detalle {
+            white-space: pre-wrap;
+        }
+
+        .cotizacion-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-top: 3px;
+            font-size: 0.78em;
+            font-weight: 700;
+            color: #1B4D3E;
+            font-family: 'Courier New', monospace;
+        }
+
+        .cotizacion-meta {
+            font-family: 'Verdana', sans-serif;
+            font-size: 0.86em;
+            font-weight: normal;
+            color: var(--colibri-turquesa);
+        }
+
+        .aeropuertos-lista,
+        .enlaces-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 2px;
+        }
+
+        .consulados-link,
+        .guia-link {
+            position: relative;
+            z-index: 10;
+            display: inline-flex;
+            align-items: flex-start;
+            gap: 4px;
+            font-size: 0.85em;
+            font-weight: 700;
+            color: var(--colibri-esmeralda);
+            text-decoration: none;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.28;
+        }
+
+        .aeropuerto-link {
+            position: relative;
+            z-index: 10;
+            display: inline;
+            font-size: 0.77em;
+            font-weight: 700;
+            color: var(--colibri-esmeralda);
+            text-decoration: none;
+            white-space: normal;
+            line-height: 1.32;
+        }
+
+        .ficha-capital-clima .consulados-link {
+            font-size: 0.78em;
+            margin-top: 0;
+            white-space: nowrap;
+        }
+
+        .consulados-link {
+            margin-top: 3px;
+        }
+
+        .consulados-link:hover,
+        .aeropuerto-link:hover,
+        .guia-link:hover {
+            color: var(--colibri-naranja);
+            text-decoration: underline;
+        }
+
+        .limites-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-top: 2px;
+            line-height: 1.38;
+        }
+
+        .ficha-reloj-box {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            width: 100%;
+            min-width: 0;
+            padding-right: 20px;
+            padding-top: 0;
+            align-self: stretch;
+            box-sizing: border-box;
+        }
+
+        .ficha-reloj-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -6px;
+            bottom: 0;
+            width: 1.5px;
+            background-color: #E2B857;
+        }
+
+        .ficha-reloj-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 2px;
+            margin: 0;
+        }
+
+        .ficha-reloj-header .ficha-info-col-titulo {
+            width: 100%;
+            text-align: center;
+        }
+
+        .ficha-reloj-huso-sub {
+            font-family: 'Courier New', monospace;
+            font-size: 0.72em;
+            font-weight: bold;
+            color: var(--colibri-turquesa);
+            text-align: center;
+            line-height: 1.15;
+            margin-top: 2px;
+        }
+
+        .analog-clock-svg {
+            width: 118px;
+            height: 118px;
+            filter: drop-shadow(0 3px 6px rgba(38, 50, 56, 0.2));
+        }
+
+        .reloj-face {
+            transition: fill 0.4s ease, stroke 0.4s ease;
+        }
+
+        .analog-clock-numbers {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-anchor: middle;
+            dominant-baseline: central;
+            user-select: none;
+            transition: fill 0.4s ease;
+        }
+
+        .ficha-reloj-meta {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            background: transparent;
+            border: none;
+            padding: 2px 4px;
+            font-size: 0.86em;
+            font-weight: bold;
+            color: #1B4D3E;
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .ficha-reloj-momento {
+            color: var(--colibri-esmeralda);
+            font-size: 1.02em;
+            white-space: nowrap;
+        }
+
+        .ficha-reloj-fecha {
+            color: #263238;
+            font-size: 0.94em;
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .ficha-reloj-fecha:hover,
+        .ficha-reloj-fecha:focus-visible {
+            color: var(--colibri-naranja);
+            outline: none;
+        }
+
+        .ficha-info-col {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+            padding-left: 6px;
+        }
+
+        .ficha-info-col-titulo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.02em;
+            color: var(--colibri-naranja-oscuro);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-bottom: 1.5px solid #E2B857;
+            padding-bottom: 3px;
+            margin: 0 0 2px 0;
+        }
+
+        .ficha-info-col .ficha-info-col-titulo {
+            font-size: 0.94em;
+        }
+
+        .ficha-dato {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+            min-width: 0;
+        }
+
+        .ficha-dato-label {
+            font-size: 0.79em;
+            font-weight: bold;
+            color: var(--colibri-naranja-oscuro);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .ficha-dato-valor {
+            font-size: 0.95em;
+            font-weight: 700;
+            color: #1B262C;
+        }
+
+        .ficha-dato-detalle {
+            font-size: 0.87em;
+            font-weight: 600;
+            color: #37474F;
+            line-height: 1.35;
+        }
+
+        .ficha-dato-nowrap {
+            white-space: nowrap;
+        }
+
+        .ficha-info-col .ficha-dato-label {
+            font-size: 0.71em;
+        }
+
+        .ficha-info-col .ficha-dato-valor {
+            font-size: 0.85em;
+        }
+
+        .ficha-info-col .ficha-dato-detalle {
+            font-size: 0.76em;
+            line-height: 1.32;
+        }
+
+        .ficha-info-col .consulados-link,
+        .ficha-info-col .guia-link {
+            font-size: 0.77em;
+        }
+
+        .atlas-map-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.74em;
+            padding: 0 2px;
+        }
+
+        .atlas-map-link {
+            color: var(--colibri-esmeralda);
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .atlas-map-link:hover {
+            color: var(--colibri-naranja);
+            text-decoration: underline;
+        }
+
         .main-footer {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            background-color: var(--footer-bg);
-            border-top: 2px solid var(--n2s-naranja);
-            text-align: center;
-            padding: 11px 4%;
-            font-size: 0.82em;
-            color: #DCE5F7;
+            width: 100%;
+            box-sizing: border-box;
             z-index: 1000;
+            background-color: var(--footer-bg-verde);
+            border-top: 2px solid var(--colibri-naranja);
+            text-align: center;
+            padding: 11px 5%;
+            font-size: 0.82em;
+            font-weight: 600;
+            color: #1B4D3E;
+            flex-shrink: 0;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 1240px) {
+            .ficha-comun-strip {
+                grid-template-columns: 335px 235px 1fr;
+            }
+            .ficha-info-col.col-viajero {
+                grid-column: 1 / -1;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px 24px;
+                border-top: 1.5px solid #E2B857;
+                padding-top: 12px;
+                padding-left: 0;
+            }
+            .ficha-info-col.col-viajero .ficha-info-col-titulo {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 850px) {
             .main-header {
                 flex-wrap: wrap;
-                justify-content: center;
                 gap: 12px;
-            }
-            .header-title {
-                font-size: 2.5em;
-            }
-            .header-subtitle {
-                font-size: 1.12em;
-            }
-            .header-right-column {
-                align-items: center;
-            }
-            .barra-navegacion {
                 justify-content: center;
+                padding: 12px 3.5%;
             }
-            .mapa-popup {
-                width: 92vw;
-                height: 68vh;
-                left: 4vw;
+            .header-title { font-size: 3.3em; }
+            .header-right-column { align-items: center; }
+            .desk-clock-date { white-space: normal; text-align: center; }
+            .barra-navegacion-pais { justify-content: center; }
+            .n2s-fila-territorios { margin-top: 26px; flex-direction: column; align-items: center; }
+            .n2s-acceso-logo { width: 78px; height: 78px; }
+            .n2s-acceso-titulo { font-size: 1.22em; }
+            .ficha-comun-strip {
+                grid-template-columns: 1fr 1fr;
+                text-align: center;
+            }
+            .ficha-bandera-box,
+            .ficha-reloj-box {
+                justify-self: center;
+            }
+            .ficha-reloj-box {
+                min-width: 0;
+                padding-right: 0;
+            }
+            .ficha-reloj-box::after {
+                display: none;
+            }
+            .ficha-info-col {
+                grid-column: 1 / -1;
+                text-align: left;
+                padding-left: 0;
+            }
+            .ficha-info-col.col-viajero {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -673,245 +1031,571 @@
 <body id="top">
 
     <header class="main-header">
-        <img src="Logo_N2S_FN.jpg" alt="" class="logo-left">
+        <img src="Logo_Colibri.jpeg" alt="Logo La ruta del sabor" class="logo-left">
 
         <div class="header-center-block">
-            <a href="#top" class="header-title-link">
+            <a href="#top" class="header-title-link" title="Argentina">
+                <span class="explosion-wave"></span>
+                <span class="chispa chispa-1"></span>
+                <span class="chispa chispa-2"></span>
+                <span class="chispa chispa-3"></span>
+                <span class="chispa chispa-4"></span>
+                <span class="chispa chispa-5"></span>
+                <span class="chispa chispa-6"></span>
+
                 <h1 class="header-title trad"
-                    data-es="NORTE A SUR"
-                    data-en="FROM NORTH TO SOUTH"
-                    data-fr="DU NORD AU SUD"
-                    data-pt="DE NORTE A SUL"
-                    data-nl="VAN NOORD NAAR ZUID"
-                    data-da="FRA NORD TIL SYD">NORTE A SUR</h1>
+                    data-es="Argentina"
+                    data-en="Argentina"
+                    data-fr="Argentine"
+                    data-pt="Argentina"
+                    data-nl="Argentinië"
+                    data-da="Argentina">Argentina</h1>
             </a>
-            <div class="header-subtitle trad"
-                 data-es="Un camino de sabores"
-                 data-en="A journey of flavors"
-                 data-fr="Un chemin de saveurs"
-                 data-pt="Um caminho de sabores"
-                 data-nl="Een pad van smaken"
-                 data-da="En vej af smage">Un camino de sabores</div>
         </div>
 
         <div class="header-right-column">
             <div class="header-right">
-                <img src="https://flagicons.lipis.dev/flags/4x3/es.svg" alt="Español" class="flag-icon" onclick="traducir('es')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/gb.svg" alt="English" class="flag-icon" onclick="traducir('en')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/fr.svg" alt="Français" class="flag-icon" onclick="traducir('fr')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/pt.svg" alt="Português" class="flag-icon" onclick="traducir('pt')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/nl.svg" alt="Nederlands" class="flag-icon" onclick="traducir('nl')">
-                <img src="https://flagicons.lipis.dev/flags/4x3/dk.svg" alt="Dansk" class="flag-icon" onclick="traducir('da')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/es.svg" alt="Español" class="flag-icon" onclick="event.stopPropagation(); traducir('es')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/gb.svg" alt="English" class="flag-icon" onclick="event.stopPropagation(); traducir('en')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/fr.svg" alt="Français" class="flag-icon" onclick="event.stopPropagation(); traducir('fr')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/pt.svg" alt="Português" class="flag-icon" onclick="event.stopPropagation(); traducir('pt')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/nl.svg" alt="Nederlands" class="flag-icon" onclick="event.stopPropagation(); traducir('nl')">
+                <img src="https://flagicons.lipis.dev/flags/4x3/dk.svg" alt="Dansk" class="flag-icon" onclick="event.stopPropagation(); traducir('da')">
             </div>
 
-            <div class="desk-clock-body">
-                <div class="desk-clock-screen">
-                    <span class="desk-clock-date" id="fecha-n2s"></span>
-                    <div class="desk-clock-time-row">
-                        <span class="desk-clock-digits" id="hora-n2s"></span>
-                        <span class="desk-clock-tz">ART</span>
+            <div class="desk-clock-wrapper" id="reloj-argentina" title="Día, fecha, hora y huso horario" onclick="event.stopPropagation();">
+                <div class="desk-clock-body">
+                    <div class="desk-clock-screen">
+                        <span class="desk-clock-date" id="fecha-argentina"></span>
+                        <div class="desk-clock-time-row">
+                            <span class="desk-clock-digits" id="hora-digital-argentina"></span>
+                            <span class="desk-clock-tz" id="huso-argentina"></span>
+                        </div>
                     </div>
                 </div>
+                <div class="desk-clock-stand"></div>
             </div>
         </div>
     </header>
 
-    <nav class="barra-navegacion">
-        <a href="Argentina.html" class="btn-nav trad"
-           data-es="← Volver"
-           data-en="← Back"
-           data-fr="← Retour"
-           data-pt="← Voltar"
-           data-nl="← Terug"
-           data-da="← Tilbage">← Volver</a>
-    </nav>
-
-    <main class="n2s-main">
-        <section class="regiones-bloque" id="regiones-bloque" aria-label="Regiones y búsqueda">
-            <h2 class="regiones-titulo trad" id="regiones-titulo"
-                data-es="Regiones"
-                data-en="Regions"
-                data-fr="Régions"
-                data-pt="Regiões"
-                data-nl="Regio's"
-                data-da="Regioner">Regiones</h2>
-
-            <div class="controles-fila">
-                <div class="filtros-regiones" id="filtros-regiones">
-                    <button type="button" class="btn-region is-active" data-region="Todas" style="--chip-bg:#2B3140;--chip-texto:#FFFFFF;--chip-acento:#FDB813;">TODAS</button>
-                    <button type="button" class="btn-region" data-region="Noroeste Argentino (NOA)" style="--chip-bg:#F6E21E;--chip-texto:#141820;--chip-acento:#00A8FF;">NOROESTE ARGENTINO (NOA)</button>
-                    <button type="button" class="btn-region" data-region="Noreste Argentino (NEA)" style="--chip-bg:#F4A61D;--chip-texto:#141820;--chip-acento:#00A8FF;">NORESTE ARGENTINO (NEA)</button>
-                    <button type="button" class="btn-region" data-region="Cuyo" style="--chip-bg:#F7E8D8;--chip-texto:#1E1814;--chip-acento:#00A8FF;">CUYO</button>
-                    <button type="button" class="btn-region" data-region="Región Pampeana" style="--chip-bg:#7AC943;--chip-texto:#111812;--chip-acento:#00A8FF;">REGIÓN PAMPEANA</button>
-                    <button type="button" class="btn-region" data-region="Patagonia" style="--chip-bg:#9DD3EB;--chip-texto:#0E1A24;--chip-acento:#00A8FF;">PATAGONIA</button>
-                    <button type="button" class="btn-region" data-region="Región Metropolitana de Buenos Aires" style="--chip-bg:#4E8C5A;--chip-texto:#FFFFFF;--chip-acento:#FDB813;">REGIÓN METROPOLITANA DE BUENOS AIRES</button>
-                </div>
-
-                <input type="search" id="buscador-provincia" class="buscador-input"
-                       placeholder="Buscar provincia, Ciudad Capital, plato o bebida..." aria-label="Buscar provincia">
-            </div>
-        </section>
-
-        <section class="nacional-banner" aria-label="Gastronomía nacional de Argentina">
-            <div class="nacional-items">
-                <span class="nacional-item" id="nacional-plato-wrap"></span>
-                <span class="nacional-item" id="nacional-bebida-wrap"></span>
-            </div>
-        </section>
-
-        <section class="provincias-grid" id="provincias-grid" aria-label="Listado de provincias argentinas"></section>
-    </main>
-
-    <!-- POPUP MAPA ARGENTINA -->
-    <aside id="mapa-popup" class="mapa-popup" aria-label="Mapa de regiones de Argentina">
-        <div class="mapa-popup-header" id="mapa-popup-header">
-            <h3 class="mapa-popup-titulo">Mapa de Regiones — Argentina</h3>
-            <div class="mapa-popup-controles">
-                <button type="button" class="mapa-btn" id="mapa-zoom-in" title="Agrandar">+</button>
-                <button type="button" class="mapa-btn" id="mapa-zoom-out" title="Achicar">−</button>
-                <button type="button" class="mapa-btn" id="mapa-zoom-reset" title="Restablecer">100%</button>
-                <button type="button" class="mapa-btn" id="mapa-close" title="Cerrar">&times;</button>
-            </div>
-        </div>
-        <div class="mapa-popup-body" id="mapa-popup-body">
-            <img id="mapa-imagen" class="mapa-imagen" src="./regiones.jpeg" alt="Mapa de regiones de Argentina">
-        </div>
-        <div class="mapa-atajos">
-            <button type="button" class="mapa-atajo-btn" data-region="Todas" style="background:#2B3140;color:#FFFFFF;">Todas</button>
-            <button type="button" class="mapa-atajo-btn" data-region="Noroeste Argentino (NOA)" style="background:#F6E21E;color:#141820;">NOA</button>
-            <button type="button" class="mapa-atajo-btn" data-region="Noreste Argentino (NEA)" style="background:#F4A61D;color:#141820;">NEA</button>
-            <button type="button" class="mapa-atajo-btn" data-region="Cuyo" style="background:#F7E8D8;color:#1E1814;">Cuyo</button>
-            <button type="button" class="mapa-atajo-btn" data-region="Región Pampeana" style="background:#7AC943;color:#111812;">Pampeana</button>
-            <button type="button" class="mapa-atajo-btn" data-region="Patagonia" style="background:#9DD3EB;color:#0E1A24;">Patagonia</button>
-            <button type="button" class="mapa-atajo-btn" data-region="Región Metropolitana de Buenos Aires" style="background:#4E8C5A;color:#FFFFFF;">RMBA</button>
-        </div>
-    </aside>
-
-    <!-- LIGHTBOX -->
-    <div id="foto-lightbox" class="foto-lightbox" role="dialog" aria-modal="true" aria-labelledby="foto-lightbox-title">
-        <div class="foto-lightbox-box">
-            <div class="foto-lightbox-header">
-                <h2 id="foto-lightbox-title" class="foto-lightbox-title"></h2>
-                <button type="button" id="foto-lightbox-close" class="foto-lightbox-close">&times;</button>
-            </div>
-            <img id="foto-lightbox-img" class="foto-lightbox-img" src="" alt="">
-        </div>
+    <div class="barra-navegacion-pais">
+        <a href="Atlas_1.html" class="btn-volver-atlas trad"
+           data-es="← Volver al Atlas"
+           data-en="← Back to Atlas"
+           data-fr="← Retour à l'Atlas"
+           data-pt="← Voltar ao Atlas"
+           data-nl="← Terug naar Atlas"
+           data-da="← Tilbage til Atlas">← Volver al Atlas</a>
+        <a href="index.html" class="btn-volver-atlas trad"
+           data-es="← Volver al inicio"
+           data-en="← Back to home"
+           data-fr="← Retour à l'accueil"
+           data-pt="← Voltar ao início"
+           data-nl="← Terug naar begin"
+           data-da="← Tilbage til start">← Volver al inicio</a>
     </div>
+
+    <main class="pais-main-content">
+        <div class="pais-container">
+            <div class="ficha-comun-wrapper">
+                <section class="ficha-comun-strip" aria-label="Información general del país o territorio">
+                    <div class="ficha-bandera-box">
+                        <img id="trigger-bandera-mapa"
+                             src="https://flagicons.lipis.dev/flags/4x3/ar.svg"
+                             alt="Bandera de Argentina"
+                             title="Pasá el mouse o hacé clic para ver el mapa"
+                             data-map-query="Argentina"
+                             class="ficha-bandera-img map-popup-trigger">
+                        <span id="trigger-mapa-pais"
+                              class="ficha-bandera-label ficha-bandera-label-trigger map-popup-trigger trad"
+                              tabindex="0"
+                              role="button"
+                              aria-haspopup="dialog"
+                              aria-controls="map-popup"
+                              data-map-query="Argentina"
+                              data-es="República Argentina"
+                              data-en="Argentine Republic"
+                              data-fr="République argentine"
+                              data-pt="República Argentina"
+                              data-nl="Argentijnse Republiek"
+                              data-da="Den Argentinske Republik"
+                              title="Pasá el mouse o hacé clic para ver el mapa">República Argentina</span>
+
+                        <div class="ficha-dato ficha-capital-bandera" id="trigger-capital-fila">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Ciudad capital"
+                                  data-en="Capital city"
+                                  data-fr="Ville capitale"
+                                  data-pt="Cidade capital"
+                                  data-nl="Hoofdstad"
+                                  data-da="Hovedstad">Ciudad capital</span>
+                            <div class="capital-row-inline">
+                                <span class="ficha-dato-valor trad"
+                                      data-es="Ciudad Autónoma de Buenos Aires – CABA"
+                                      data-en="Autonomous City of Buenos Aires – CABA"
+                                      data-fr="Ville autonome de Buenos Aires – CABA"
+                                      data-pt="Cidade Autônoma de Buenos Aires – CABA"
+                                      data-nl="Autonome Stad Buenos Aires – CABA"
+                                      data-da="Autonome By Buenos Aires – CABA">Ciudad Autónoma de Buenos Aires – CABA</span>
+                            </div>
+
+                            <div class="ficha-capital-clima">
+                                <span class="clima-inline-badge" title="Pronóstico Actual">
+                                    <span class="clima-inline-label trad"
+                                          data-es="Pronóstico Actual:"
+                                          data-en="Current Forecast:"
+                                          data-fr="Prévisions actuelles :"
+                                          data-pt="Previsão Atual:"
+                                          data-nl="Actuele voorspelling:"
+                                          data-da="Aktuel prognose:">Pronóstico Actual:</span>
+                                    <span id="clima-actual-valor">🌡️ -- °C</span>
+                                </span>
+                                <a id="link-smn-oficial"
+                                   class="consulados-link trad"
+                                   href="https://www.argentina.gob.ar/smn"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   onclick="event.stopPropagation();"
+                                   data-es="🌦️ Servicio Meteorológico (Oficial) ↗"
+                                   data-en="🌦️ Meteorological Service (Official) ↗"
+                                   data-fr="🌦️ Service Météorologique (Officiel) ↗"
+                                   data-pt="🌦️ Serviço Meteorológico (Oficial) ↗"
+                                   data-nl="🌦️ Meteorologische Dienst (Officieel) ↗"
+                                   data-da="🌦️ Meteorologisk Tjeneste (Officiel) ↗">🌦️ Servicio Meteorológico (Oficial) ↗</a>
+                            </div>
+
+                            <div class="n2s-fila-territorios">
+                                <div class="n2s-acceso-directo">
+                                    <a href="N2S.html" class="n2s-logo-link" title="Ir a N2S.html">
+                                        <img src="Logo_N2S_FN.jpg" alt="Logo N2S" class="n2s-acceso-logo">
+                                    </a>
+                                    <span class="n2s-logo-texto n2s-acceso-titulo trad"
+                                          data-es="NORTE a SUR"
+                                          data-en="NORTH to SOUTH"
+                                          data-fr="NORD au SUD"
+                                          data-pt="NORTE a SUL"
+                                          data-nl="NOORD naar ZUID"
+                                          data-da="NORD til SYD">NORTE a SUR</span>
+                                    <span class="n2s-logo-texto n2s-acceso-subtitulo trad"
+                                          data-es="Conoce la Gastronomia de Nuestro Pais"
+                                          data-en="Discover Our Country's Gastronomy"
+                                          data-fr="Découvrez la gastronomie de notre pays"
+                                          data-pt="Conheça a gastronomia do nosso país"
+                                          data-nl="Ontdek de gastronomie van ons land"
+                                          data-da="Oplev vores lands gastronomi">Conoce la Gastronomia de Nuestro Pais</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ficha-reloj-box" title="Hora local en vivo">
+                        <div class="ficha-reloj-header">
+                            <h3 class="ficha-info-col-titulo trad"
+                                data-es="Hora oficial"
+                                data-en="Official time"
+                                data-fr="Heure officielle"
+                                data-pt="Hora oficial"
+                                data-nl="Officiële tijd"
+                                data-da="Officiel tid">Hora oficial</h3>
+                            <span class="ficha-reloj-huso-sub" id="analog-huso">ART · UTC-3</span>
+                        </div>
+
+                        <svg class="analog-clock-svg" viewBox="0 0 100 100" aria-label="Reloj analógico">
+                            <circle id="analog-face" class="reloj-face" cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#007A5E" stroke-width="4" />
+                            <g id="analog-ticks" stroke="#263238" stroke-linecap="round">
+                                <line x1="50" y1="6.5" x2="50" y2="10.5" stroke-width="2" />
+                                <line x1="50" y1="89.5" x2="50" y2="93.5" stroke-width="2" />
+                                <line x1="6.5" y1="50" x2="10.5" y2="50" stroke-width="2" />
+                                <line x1="89.5" y1="50" x2="93.5" y2="50" stroke-width="2" />
+                            </g>
+                            <g id="analog-numbers" class="analog-clock-numbers" fill="#263238">
+                                <text x="50" y="16">12</text>
+                                <text x="67" y="20.5">1</text>
+                                <text x="79.5" y="33">2</text>
+                                <text x="84" y="50">3</text>
+                                <text x="79.5" y="67">4</text>
+                                <text x="67" y="79.5">5</text>
+                                <text x="50" y="84">6</text>
+                                <text x="33" y="79.5">7</text>
+                                <text x="20.5" y="67">8</text>
+                                <text x="16" y="50">9</text>
+                                <text x="20.5" y="33">10</text>
+                                <text x="33" y="20.5">11</text>
+                            </g>
+                            <line id="hand-hour" x1="50" y1="50" x2="50" y2="27" stroke="#263238" stroke-width="3.8" stroke-linecap="round" />
+                            <line id="hand-minute" x1="50" y1="50" x2="50" y2="19" stroke="#263238" stroke-width="2.5" stroke-linecap="round" />
+                            <line id="hand-second" x1="50" y1="54" x2="50" y2="15" stroke="#F26522" stroke-width="1.4" stroke-linecap="round" />
+                            <circle cx="50" cy="50" r="3" fill="#F26522" />
+                        </svg>
+
+                        <div class="ficha-reloj-meta" id="analog-meta">
+                            <span class="ficha-reloj-momento" id="analog-momento">🌅 Mañana</span>
+                            <span class="ficha-reloj-fecha"
+                                  id="analog-fecha"
+                                  tabindex="0"
+                                  role="button"
+                                  aria-haspopup="dialog"
+                                  aria-controls="calendar-popup"
+                                  title="Pasá el mouse o hacé clic para ver el calendario">20 de diciembre de 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="ficha-info-col">
+                        <h3 class="ficha-info-col-titulo trad"
+                            data-es="Identidad"
+                            data-en="Identity"
+                            data-fr="Identité"
+                            data-pt="Identidade"
+                            data-nl="Identiteit"
+                            data-da="Identitet">Identidad</h3>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Idioma"
+                                  data-en="Language"
+                                  data-fr="Langue"
+                                  data-pt="Idioma"
+                                  data-nl="Taal"
+                                  data-da="Sprog">Idioma</span>
+                            <span class="ficha-dato-valor trad"
+                                  data-es="Español"
+                                  data-en="Spanish"
+                                  data-fr="Espagnol"
+                                  data-pt="Espanhol"
+                                  data-nl="Spaans"
+                                  data-da="Spansk">Español</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Población actual"
+                                  data-en="Current population"
+                                  data-fr="Population actuelle"
+                                  data-pt="População atual"
+                                  data-nl="Huidige bevolking"
+                                  data-da="Nuværende befolkning">Población actual</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="≈ 46,6 millones (estimación)"
+                                  data-en="≈ 46.6 million (estimate)"
+                                  data-fr="≈ 46,6 millions (estimation)"
+                                  data-pt="≈ 46,6 milhões (estimativa)"
+                                  data-nl="≈ 46,6 miljoen (schatting)"
+                                  data-da="≈ 46,6 millioner (estimat)">≈ 46,6 millones (estimación)</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Tipo de gobierno"
+                                  data-en="Government type"
+                                  data-fr="Type de gouvernement"
+                                  data-pt="Tipo de governo"
+                                  data-nl="Regeringsvorm"
+                                  data-da="Styreform">Tipo de gobierno</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="República Presidencialista Federal"
+                                  data-en="Federal Presidential Republic"
+                                  data-fr="République présidentielle fédérale"
+                                  data-pt="República Presidencialista Federal"
+                                  data-nl="Federale presidentiële republiek"
+                                  data-da="Føderal præsidentiel republik">República Presidencialista Federal</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Independencia"
+                                  data-en="Independence"
+                                  data-fr="Indépendance"
+                                  data-pt="Independência"
+                                  data-nl="Onafhankelijkheid"
+                                  data-da="Uafhængighed">Independencia</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="9 de julio de 1816 (de España)"
+                                  data-en="July 9, 1816 (from Spain)"
+                                  data-fr="9 juillet 1816 (de l'Espagne)"
+                                  data-pt="9 de julho de 1816 (da Espanha)"
+                                  data-nl="9 juli 1816 (van Spanje)"
+                                  data-da="9. juli 1816 (fra Spanien)">9 de julio de 1816 (de España)</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Límites"
+                                  data-en="Borders"
+                                  data-fr="Frontières"
+                                  data-pt="Fronteiras"
+                                  data-nl="Grenzen"
+                                  data-da="Grænser">Límites</span>
+                            <div class="ficha-dato-detalle limites-lista trad trad-html"
+                                 data-es="Norte: Bolivia y Paraguay<br>Este: Brasil, Uruguay y Atlántico<br>Oeste: Chile<br>Sur: Chile y Atlántico/Antártida"
+                                 data-en="North: Bolivia &amp; Paraguay<br>East: Brazil, Uruguay &amp; Atlantic<br>West: Chile<br>South: Chile &amp; Atlantic/Antarctica"
+                                 data-fr="Nord : Bolivie et Paraguay<br>Est : Brésil, Uruguay et Atlantique<br>Ouest : Chili<br>Sud : Chili et Atlantique/Antarctique"
+                                 data-pt="Norte: Bolívia e Paraguai<br>Leste: Brasil, Uruguai e Atlântico<br>Oeste: Chile<br>Sul: Chile e Atlântico/Antártida"
+                                 data-nl="Noord: Bolivia en Paraguay<br>Oost: Brazilië, Uruguay en Atlantische Oceaan<br>West: Chili<br>Zuid: Chili en Atlantische Oceaan/Antarctica"
+                                 data-da="Nord: Bolivia og Paraguay<br>Øst: Brasilien, Uruguay og Atlanterhavet<br>Vest: Chile<br>Syd: Chile og Atlanterhavet/Antarktis">Norte: Bolivia y Paraguay<br>Este: Brasil, Uruguay y Atlántico<br>Oeste: Chile<br>Sur: Chile y Atlántico/Antártida</div>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Comunicaciones y red"
+                                  data-en="Communications & web"
+                                  data-fr="Communications et web"
+                                  data-pt="Comunicações e rede"
+                                  data-nl="Communicatie en web"
+                                  data-da="Kommunikation og net">Comunicaciones y red</span>
+                            <span class="ficha-dato-detalle ficha-dato-nowrap trad"
+                                  data-es="📞 Código telefónico: +54"
+                                  data-en="📞 Calling code: +54"
+                                  data-fr="📞 Indicatif : +54"
+                                  data-pt="📞 Código do país: +54"
+                                  data-nl="📞 Landnummer: +54"
+                                  data-da="📞 Landekode: +54">📞 Código telefónico: +54</span>
+                            <span class="ficha-dato-detalle ficha-dato-nowrap trad"
+                                  data-es="🌐 Dominio de internet: .ar"
+                                  data-en="🌐 Internet domain: .ar"
+                                  data-fr="🌐 Domaine internet : .ar"
+                                  data-pt="🌐 Domínio de internet: .ar"
+                                  data-nl="🌐 Internetdomein: .ar"
+                                  data-da="🌐 Internetdomæne: .ar">🌐 Dominio de internet: .ar</span>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Moneda y cotización"
+                                  data-en="Currency & exchange rate"
+                                  data-fr="Monnaie et taux"
+                                  data-pt="Moeda e cotação"
+                                  data-nl="Valuta en koers"
+                                  data-da="Valuta og kurs">Moneda y cotización</span>
+                            <span class="ficha-dato-valor trad"
+                                  data-es="Peso argentino (ARS)"
+                                  data-en="Argentine peso (ARS)"
+                                  data-fr="Peso argentin (ARS)"
+                                  data-pt="Peso argentino (ARS)"
+                                  data-nl="Argentijnse peso (ARS)"
+                                  data-da="Argentinsk peso (ARS)">Peso argentino (ARS)</span>
+                            <div class="cotizacion-lista" id="cotizacion-ars">
+                                <span id="rate-usd">1 USD ≈ cargando…</span>
+                                <span id="rate-eur">1 EUR ≈ cargando…</span>
+                                <span id="rate-brl">1 BRL ≈ cargando…</span>
+                                <span class="cotizacion-meta" id="rate-status"></span>
+                            </div>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Religión oficial"
+                                  data-en="Official religion"
+                                  data-fr="Religion officielle"
+                                  data-pt="Religião oficial"
+                                  data-nl="Officiële religie"
+                                  data-da="Officiel religion">Religión oficial</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="Sin religión oficial (libertad de culto)."
+                                  data-en="No official religion (freedom of worship)."
+                                  data-fr="Sans religion officielle (liberté de culte)."
+                                  data-pt="Sem religião oficial (liberdade de culto)."
+                                  data-nl="Geen officiële religie (godsdienstvrijheid)."
+                                  data-da="Ingen officiel religion (religionsfrihed).">Sin religión oficial (libertad de culto).</span>
+                        </div>
+                    </div>
+
+                    <div class="ficha-info-col col-viajero">
+                        <h3 class="ficha-info-col-titulo trad"
+                            data-es="Guía del viajero"
+                            data-en="Traveler's guide"
+                            data-fr="Guide du voyageur"
+                            data-pt="Guia do viajante"
+                            data-nl="Reisgids"
+                            data-da="Rejseguide">Guía del viajero</h3>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="🛂 Documentación"
+                                  data-en="🛂 Documentation"
+                                  data-fr="🛂 Documentation"
+                                  data-pt="🛂 Documentação"
+                                  data-nl="🛂 Documentatie"
+                                  data-da="🛂 Dokumentation">🛂 Documentación</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="Pasaporte vigente (o DNI para países Mercosur). Muchas nacionalidades no requieren visa por turismo hasta 90 días."
+                                  data-en="Valid passport (or national ID for Mercosur). Many nationalities do not need a tourist visa for up to 90 days."
+                                  data-fr="Passeport valide (ou carte d'identité Mercosur). Sans visa touristique jusqu'à 90 jours pour de nombreuses nationalités."
+                                  data-pt="Passaporte válido (ou RG para Mercosul). Muitas nacionalidades não precisam de visto de turismo por até 90 dias."
+                                  data-nl="Geldig paspoort (of ID voor Mercosur). Veel nationaliteiten hebben geen toeristenvisum nodig tot 90 dagen."
+                                  data-da="Gyldigt pas (eller ID for Mercosur). Mange nationaliteter behøver ikke turistvisum i op til 90 dage.">Pasaporte vigente (o DNI para países Mercosur). Muchas nacionalidades no requieren visa por turismo hasta 90 días.</span>
+                            <a class="consulados-link trad"
+                               href="https://turismo.buenosaires.gob.ar/es/article/visa-embajadas-y-consulados"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               data-es="🏛️ Ver embajadas y consulados en Argentina ↗"
+                               data-en="🏛️ View embassies & consulates in Argentina ↗"
+                               data-fr="🏛️ Voir ambassades et consulats en Argentine ↗"
+                               data-pt="🏛️ Ver embaixadas e consulados na Argentina ↗"
+                               data-nl="🏛️ Bekijk ambassades en consulaten in Argentinië ↗"
+                               data-da="🏛️ Se ambassader og konsulater i Argentina ↗">🏛️ Ver embajadas y consulados en Argentina ↗</a>
+                            <div class="ficha-dato" style="margin-top:6px;">
+                                <span class="ficha-dato-label trad"
+                                      data-es="💉 Vacunas"
+                                      data-en="💉 Vaccines"
+                                      data-fr="💉 Vaccins"
+                                      data-pt="💉 Vacinas"
+                                      data-nl="💉 Vaccinaties"
+                                      data-da="💉 Vaccinationer">💉 Vacunas</span>
+                                <span class="ficha-dato-detalle trad"
+                                      data-es="Sin vacunas obligatorias de rutina para ingresar."
+                                      data-en="No routine mandatory vaccines for entry."
+                                      data-fr="Pas de vaccins obligatoires de routine à l'entrée."
+                                      data-pt="Sem vacinas obrigatórias de rotina na entrada."
+                                      data-nl="Geen verplichte standaardvaccinaties bij binnenkomst."
+                                      data-da="Ingen obligatoriske rutinevacciner ved indrejse.">Sin vacunas obligatorias de rutina para ingresar.</span>
+                                <a class="consulados-link trad"
+                                   href="https://www.argentina.gob.ar/salud/vacunas"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-es="🏥 Ministerio de Salud (oficial) ↗"
+                                   data-en="🏥 Ministry of Health (official) ↗"
+                                   data-fr="🏥 Ministère de la Santé (officiel) ↗"
+                                   data-pt="🏥 Ministério da Saúde (oficial) ↗"
+                                   data-nl="🏥 Ministerie van Volksgezondheid (officieel) ↗"
+                                   data-da="🏥 Sundhedsministeriet (officiel) ↗">🏥 Ministerio de Salud (oficial) ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Aeropuertos principales"
+                                  data-en="Main airports"
+                                  data-fr="Principaux aéroports"
+                                  data-pt="Principais aeroportos"
+                                  data-nl="Belangrijkste luchthavens"
+                                  data-da="Vigtigste lufthavne">Aeropuertos principales</span>
+                            <div class="aeropuertos-lista">
+                                <a class="aeropuerto-link trad"
+                                   href="https://www.aeropuertosargentina.com/es/eze"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-es="✈️ Ezeiza (EZE) – Internacional ↗"
+                                   data-en="✈️ Ezeiza (EZE) – International ↗"
+                                   data-fr="✈️ Ezeiza (EZE) – International ↗"
+                                   data-pt="✈️ Ezeiza (EZE) – Internacional ↗"
+                                   data-nl="✈️ Ezeiza (EZE) – Internationaal ↗"
+                                   data-da="✈️ Ezeiza (EZE) – International ↗">✈️ Ezeiza (EZE) – Internacional ↗</a>
+                                <a class="aeropuerto-link trad"
+                                   href="https://www.aeropuertosargentina.com/es/aep"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-es="🛫 Aeroparque Jorge Newbery (AEP) – Doméstico y regional ↗"
+                                   data-en="🛫 Aeroparque Jorge Newbery (AEP) – Domestic & regional ↗"
+                                   data-fr="🛫 Aeroparque Jorge Newbery (AEP) – Domestique et régional ↗"
+                                   data-pt="🛫 Aeroparque Jorge Newbery (AEP) – Doméstico e regional ↗"
+                                   data-nl="🛫 Aeroparque Jorge Newbery (AEP) – Binnenlands en regionaal ↗"
+                                   data-da="🛫 Aeroparque Jorge Newbery (AEP) – Indenrigs og regional ↗">🛫 Aeroparque Jorge Newbery (AEP) – Doméstico y regional ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="🧭 Turismo"
+                                  data-en="🧭 Tourism"
+                                  data-fr="🧭 Tourisme"
+                                  data-pt="🧭 Turismo"
+                                  data-nl="🧭 Toerisme"
+                                  data-da="🧭 Turisme">🧭 Turismo</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="Lugares, alojamiento, transporte y actividades"
+                                  data-en="Places, accommodation, transport and activities"
+                                  data-fr="Lieux, hébergement, transport et activités"
+                                  data-pt="Lugares, hospedagem, transporte e atividades"
+                                  data-nl="Plaatsen, accommodatie, vervoer en activiteiten"
+                                  data-da="Steder, overnatning, transport og aktiviteter">Lugares, alojamiento, transporte y actividades</span>
+                            <div class="enlaces-lista">
+                                <a class="guia-link trad"
+                                   href="https://www.argentina.travel"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   data-es="🌐 www.argentina.travel (oficial) ↗"
+                                   data-en="🌐 www.argentina.travel (official) ↗"
+                                   data-fr="🌐 www.argentina.travel (officiel) ↗"
+                                   data-pt="🌐 www.argentina.travel (oficial) ↗"
+                                   data-nl="🌐 www.argentina.travel (officieel) ↗"
+                                   data-da="🌐 www.argentina.travel (officiel) ↗">🌐 www.argentina.travel (oficial) ↗</a>
+                            </div>
+                            <div class="mejor-mes-visita">
+                                <span class="ficha-dato-label trad"
+                                      data-es="📅 Mejores meses para visitar"
+                                      data-en="📅 Best months to visit"
+                                      data-fr="📅 Meilleurs mois pour visiter"
+                                      data-pt="📅 Melhores meses para visitar"
+                                      data-nl="📅 Beste maanden om te bezoeken"
+                                      data-da="📅 Bedste måneder at besøge">📅 Mejores meses para visitar</span>
+                                <span class="ficha-dato-detalle trad"
+                                      data-es="Mar–May y Sep–Nov  |  Dic–Feb (Patagonia)"
+                                      data-en="Mar–May &amp; Sep–Nov  |  Dec–Feb (Patagonia)"
+                                      data-fr="Mars–Mai et Sept.–Nov.  |  Déc.–Févr. (Patagonie)"
+                                      data-pt="Mar–Mai e Set–Nov  |  Dez–Fev (Patagônia)"
+                                      data-nl="Mrt–Mei en Sep–Nov  |  Dec–Feb (Patagonië)"
+                                      data-da="Mar–Maj og Sep–Nov  |  Dec–Feb (Patagonien)">Mar–May y Sep–Nov  |  Dic–Feb (Patagonia)</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
 
     <footer class="main-footer">
         <span class="trad"
-              data-es="© 2026 La ruta del sabor — Norte a sur (N2S)"
-              data-en="© 2026 La ruta del sabor — From north to south (N2S)"
-              data-fr="© 2026 La ruta del sabor — Du nord au sud (N2S)"
-              data-pt="© 2026 La ruta del sabor — De norte a sul (N2S)"
-              data-nl="© 2026 La ruta del sabor — Van noord naar zuid (N2S)"
-              data-da="© 2026 La ruta del sabor — Fra nord til syd (N2S)">© 2026 La ruta del sabor — Norte a sur (N2S)</span>
+              data-es="© 2026 Sabores de América — Todos los derechos reservados."
+              data-en="© 2026 Flavors of America — All rights reserved."
+              data-fr="© 2026 Saveurs d'Amérique — Tous droits réservés."
+              data-pt="© 2026 Sabores da América — Todos os direitos reservados."
+              data-nl="© 2026 Smaken van Amerika — Alle rechten voorbehouden."
+              data-da="© 2026 Amerikas Smage — Alle rettigheder forbeholdes.">© 2026 Sabores de América — Todos los derechos reservados.</span>
     </footer>
 
+    <div id="map-popup" class="map-popup-overlay" role="dialog" aria-label="Mapa en Google Maps">
+        <div class="map-popup-header">
+            <h3 id="map-popup-title" class="map-popup-title">República Argentina</h3>
+            <div class="map-popup-actions">
+                <button type="button" id="map-popup-close" class="map-popup-close" aria-label="Cerrar mapa">&times;</button>
+            </div>
+        </div>
+        <iframe id="map-popup-iframe"
+                class="map-popup-iframe"
+                title="Mapa de Argentina en Google Maps"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src=""></iframe>
+        <div class="atlas-map-footer" style="margin-top:6px;">
+            <span style="color:var(--colibri-turquesa);">Google Maps</span>
+            <a id="map-popup-link"
+               class="atlas-map-link"
+               href="https://www.google.com/maps/search/?api=1&query=Argentina"
+               target="_blank"
+               rel="noopener noreferrer">Abrir ↗</a>
+        </div>
+    </div>
+
+    <div id="calendar-popup" class="map-popup-overlay calendar-popup-overlay" role="dialog" aria-label="Calendario">
+        <div class="map-popup-header">
+            <h3 id="calendar-popup-title" class="map-popup-title">Diciembre 2026</h3>
+            <div class="map-popup-actions">
+                <button type="button" id="calendar-popup-close" class="map-popup-close" aria-label="Cerrar calendario">&times;</button>
+            </div>
+        </div>
+        <div id="calendar-day-banner" class="calendar-day-banner">Hoy es domingo</div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+    </div>
+
     <script>
-        const ICONO_CUBIERTOS = `<svg class="icono-gastro" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <!-- Tenedor cruzado -->
-            <path d="M5.2 2.8v4.8c0 1.4 1.1 2.4 2.4 2.4s2.4-1 2.4-2.4V2.8" stroke="#CFD8DC" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="7.6" y1="2.8" x2="7.6" y2="10.2" stroke="#CFD8DC" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="7.6" y1="10.2" x2="7.6" y2="21.2" stroke="#F26522" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- Cuchillo -->
-            <path d="M16.2 2.8c1.9 1.6 2.6 4.4 2.1 7.2h-2.1V2.8z" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="1.2" stroke-linejoin="round"/>
-            <line x1="16.8" y1="10.2" x2="16.8" y2="21.2" stroke="#FDB813" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>`;
-
-        const ICONO_BEBIDA = `<svg class="icono-gastro" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M6.5 3.5h11l-1.3 8.1a4.2 4.2 0 0 1-8.4 0L6.5 3.5z" fill="#FCE4EC" stroke="#880E4F" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M7.5 8.5h9l-.7 3.1a3.2 3.2 0 0 1-7.6 0L7.5 8.5z" fill="#AD1457"/>
-            <ellipse cx="10.2" cy="10.2" rx="0.8" ry="1.5" fill="#F8BBD0" opacity="0.85"/>
-            <line x1="12" y1="15.5" x2="12" y2="20.5" stroke="#ECEFF1" stroke-width="2" stroke-linecap="round"/>
-            <line x1="8" y1="20.8" x2="16" y2="20.8" stroke="#FDB813" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>`;
-
-        const GASTRONOMIA_NACIONAL = {
-            plato: {
-                es: 'Locro',
-                en: 'Locro',
-                fr: 'Locro',
-                pt: 'Locro',
-                nl: 'Locro',
-                da: 'Locro'
-            },
-            bebida: {
-                es: 'Vino argentino',
-                en: 'Argentine wine',
-                fr: 'Vin argentin',
-                pt: 'Vinho argentino',
-                nl: 'Argentijnse wijn',
-                da: 'Argentinsk vin'
-            }
-        };
-
-        const ETIQUETAS_NACIONAL = {
-            es: { plato: 'Plato nacional', bebida: 'Bebida nacional' },
-            en: { plato: 'National dish', bebida: 'National drink' },
-            fr: { plato: 'Plat national', bebida: 'Boisson nationale' },
-            pt: { plato: 'Prato nacional', bebida: 'Bebida nacional' },
-            nl: { plato: 'Nationale schotel', bebida: 'Nationale drank' },
-            da: { plato: 'Nationalret', bebida: 'Nationaldrik' }
-        };
-
-        const COLORES_REGION = {
-            'Noroeste Argentino (NOA)': { bg: '#F6E21E', texto: '#141820', acento: '#C84B11', bordeDato: 'rgba(20, 24, 32, 0.35)' },
-            'Noreste Argentino (NEA)': { bg: '#F4A61D', texto: '#141820', acento: '#8A3B08', bordeDato: 'rgba(20, 24, 32, 0.35)' },
-            'Cuyo': { bg: '#F7E8D8', texto: '#1E1814', acento: '#8E244D', bordeDato: 'rgba(30, 24, 20, 0.32)' },
-            'Región Pampeana': { bg: '#7AC943', texto: '#111812', acento: '#2E7D32', bordeDato: 'rgba(17, 24, 18, 0.35)' },
-            'Patagonia': { bg: '#9DD3EB', texto: '#0E1A24', acento: '#1B6CA8', bordeDato: 'rgba(14, 26, 36, 0.32)' },
-            'Región Metropolitana de Buenos Aires': { bg: '#4E8C5A', texto: '#FFFFFF', acento: '#F6E21E', bordeDato: 'rgba(255, 255, 255, 0.38)' }
-        };
-
-        const PROVINCIAS_N2S = [
-            { nombre: 'Jujuy', capital: 'San Salvador de Jujuy', region: 'Noroeste Argentino (NOA)', plato: 'Empanada jujeña', bebida: 'Chicha de maíz', foto: './fotos_provincias/jujuy.jpg' },
-            { nombre: 'Salta', capital: 'Salta', region: 'Noroeste Argentino (NOA)', plato: 'Empanada salteña', bebida: 'Torrontés de Cafayate', foto: './fotos_provincias/salta.jpg' },
-            { nombre: 'Formosa', capital: 'Formosa', region: 'Noreste Argentino (NEA)', plato: 'Chipa guazú', bebida: 'Tereré', foto: './fotos_provincias/formosa.jpg' },
-            { nombre: 'Chaco', capital: 'Resistencia', region: 'Noreste Argentino (NEA)', plato: 'Chipá mbocá', bebida: 'Tereré', foto: './fotos_provincias/chaco.jpg' },
-            { nombre: 'Tucumán', capital: 'San Miguel de Tucumán', region: 'Noroeste Argentino (NOA)', plato: 'Empanada tucumana', bebida: 'Aloja de algarroba', foto: './fotos_provincias/tucuman.jpg' },
-            { nombre: 'Misiones', capital: 'Posadas', region: 'Noreste Argentino (NEA)', plato: 'Mbejú', bebida: 'Mate cocido', foto: './fotos_provincias/misiones.jpg' },
-            { nombre: 'Catamarca', capital: 'San Fernando del Valle de Catamarca', region: 'Noroeste Argentino (NOA)', plato: 'Locro', bebida: 'Mistela', foto: './fotos_provincias/catamarca.jpg' },
-            { nombre: 'Santiago del Estero', capital: 'Santiago del Estero', region: 'Noroeste Argentino (NOA)', plato: 'Cabrito al horno', bebida: 'Añapa', foto: './fotos_provincias/santiago_del_estero.jpg' },
-            { nombre: 'Corrientes', capital: 'Corrientes', region: 'Noreste Argentino (NEA)', plato: 'Mbeyú', bebida: 'Caña con ruda', foto: './fotos_provincias/corrientes.jpg' },
-            { nombre: 'La Rioja', capital: 'La Rioja', region: 'Noroeste Argentino (NOA)', plato: 'Turrón riojano', bebida: 'Torrontés riojano', foto: './fotos_provincias/la_rioja.jpg' },
-            { nombre: 'Entre Ríos', capital: 'Paraná', region: 'Región Pampeana', plato: 'Pescado de río a la parrilla', bebida: 'Licor de yatay', foto: './fotos_provincias/entre_rios.jpg' },
-            { nombre: 'Santa Fe', capital: 'Santa Fe', region: 'Región Pampeana', plato: 'Boga a la parrilla', bebida: 'Liso santafesino', foto: './fotos_provincias/santa_fe.jpg' },
-            { nombre: 'Córdoba', capital: 'Córdoba', region: 'Región Pampeana', plato: 'Cabrito a las brasas', bebida: 'Fernet con coca', foto: './fotos_provincias/cordoba.jpg' },
-            { nombre: 'San Juan', capital: 'San Juan', region: 'Cuyo', plato: 'Semita sanjuanina', bebida: 'Vino syrah', foto: './fotos_provincias/san_juan.jpg' },
-            { nombre: 'San Luis', capital: 'San Luis', region: 'Cuyo', plato: 'Chivo al asador', bebida: 'Licor de peperina', foto: './fotos_provincias/san_luis.jpg' },
-            { nombre: 'Mendoza', capital: 'Mendoza', region: 'Cuyo', plato: 'Carne a la masa', bebida: 'Vino malbec', foto: './fotos_provincias/mendoza.jpg' },
-            { nombre: 'CABA', capital: 'Ciudad Autónoma de Buenos Aires', region: 'Región Metropolitana de Buenos Aires', plato: 'Pizza porteña', bebida: 'Vermú con soda', foto: './fotos_provincias/caba.jpg' },
-            { nombre: 'Buenos Aires', capital: 'La Plata', region: 'Región Pampeana', plato: 'Asado criollo', bebida: 'Vino de la costa', foto: './fotos_provincias/buenos_aires.jpg' },
-            { nombre: 'La Pampa', capital: 'Santa Rosa', region: 'Región Pampeana', plato: 'Matambre pampeano', bebida: 'Vino de Casa de Piedra', foto: './fotos_provincias/la_pampa.jpg' },
-            { nombre: 'Neuquén', capital: 'Neuquén', region: 'Patagonia', plato: 'Chivito neuquino', bebida: 'Pinot noir', foto: './fotos_provincias/neuquen.jpg' },
-            { nombre: 'Río Negro', capital: 'Viedma', region: 'Patagonia', plato: 'Cordero patagónico', bebida: 'Sidra artesanal', foto: './fotos_provincias/rio_negro.jpg' },
-            { nombre: 'Chubut', capital: 'Rawson', region: 'Patagonia', plato: 'Torta galesa', bebida: 'Té galés', foto: './fotos_provincias/chubut.jpg' },
-            { nombre: 'Santa Cruz', capital: 'Río Gallegos', region: 'Patagonia', plato: 'Cordero al palo', bebida: 'Licor de calafate', foto: './fotos_provincias/santa_cruz.jpg' },
-            { nombre: 'Tierra del Fuego', capital: 'Ushuaia', region: 'Patagonia', plato: 'Centolla fueguina', bebida: 'Gin fueguino', foto: './fotos_provincias/tierra_del_fuego.jpg' }
-        ];
-
-        function crearIlustracionSvg(p) {
-            const pal = COLORES_REGION[p.region] || { bg: '#7AC943', acento: '#2E7D32' };
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
-                <defs>
-                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="${pal.bg}"/>
-                        <stop offset="100%" stop-color="${pal.acento}"/>
-                    </linearGradient>
-                </defs>
-                <rect width="800" height="450" fill="url(#bg)"/>
-                <circle cx="670" cy="85" r="130" fill="#FFFFFF" fill-opacity="0.16"/>
-            </svg>`;
-            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-        }
-
         let idiomaActual = 'es';
-        let regionActiva = 'Todas';
-        let textoBusqueda = '';
+        const TIME_ZONE_PAIS = 'America/Argentina/Buenos_Aires';
+        const CODIGO_MONEDA = 'ARS';
+        const LAT_CAPITAL = -34.6037;
+        const LON_CAPITAL = -58.3816;
 
         const localesMapa = {
-            es: 'es-AR',
+            es: 'es-ES',
             en: 'en-US',
             fr: 'fr-FR',
             pt: 'pt-PT',
@@ -919,288 +1603,418 @@
             da: 'da-DK'
         };
 
-        /* LIGHTBOX */
-        const lightbox = document.getElementById('foto-lightbox');
-        const lightboxImg = document.getElementById('foto-lightbox-img');
-        const lightboxTitle = document.getElementById('foto-lightbox-title');
-        const lightboxClose = document.getElementById('foto-lightbox-close');
+        const siglasHusoHorario = {
+            es: 'ART',
+            en: 'GMT-3',
+            fr: 'UTC-3',
+            pt: 'GMT-3',
+            nl: 'UTC-3',
+            da: 'UTC-3'
+        };
 
-        function abrirLightbox(nombre, src) {
-            lightboxTitle.textContent = nombre;
-            lightboxImg.src = src;
-            lightboxImg.alt = '';
-            lightbox.classList.add('is-open');
+        const MOMENTOS_DIA = {
+            es: { madrugada: 'Madrugada', manana: 'Mañana', tarde: 'Tarde', noche: 'Noche' },
+            en: { madrugada: 'Early morning', manana: 'Morning', tarde: 'Afternoon', noche: 'Night' },
+            fr: { madrugada: 'Nuit', manana: 'Matin', tarde: 'Après-midi', noche: 'Soir / Nuit' },
+            pt: { madrugada: 'Madrugada', manana: 'Manhã', tarde: 'Tarde', noche: 'Noite' },
+            nl: { madrugada: 'Vroege ochtend', manana: 'Ochtend', tarde: 'Middag', noche: 'Nacht' },
+            da: { madrugada: 'Tidlig morgen', manana: 'Morgen', tarde: 'Eftermiddag', noche: 'Nat' }
+        };
+
+        const NOMBRES_IDIOMAS = {
+            es: ['Español', 'Inglés', 'Francés', 'Portugués', 'Neerlandés', 'Danés'],
+            en: ['Spanish', 'English', 'French', 'Portuguese', 'Dutch', 'Danish'],
+            fr: ['Espagnol', 'Anglais', 'Français', 'Portugais', 'Néerlandais', 'Danois'],
+            pt: ['Espanhol', 'Inglês', 'Francês', 'Português', 'Neerlandês', 'Dinamarquês'],
+            nl: ['Spaans', 'Engels', 'Frans', 'Portugees', 'Nederlands', 'Deens'],
+            da: ['Spansk', 'Engelsk', 'Fransk', 'Portugisisk', 'Hollandsk', 'Dansk']
+        };
+
+        const DIAS_CORTO_SEMANA = {
+            es: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
+            en: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+            fr: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
+            pt: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
+            nl: ['M', 'D', 'W', 'D', 'V', 'Z', 'Z'],
+            da: ['M', 'T', 'O', 'T', 'F', 'L', 'S']
+        };
+
+        function limpiarPrefijoPais(texto) {
+            return texto.replace(/^(ar|es|en|fr|pt|nl|da)\b[\s,.-]*/i, '').trim();
         }
 
-        function cerrarLightbox() {
-            lightbox.classList.remove('is-open');
-            lightboxImg.src = '';
+        function obtenerMomentoDelDia(hora24, lang) {
+            const t = MOMENTOS_DIA[lang] || MOMENTOS_DIA.es;
+            if (hora24 >= 0 && hora24 < 6)   return { icono: '🌌', texto: t.madrugada };
+            if (hora24 >= 6 && hora24 < 12)  return { icono: '🌅', texto: t.manana };
+            if (hora24 >= 12 && hora24 < 19) return { icono: '☀️', texto: t.tarde };
+            return { icono: '🌙', texto: t.noche };
         }
 
-        lightboxClose.addEventListener('click', cerrarLightbox);
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) cerrarLightbox();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                if (lightbox.classList.contains('is-open')) cerrarLightbox();
-                else cerrarMapaPopup();
+        function obtenerIconoClima(code) {
+            if (code === 0) return '☀️';
+            if (code >= 1 && code <= 3) return '⛅';
+            if (code === 45 || code === 48) return '🌫️';
+            if (code >= 51 && code <= 67) return '🌧️';
+            if (code >= 71 && code <= 77) return '❄️';
+            if (code >= 80 && code <= 82) return '🌦️';
+            if (code >= 95) return '⛈️';
+            return '🌡️';
+        }
+
+        async function cargarTemperaturaActual() {
+            const climaEl = document.getElementById('clima-actual-valor');
+            if (!climaEl) return;
+            try {
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT_CAPITAL}&longitude=${LON_CAPITAL}&current=temperature_2m,weather_code&timezone=${encodeURIComponent(TIME_ZONE_PAIS)}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                const temp = data?.current?.temperature_2m;
+                const code = data?.current?.weather_code;
+                if (typeof temp === 'number') {
+                    const icono = obtenerIconoClima(code);
+                    climaEl.textContent = `${icono} ${Math.round(temp)} °C`;
+                }
+            } catch (e) {
+                climaEl.textContent = '🌡️ -- °C';
             }
-        });
-
-        /* POPUP MAPA ARGENTINA: HOVER + ARRASTRE + ZOOM + PANEO */
-        const regionesBloque = document.getElementById('regiones-bloque');
-        const regionesTitulo = document.getElementById('regiones-titulo');
-        const mapaPopup = document.getElementById('mapa-popup');
-        const mapaHeader = document.getElementById('mapa-popup-header');
-        const mapaBody = document.getElementById('mapa-popup-body');
-        const mapaImagen = document.getElementById('mapa-imagen');
-        const mapaClose = document.getElementById('mapa-close');
-        const mapaZoomIn = document.getElementById('mapa-zoom-in');
-        const mapaZoomOut = document.getElementById('mapa-zoom-out');
-        const mapaZoomReset = document.getElementById('mapa-zoom-reset');
-
-        mapaImagen.addEventListener('error', () => {
-            if (!mapaImagen.dataset.fallbackTried) {
-                mapaImagen.dataset.fallbackTried = '1';
-                mapaImagen.src = './Archivos/regiones.jpeg';
-            }
-        });
-
-        let mapaFijado = false;
-        let hideTimer = null;
-        let zoomMapa = 1;
-        let panX = 0;
-        let panY = 0;
-
-        function aplicarTransformMapa() {
-            mapaImagen.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomMapa})`;
         }
 
-        function abrirMapaPopup(fijar = false) {
-            clearTimeout(hideTimer);
-            if (fijar) mapaFijado = true;
-            if (!mapaPopup.classList.contains('is-open')) {
-                const rect = regionesTitulo.getBoundingClientRect();
-                mapaPopup.style.top = Math.min(rect.bottom + 10, window.innerHeight - 560) + 'px';
-                mapaPopup.style.left = Math.max(16, Math.min(rect.left, window.innerWidth - 450)) + 'px';
+        function actualizarRelojAnalogico(ahora, siglaTZ, fechaSinDiaCapitalizada) {
+            const handHour = document.getElementById('hand-hour');
+            const handMinute = document.getElementById('hand-minute');
+            const handSecond = document.getElementById('hand-second');
+            const face = document.getElementById('analog-face');
+            const ticks = document.getElementById('analog-ticks');
+            const numbers = document.getElementById('analog-numbers');
+            const fechaAnalogEl = document.getElementById('analog-fecha');
+            const momentoEl = document.getElementById('analog-momento');
+            const husoEl = document.getElementById('analog-huso');
+            if (!handHour || !handMinute || !handSecond) return;
+
+            const partes = new Intl.DateTimeFormat('en-US', {
+                timeZone: TIME_ZONE_PAIS,
+                hour: 'numeric',
+                minute: 'numeric',
+                second: 'numeric',
+                hour12: false
+            }).formatToParts(ahora);
+
+            const obtener = (tipo) => parseInt(partes.find(p => p.type === tipo)?.value || '0', 10);
+            const h24 = obtener('hour') % 24;
+            const m = obtener('minute');
+            const s = obtener('second');
+
+            const angSec = s * 6;
+            const angMin = (m * 6) + (s * 0.1);
+            const angHour = ((h24 % 12) * 30) + (m * 0.5);
+
+            handSecond.setAttribute('transform', `rotate(${angSec} 50 50)`);
+            handMinute.setAttribute('transform', `rotate(${angMin} 50 50)`);
+            handHour.setAttribute('transform', `rotate(${angHour} 50 50)`);
+
+            const esDia = h24 >= 6 && h24 < 19;
+            if (face && ticks) {
+                face.setAttribute('fill', esDia ? '#FFFFFF' : '#1E2A38');
+                face.setAttribute('stroke', esDia ? '#007A5E' : '#74ACDF');
+                ticks.setAttribute('stroke', esDia ? '#263238' : '#E0F2F1');
+                if (numbers) numbers.setAttribute('fill', esDia ? '#263238' : '#E0F2F1');
+                handHour.setAttribute('stroke', esDia ? '#263238' : '#FFFFFF');
+                handMinute.setAttribute('stroke', esDia ? '#263238' : '#FFFFFF');
             }
-            mapaPopup.classList.add('is-open');
+
+            if (fechaAnalogEl && fechaSinDiaCapitalizada) {
+                fechaAnalogEl.textContent = fechaSinDiaCapitalizada;
+            }
+            const momento = obtenerMomentoDelDia(h24, idiomaActual);
+            if (momentoEl) momentoEl.textContent = `${momento.icono} ${momento.texto}`;
+            if (husoEl) husoEl.textContent = `${siglaTZ} · UTC-3`;
         }
 
-        function cerrarMapaPopup() {
-            clearTimeout(hideTimer);
-            mapaFijado = false;
-            mapaPopup.classList.remove('is-open');
-        }
-
-        regionesTitulo.addEventListener('mouseenter', () => abrirMapaPopup(false));
-        regionesTitulo.addEventListener('click', () => abrirMapaPopup(true));
-        regionesBloque.addEventListener('mouseleave', () => {
-            if (!mapaFijado) {
-                hideTimer = setTimeout(() => mapaPopup.classList.remove('is-open'), 260);
-            }
-        });
-        mapaPopup.addEventListener('mouseenter', () => clearTimeout(hideTimer));
-        mapaPopup.addEventListener('mouseleave', () => {
-            if (!mapaFijado) {
-                hideTimer = setTimeout(() => mapaPopup.classList.remove('is-open'), 260);
-            }
-        });
-        mapaClose.addEventListener('click', cerrarMapaPopup);
-
-        mapaZoomIn.addEventListener('click', () => {
-            zoomMapa = Math.min(2.8, +(zoomMapa + 0.25).toFixed(2));
-            aplicarTransformMapa();
-        });
-        mapaZoomOut.addEventListener('click', () => {
-            zoomMapa = Math.max(0.7, +(zoomMapa - 0.25).toFixed(2));
-            aplicarTransformMapa();
-        });
-        mapaZoomReset.addEventListener('click', () => {
-            zoomMapa = 1;
-            panX = 0;
-            panY = 0;
-            aplicarTransformMapa();
-        });
-
-        /* Arrastrar ventana del popup */
-        let draggingPopup = false;
-        let dragOffsetX = 0;
-        let dragOffsetY = 0;
-
-        mapaHeader.addEventListener('mousedown', (e) => {
-            if (e.target.closest('button')) return;
-            draggingPopup = true;
-            mapaFijado = true;
-            const rect = mapaPopup.getBoundingClientRect();
-            dragOffsetX = e.clientX - rect.left;
-            dragOffsetY = e.clientY - rect.top;
-        });
-
-        /* Paneo dentro de la imagen al arrastrar con zoom */
-        let panningMap = false;
-        let panStartX = 0;
-        let panStartY = 0;
-
-        mapaBody.addEventListener('mousedown', (e) => {
-            if (zoomMapa <= 1 && panX === 0 && panY === 0) return;
-            panningMap = true;
-            mapaFijado = true;
-            mapaBody.classList.add('is-panning');
-            panStartX = e.clientX - panX;
-            panStartY = e.clientY - panY;
-        });
-
-        document.addEventListener('mousemove', (e) => {
-            if (draggingPopup) {
-                const x = Math.max(8, Math.min(e.clientX - dragOffsetX, window.innerWidth - mapaPopup.offsetWidth - 8));
-                const y = Math.max(8, Math.min(e.clientY - dragOffsetY, window.innerHeight - mapaPopup.offsetHeight - 8));
-                mapaPopup.style.left = x + 'px';
-                mapaPopup.style.top = y + 'px';
-            }
-            if (panningMap) {
-                panX = e.clientX - panStartX;
-                panY = e.clientY - panStartY;
-                aplicarTransformMapa();
-            }
-        });
-
-        document.addEventListener('mouseup', () => {
-            draggingPopup = false;
-            panningMap = false;
-            mapaBody.classList.remove('is-panning');
-        });
-
-        function seleccionarRegion(reg) {
-            regionActiva = reg;
-            document.querySelectorAll('.btn-region').forEach(b => {
-                b.classList.toggle('is-active', b.getAttribute('data-region') === reg);
-            });
-            renderProvincias();
-        }
-
-        document.querySelectorAll('.mapa-atajo-btn').forEach(btn => {
-            btn.addEventListener('click', () => seleccionarRegion(btn.getAttribute('data-region')));
-        });
-
-        function renderGastronomiaNacional() {
-            const labels = ETIQUETAS_NACIONAL[idiomaActual] || ETIQUETAS_NACIONAL.es;
-            const platoTxt = GASTRONOMIA_NACIONAL.plato[idiomaActual] || GASTRONOMIA_NACIONAL.plato.es;
-            const bebidaTxt = GASTRONOMIA_NACIONAL.bebida[idiomaActual] || GASTRONOMIA_NACIONAL.bebida.es;
-
-            const platoWrap = document.getElementById('nacional-plato-wrap');
-            const bebidaWrap = document.getElementById('nacional-bebida-wrap');
-            if (platoWrap) platoWrap.innerHTML = `${ICONO_CUBIERTOS}<strong>${labels.plato}:</strong> ${platoTxt}`;
-            if (bebidaWrap) bebidaWrap.innerHTML = `${ICONO_BEBIDA}<strong>${labels.bebida}:</strong> ${bebidaTxt}`;
-        }
-
-        function renderProvincias() {
-            const grid = document.getElementById('provincias-grid');
-            const q = textoBusqueda.trim().toLowerCase();
-
-            const filtradas = PROVINCIAS_N2S.filter(p => {
-                const matchRegion = regionActiva === 'Todas' || p.region === regionActiva;
-                const matchTexto = !q ||
-                    p.nombre.toLowerCase().includes(q) ||
-                    p.capital.toLowerCase().includes(q) ||
-                    p.region.toLowerCase().includes(q) ||
-                    p.plato.toLowerCase().includes(q) ||
-                    p.bebida.toLowerCase().includes(q);
-                return matchRegion && matchTexto;
-            });
-
-            grid.innerHTML = '';
-            filtradas.forEach(p => {
-                const pal = COLORES_REGION[p.region] || { bg: '#7AC943', texto: '#111812', acento: '#2E7D32', bordeDato: 'rgba(17, 24, 18, 0.35)' };
-                const ilustracion = crearIlustracionSvg(p);
-                const card = document.createElement('article');
-                card.className = 'provincia-card';
-                card.style.setProperty('--region-bg', pal.bg);
-                card.style.setProperty('--region-texto', pal.texto);
-                card.style.setProperty('--region-acento', pal.acento);
-                card.style.setProperty('--region-borde-dato', pal.bordeDato);
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'provincia-media-btn';
-
-                const img = document.createElement('img');
-                img.className = 'provincia-media';
-                img.src = p.foto;
-                img.alt = '';
-                img.loading = 'lazy';
-                img.addEventListener('error', () => {
-                    if (img.src !== ilustracion) img.src = ilustracion;
-                }, { once: true });
-
-                btn.addEventListener('click', () => abrirLightbox(p.nombre, img.currentSrc || img.src || ilustracion));
-                btn.appendChild(img);
-
-                const cuerpo = document.createElement('div');
-                cuerpo.className = 'provincia-cuerpo';
-                cuerpo.innerHTML = `
-                    <h2 class="provincia-nombre">${p.nombre}</h2>
-                    <div class="provincia-meta"><strong>Ciudad Capital:</strong> ${p.capital}</div>
-                    <div class="provincia-gastronomia">
-                        <span class="provincia-linea">${ICONO_CUBIERTOS}<strong>Plato:</strong> ${p.plato}</span>
-                        <span class="provincia-linea provincia-bebida">${ICONO_BEBIDA}<strong>Bebida:</strong> ${p.bebida}</span>
-                    </div>
-                `;
-
-                card.appendChild(btn);
-                card.appendChild(cuerpo);
-                grid.appendChild(card);
-            });
-        }
-
-        function actualizarReloj() {
+        function actualizarRelojArgentina() {
+            const fechaEl = document.getElementById('fecha-argentina');
+            const horaEl = document.getElementById('hora-digital-argentina');
+            const husoEl = document.getElementById('huso-argentina');
             const ahora = new Date();
-            const locale = localesMapa[idiomaActual] || 'es-AR';
-            const fechaEl = document.getElementById('fecha-n2s');
-            const horaEl = document.getElementById('hora-n2s');
+            const locale = localesMapa[idiomaActual] || 'es-ES';
+            const siglaTZ = siglasHusoHorario[idiomaActual] || 'ART';
 
             const fechaRaw = ahora.toLocaleDateString(locale, {
-                timeZone: 'America/Argentina/Buenos_Aires',
-                weekday: 'short',
+                timeZone: TIME_ZONE_PAIS,
+                weekday: 'long',
                 day: 'numeric',
-                month: 'short',
+                month: 'long',
                 year: 'numeric'
             });
-            fechaEl.textContent = fechaRaw.charAt(0).toUpperCase() + fechaRaw.slice(1);
-            horaEl.textContent = ahora.toLocaleTimeString(locale, {
-                timeZone: 'America/Argentina/Buenos_Aires',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
+            const fechaLimpia = limpiarPrefijoPais(fechaRaw);
+            const fechaCapitalizada = fechaLimpia.charAt(0).toUpperCase() + fechaLimpia.slice(1);
+
+            const fechaSinDiaRaw = ahora.toLocaleDateString(locale, {
+                timeZone: TIME_ZONE_PAIS,
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
             });
+            const fechaSinDiaLimpia = limpiarPrefijoPais(fechaSinDiaRaw);
+            const fechaSinDiaCapitalizada = fechaSinDiaLimpia.charAt(0).toUpperCase() + fechaSinDiaLimpia.slice(1);
+
+            if (fechaEl && horaEl && husoEl) {
+                const horaStr = ahora.toLocaleTimeString(locale, {
+                    timeZone: TIME_ZONE_PAIS,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                });
+
+                fechaEl.textContent = fechaCapitalizada;
+                horaEl.textContent = horaStr;
+                husoEl.textContent = siglaTZ;
+            }
+
+            actualizarRelojAnalogico(ahora, siglaTZ, fechaSinDiaCapitalizada);
+        }
+
+        function renderizarCalendarioPopup() {
+            const titleEl = document.getElementById('calendar-popup-title');
+            const bannerEl = document.getElementById('calendar-day-banner');
+            const gridEl = document.getElementById('calendar-grid');
+            if (!titleEl || !bannerEl || !gridEl) return;
+
+            const locale = localesMapa[idiomaActual] || 'es-ES';
+            const ahora = new Date();
+
+            const partesFecha = new Intl.DateTimeFormat('en-US', {
+                timeZone: TIME_ZONE_PAIS,
+                year: 'numeric',
+                month: 'numeric',
+                day: 'numeric'
+            }).formatToParts(ahora);
+
+            const year = parseInt(partesFecha.find(p => p.type === 'year').value, 10);
+            const month = parseInt(partesFecha.find(p => p.type === 'month').value, 10) - 1;
+            const today = parseInt(partesFecha.find(p => p.type === 'day').value, 10);
+
+            const mesTitulo = ahora.toLocaleDateString(locale, {
+                timeZone: TIME_ZONE_PAIS,
+                month: 'long',
+                year: 'numeric'
+            });
+            titleEl.textContent = mesTitulo.charAt(0).toUpperCase() + mesTitulo.slice(1);
+
+            const diaNombre = ahora.toLocaleDateString(locale, {
+                timeZone: TIME_ZONE_PAIS,
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            });
+            bannerEl.textContent = diaNombre.charAt(0).toUpperCase() + diaNombre.slice(1);
+
+            const diasSemana = DIAS_CORTO_SEMANA[idiomaActual] || DIAS_CORTO_SEMANA.es;
+            let html = diasSemana.map(d => `<div class="calendar-weekday">${d}</div>`).join('');
+
+            const primerDiaSemana = (new Date(year, month, 1).getDay() + 6) % 7;
+            const totalDiasMes = new Date(year, month + 1, 0).getDate();
+
+            for (let i = 0; i < primerDiaSemana; i++) {
+                html += `<div class="calendar-day"></div>`;
+            }
+            for (let dia = 1; dia <= totalDiasMes; dia++) {
+                const clase = dia === today ? 'calendar-day is-today' : 'calendar-day';
+                html += `<div class="${clase}">${dia}</div>`;
+            }
+            gridEl.innerHTML = html;
+        }
+
+        function formatearMoneda(valor) {
+            return new Intl.NumberFormat(localesMapa[idiomaActual] || 'es-ES', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(valor);
+        }
+
+        async function cargarCotizaciones() {
+            const usdEl = document.getElementById('rate-usd');
+            const eurEl = document.getElementById('rate-eur');
+            const brlEl = document.getElementById('rate-brl');
+            const statusEl = document.getElementById('rate-status');
+            if (!usdEl || !eurEl || !brlEl) return;
+
+            try {
+                const [resUsd, resEur, resBrl] = await Promise.all([
+                    fetch('https://open.er-api.com/v6/latest/USD'),
+                    fetch('https://open.er-api.com/v6/latest/EUR'),
+                    fetch('https://open.er-api.com/v6/latest/BRL')
+                ]);
+                const dataUsd = await resUsd.json();
+                const dataEur = await resEur.json();
+                const dataBrl = await resBrl.json();
+
+                const arsPorUsd = dataUsd?.rates?.[CODIGO_MONEDA];
+                const arsPorEur = dataEur?.rates?.[CODIGO_MONEDA];
+                const arsPorBrl = dataBrl?.rates?.[CODIGO_MONEDA];
+
+                if (arsPorUsd) usdEl.textContent = `1 USD = ${formatearMoneda(arsPorUsd)} ${CODIGO_MONEDA}`;
+                if (arsPorEur) eurEl.textContent = `1 EUR = ${formatearMoneda(arsPorEur)} ${CODIGO_MONEDA}`;
+                if (arsPorBrl) brlEl.textContent = `1 BRL = ${formatearMoneda(arsPorBrl)} ${CODIGO_MONEDA}`;
+                if (statusEl) statusEl.textContent = 'Tipo de cambio de referencia';
+            } catch (e) {
+                usdEl.textContent = '1 USD = sin conexión';
+                eurEl.textContent = '1 EUR = sin conexión';
+                brlEl.textContent = '1 BRL = sin conexión';
+                if (statusEl) statusEl.textContent = '';
+            }
         }
 
         function traducir(lang) {
             idiomaActual = lang;
             document.documentElement.lang = lang;
+
             document.querySelectorAll('.trad').forEach(el => {
-                const txt = el.getAttribute('data-' + lang);
-                if (txt) el.innerText = txt;
+                const nuevoTexto = el.getAttribute('data-' + lang);
+                if (nuevoTexto) {
+                    if (el.classList.contains('trad-html')) {
+                        el.innerHTML = nuevoTexto;
+                    } else {
+                        el.innerText = nuevoTexto;
+                    }
+                }
             });
-            renderGastronomiaNacional();
-            actualizarReloj();
+
+            const tituloEl = document.querySelector('.header-title');
+            if (tituloEl) {
+                document.title = tituloEl.innerText + ' - La ruta del sabor';
+            }
+
+            const idiomas = NOMBRES_IDIOMAS[lang] || NOMBRES_IDIOMAS.es;
+            document.querySelectorAll('.header-right .flag-icon').forEach((bandera, indice) => {
+                if (idiomas[indice]) {
+                    bandera.setAttribute('title', idiomas[indice]);
+                }
+            });
+
+            const popupTitle = document.getElementById('map-popup-title');
+            const trigger = document.getElementById('trigger-mapa-pais');
+            if (popupTitle && trigger) {
+                popupTitle.textContent = trigger.innerText;
+            }
+
+            actualizarRelojArgentina();
+            renderizarCalendarioPopup();
         }
 
-        document.querySelectorAll('.btn-region').forEach(btn => {
-            btn.addEventListener('click', () => seleccionarRegion(btn.getAttribute('data-region')));
-        });
+        function configurarPopupHover(triggers, anchorEl, popup, closeBtn, onOpen, onClose, options = {}) {
+            if (!triggers.length || !popup) return;
+            let closeTimer = null;
+            let manuallyPositioned = false;
 
-        document.getElementById('buscador-provincia').addEventListener('input', (e) => {
-            textoBusqueda = e.target.value;
-            renderProvincias();
-        });
+            function posicionar() {
+                if (manuallyPositioned) return;
+                const rect = anchorEl.getBoundingClientRect();
+                const margin = 12;
+                const popupWidth = popup.offsetWidth || 340;
+                const popupHeight = popup.offsetHeight || 280;
 
-        renderGastronomiaNacional();
-        renderProvincias();
-        actualizarReloj();
-        setInterval(actualizarReloj, 1000);
+                let left = rect.left + (rect.width / 2) - (popupWidth / 2);
+                left = Math.max(margin, Math.min(left, window.innerWidth - popupWidth - margin));
+
+                let top = rect.bottom + 10;
+                if (top + popupHeight > window.innerHeight - margin) {
+                    top = Math.max(margin, rect.top - popupHeight - 10);
+                }
+
+                popup.style.left = `${left}px`;
+                popup.style.top = `${top}px`;
+            }
+
+            function abrir(sourceEl) {
+                clearTimeout(closeTimer);
+                if (onOpen) onOpen(sourceEl);
+                popup.classList.add('is-visible');
+                posicionar();
+            }
+
+            function cerrar() {
+                popup.classList.remove('is-visible');
+                manuallyPositioned = false;
+                if (onClose) onClose();
+            }
+
+            function programarCierre() {
+                if (options.keepOpenOnInteract && popup.matches(':hover')) return;
+                clearTimeout(closeTimer);
+                closeTimer = setTimeout(cerrar, 250);
+            }
+
+            triggers.forEach((el) => {
+                el.addEventListener('mouseenter', () => abrir(el));
+                el.addEventListener('focus', () => abrir(el));
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (popup.classList.contains('is-visible')) {
+                        cerrar();
+                    } else {
+                        abrir(el);
+                    }
+                });
+                el.addEventListener('mouseleave', programarCierre);
+            });
+
+            popup.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+            popup.addEventListener('mouseleave', programarCierre);
+            if (closeBtn) closeBtn.addEventListener('click', cerrar);
+            document.addEventListener('click', (e) => {
+                if (!popup.contains(e.target) && !triggers.some(t => t.contains(e.target))) {
+                    cerrar();
+                }
+            });
+            window.addEventListener('resize', () => {
+                if (popup.classList.contains('is-visible')) posicionar();
+            });
+
+            return {
+                markManuallyPositioned: () => { manuallyPositioned = true; },
+                cerrar
+            };
+        }
+
+        (function () {
+            const triggers = Array.from(document.querySelectorAll('.map-popup-trigger'));
+            const anchor = document.getElementById('trigger-mapa-pais') || triggers[0];
+            const popup = document.getElementById('map-popup');
+            const iframe = document.getElementById('map-popup-iframe');
+            const titleEl = document.getElementById('map-popup-title');
+            const linkEl = document.getElementById('map-popup-link');
+            const closeBtn = document.getElementById('map-popup-close');
+            let mapLoaded = false;
+
+            configurarPopupHover(triggers, anchor, popup, closeBtn, (sourceEl) => {
+                const query = (sourceEl && sourceEl.getAttribute('data-map-query')) || 'Argentina';
+                if (!mapLoaded && iframe) {
+                    iframe.src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=3&output=embed`;
+                    if (linkEl) linkEl.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+                    mapLoaded = true;
+                }
+                if (titleEl && anchor) titleEl.textContent = anchor.innerText;
+            });
+        })();
+
+        (function () {
+            const trigger = document.getElementById('analog-fecha');
+            const popup = document.getElementById('calendar-popup');
+            const closeBtn = document.getElementById('calendar-popup-close');
+            if (!trigger || !popup) return;
+
+            configurarPopupHover([trigger], trigger, popup, closeBtn, () => {
+                renderizarCalendarioPopup();
+            });
+        })();
+
+        traducir('es');
+        cargarCotizaciones();
+        cargarTemperaturaActual();
+        setInterval(actualizarRelojArgentina, 1000);
+        setInterval(cargarTemperaturaActual, 10 * 60 * 1000);
     </script>
 </body>
 </html>
