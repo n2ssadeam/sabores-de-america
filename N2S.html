@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>N2S</title>
+    <title>N2S - NORTE a SUR</title>
     <link rel="icon" type="image/x-icon" href="icono_redondo.ico">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
     <style>
@@ -70,6 +70,7 @@
             gap: 6px;
             padding: 0 1.5%;
             min-width: 0;
+            position: relative;
         }
 
         .header-title-link { text-decoration: none; transition: transform 0.2s ease; }
@@ -87,6 +88,8 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 3px 8px rgba(0, 168, 255, 0.25));
+            transform-origin: center center;
+            animation: n2s-explosion-titulo 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
         .header-subtitle {
@@ -97,6 +100,127 @@
             letter-spacing: 0.9px;
             text-align: center;
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+            transform-origin: center center;
+            animation: n2s-explosion-subtitulo 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+        }
+
+        @keyframes n2s-explosion-titulo {
+            0% {
+                opacity: 0;
+                transform: scale(0.18) translateY(10px);
+                letter-spacing: 18px;
+                filter: drop-shadow(0 0 38px rgba(253, 184, 19, 1)) drop-shadow(0 0 65px rgba(229, 57, 53, 0.95));
+            }
+            42% {
+                opacity: 1;
+                transform: scale(1.22) translateY(-2px);
+                letter-spacing: 4px;
+                filter: drop-shadow(0 0 30px rgba(0, 168, 255, 0.95)) drop-shadow(0 0 48px rgba(242, 101, 34, 0.85));
+            }
+            72% {
+                transform: scale(0.94) translateY(1px);
+                letter-spacing: 1px;
+                filter: drop-shadow(0 0 14px rgba(253, 184, 19, 0.55));
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                letter-spacing: 1.5px;
+                filter: drop-shadow(0 3px 8px rgba(0, 168, 255, 0.25));
+            }
+        }
+
+        @keyframes n2s-explosion-subtitulo {
+            0% {
+                opacity: 0;
+                transform: scale(0.25) translateY(14px);
+                letter-spacing: 12px;
+                text-shadow: 0 0 28px rgba(253, 184, 19, 1), 0 0 48px rgba(242, 101, 34, 0.9);
+            }
+            48% {
+                opacity: 1;
+                transform: scale(1.16) translateY(-2px);
+                letter-spacing: 2.5px;
+                text-shadow: 0 0 22px rgba(255, 224, 130, 0.95);
+            }
+            76% {
+                transform: scale(0.96) translateY(1px);
+                letter-spacing: 0.6px;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                letter-spacing: 0.9px;
+                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+            }
+        }
+
+        /* ONDA EXPANSIVA DE CHOQUE EN EL ENCABEZADO */
+        .explosion-onda {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0.2);
+            border: 3px solid var(--n2s-amarillo);
+            box-shadow: 0 0 24px var(--n2s-naranja), inset 0 0 18px var(--n2s-azul);
+            opacity: 0;
+            animation: n2s-onda-expansiva 0.85s ease-out forwards;
+        }
+
+        @keyframes n2s-onda-expansiva {
+            0% {
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.25);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(11);
+            }
+        }
+
+        /* CHISPAS / FRAGMENTOS DE LA EXPLOSIÓN */
+        .explosion-chispa {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: var(--tam, 8px);
+            height: var(--tam, 8px);
+            border-radius: 50%;
+            background: var(--color, var(--n2s-amarillo));
+            box-shadow: 0 0 10px var(--color, var(--n2s-amarillo));
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.4);
+            animation: n2s-chispa-vuelo 0.82s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes n2s-chispa-vuelo {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            75% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .header-title,
+            .header-subtitle,
+            .explosion-onda,
+            .explosion-chispa {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
         }
 
         .header-right-column {
@@ -143,7 +267,12 @@
         .desk-clock-tz { font-family: 'Courier New', monospace; font-size: 0.7em; font-weight: bold; color: #ff6b6b; }
 
         /* NAVEGACIÓN */
-        .barra-navegacion { display: flex; justify-content: flex-end; padding: 12px 3% 0 3%; }
+        .barra-navegacion {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 12px 3% 0 3%;
+        }
 
         .btn-nav {
             display: inline-flex;
@@ -349,11 +478,31 @@
             cursor: pointer;
         }
 
+        .provincia-media-btn.sin-video {
+            cursor: default;
+        }
+
         .provincia-media {
             width: 100%;
             height: 175px;
             object-fit: cover;
             display: block;
+        }
+
+        .provincia-sin-video {
+            width: 100%;
+            height: 175px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #151922 0%, #0D1016 100%);
+            color: rgba(255, 255, 255, 0.55);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.35em;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            user-select: none;
         }
 
         .provincia-cuerpo {
@@ -472,7 +621,7 @@
     <header class="main-header">
         <img src="Logo_N2S_FN.jpg" alt="" class="logo-left">
 
-        <div class="header-center-block">
+        <div class="header-center-block" id="header-explosion-box">
             <a href="#top" class="header-title-link">
                 <h1 class="header-title trad"
                     data-es="NORTE a SUR"
@@ -514,6 +663,13 @@
     </header>
 
     <nav class="barra-navegacion">
+        <a href="index.html" class="btn-nav trad"
+           data-es="← Inicio"
+           data-en="← Home"
+           data-fr="← Accueil"
+           data-pt="← Início"
+           data-nl="← Start"
+           data-da="← Hjem">← Inicio</a>
         <a href="Argentina.html" class="btn-nav trad"
            data-es="← Volver"
            data-en="← Back"
@@ -629,7 +785,8 @@
                 plato: 'Plato',
                 bebida: 'Bebida',
                 platoNacional: 'Plato Nacional',
-                bebidaNacional: 'Bebida Nacional'
+                bebidaNacional: 'Bebida Nacional',
+                sinVideo: 'VIDEO'
             },
             en: {
                 buscar: 'Search province, capital, dish or drink...',
@@ -637,7 +794,8 @@
                 plato: 'Dish',
                 bebida: 'Drink',
                 platoNacional: 'National Dish',
-                bebidaNacional: 'National Drink'
+                bebidaNacional: 'National Drink',
+                sinVideo: 'VIDEO'
             },
             fr: {
                 buscar: 'Rechercher province, capitale, plat ou boisson...',
@@ -645,7 +803,8 @@
                 plato: 'Plat',
                 bebida: 'Boisson',
                 platoNacional: 'Plat National',
-                bebidaNacional: 'Boisson Nationale'
+                bebidaNacional: 'Boisson Nationale',
+                sinVideo: 'VIDEO'
             },
             pt: {
                 buscar: 'Buscar província, capital, prato ou bebida...',
@@ -653,7 +812,8 @@
                 plato: 'Prato',
                 bebida: 'Bebida',
                 platoNacional: 'Prato Nacional',
-                bebidaNacional: 'Bebida Nacional'
+                bebidaNacional: 'Bebida Nacional',
+                sinVideo: 'VIDEO'
             },
             nl: {
                 buscar: 'Zoek provincie, hoofdstad, gerecht of drank...',
@@ -661,7 +821,8 @@
                 plato: 'Gerecht',
                 bebida: 'Drank',
                 platoNacional: 'Nationaal Gerecht',
-                bebidaNacional: 'Nationale Drank'
+                bebidaNacional: 'Nationale Drank',
+                sinVideo: 'VIDEO'
             },
             da: {
                 buscar: 'Søg provins, hovedstad, ret eller drik...',
@@ -669,7 +830,8 @@
                 plato: 'Ret',
                 bebida: 'Drik',
                 platoNacional: 'Nationalret',
-                bebidaNacional: 'Nationaldrik'
+                bebidaNacional: 'Nationaldrik',
+                sinVideo: 'VIDEO'
             }
         };
 
@@ -706,6 +868,43 @@
         let textoBusqueda = '';
 
         const localesMapa = { es: 'es-AR', en: 'en-US', fr: 'fr-FR', pt: 'pt-PT', nl: 'nl-NL', da: 'da-DK' };
+
+        /* EXPLOSIÓN INICIAL EN TÍTULO Y SUBTÍTULO */
+        function dispararExplosionEncabezado() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const box = document.getElementById('header-explosion-box');
+            if (!box) return;
+
+            const onda = document.createElement('span');
+            onda.className = 'explosion-onda';
+            box.appendChild(onda);
+
+            const colores = ['#E53935', '#F26522', '#FDB813', '#00A8FF', '#FFE082'];
+            const totalChispas = 28;
+            const frag = document.createDocumentFragment();
+
+            for (let i = 0; i < totalChispas; i++) {
+                const angulo = (Math.PI * 2 * i) / totalChispas + (Math.random() - 0.5) * 0.22;
+                const distancia = 95 + Math.random() * 145;
+                const dx = Math.cos(angulo) * distancia;
+                const dy = Math.sin(angulo) * distancia * 0.65;
+                const tam = 5 + Math.random() * 7;
+
+                const chispa = document.createElement('span');
+                chispa.className = 'explosion-chispa';
+                chispa.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+                chispa.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+                chispa.style.setProperty('--tam', `${tam.toFixed(1)}px`);
+                chispa.style.setProperty('--color', colores[i % colores.length]);
+                chispa.style.animationDelay = `${(Math.random() * 0.08).toFixed(3)}s`;
+                frag.appendChild(chispa);
+            }
+
+            box.appendChild(frag);
+            setTimeout(() => {
+                box.querySelectorAll('.explosion-onda, .explosion-chispa').forEach(el => el.remove());
+            }, 1150);
+        }
 
         /* LIGHTBOX VIDEO */
         const lightbox = document.getElementById('foto-lightbox');
@@ -856,20 +1055,41 @@
                 card.style.setProperty('--region-acento', pal.acento);
                 card.style.setProperty('--region-borde-dato', pal.bordeDato);
 
+                const tieneVideo = Boolean(p.video && p.video.trim() !== '');
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'provincia-media-btn';
 
-                const vid = document.createElement('video');
-                vid.className = 'provincia-media';
-                vid.src = p.video;
-                vid.muted = true;
-                vid.loop = true;
-                vid.playsInline = true;
-                vid.preload = 'metadata';
+                const mostrarPlaceholderVideo = () => {
+                    btn.classList.add('sin-video');
+                    btn.disabled = true;
+                    btn.innerHTML = `<div class="provincia-sin-video">${t.sinVideo}</div>`;
+                };
 
-                btn.addEventListener('click', () => abrirLightbox(p.nombre, p.video));
-                btn.appendChild(vid);
+                if (tieneVideo) {
+                    const vid = document.createElement('video');
+                    vid.className = 'provincia-media';
+                    vid.src = p.video;
+                    vid.muted = true;
+                    vid.loop = true;
+                    vid.playsInline = true;
+                    vid.preload = 'metadata';
+
+                    let videoDisponible = true;
+                    vid.addEventListener('error', () => {
+                        videoDisponible = false;
+                        mostrarPlaceholderVideo();
+                    });
+
+                    btn.addEventListener('click', () => {
+                        if (!videoDisponible) return;
+                        abrirLightbox(p.nombre, p.video);
+                    });
+
+                    btn.appendChild(vid);
+                } else {
+                    mostrarPlaceholderVideo();
+                }
 
                 const labelPlato = p.esNacional ? t.platoNacional : t.plato;
                 const labelBebida = p.esNacional ? t.bebidaNacional : t.bebida;
@@ -927,6 +1147,7 @@
         });
         document.getElementById('buscador-provincia').addEventListener('input', (e) => { textoBusqueda = e.target.value; renderProvincias(); });
 
+        dispararExplosionEncabezado();
         renderProvincias();
         actualizarReloj();
         setInterval(actualizarReloj, 1000);
