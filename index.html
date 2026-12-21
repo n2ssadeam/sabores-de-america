@@ -518,8 +518,10 @@
             cursor: pointer;
             box-shadow: none;
             text-shadow: 0 3px 10px rgba(0, 122, 94, 0.22);
-            transition: transform 0.18s ease, color 0.18s ease, text-shadow 0.18s ease;
+            transition: transform 0.22s ease, color 0.22s ease, text-shadow 0.22s ease;
             user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
             padding: 0 0 6px 0;
         }
 
@@ -549,7 +551,7 @@
             gap: var(--card-gap);
             box-sizing: border-box;
             will-change: transform;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .modulos-track.sin-transicion {
@@ -609,6 +611,16 @@
             transition: transform 0.2s ease;
         }
 
+        .modulo-logo-img--redondo {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            object-fit: cover;
+            mix-blend-mode: normal;
+            border: 3px solid var(--colibri-verde);
+            box-shadow: 0 4px 10px rgba(0, 122, 94, 0.2);
+        }
+
         .modulo-logo-img--detodounpoco {
             transform: scale(1.07);
         }
@@ -654,6 +666,23 @@
             line-height: 1.28;
             color: var(--colibri-esmeralda);
             margin: 0;
+        }
+
+        .modulo-title-inline {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.05em;
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--colibri-naranja);
+            margin: 0;
+            letter-spacing: 0.4px;
+        }
+
+        .modulo-desc-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
         }
 
         /* PIE DE PÁGINA FIJO EN VERDE TENUE */
@@ -758,11 +787,52 @@
         }
 
         .exit-popup-subtitulo {
-            margin: 0;
+            margin: 0 0 20px 0;
             font-size: 1.45em;
             font-weight: 600;
             color: var(--colibri-naranja);
             line-height: 1.2;
+        }
+
+        .exit-popup-acciones {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .exit-btn-cancelar,
+        .exit-btn-confirmar {
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s, background-color 0.2s;
+        }
+
+        .exit-btn-cancelar {
+            background-color: var(--colibri-verde);
+            color: #ffffff;
+            border-bottom: 3px solid var(--colibri-esmeralda);
+        }
+
+        .exit-btn-cancelar:hover {
+            background-color: var(--colibri-esmeralda);
+            transform: translateY(-1px);
+        }
+
+        .exit-btn-confirmar {
+            background-color: var(--colibri-naranja);
+            color: #ffffff;
+            border-bottom: 3px solid #b8440e;
+        }
+
+        .exit-btn-confirmar:hover {
+            background-color: #d45214;
+            transform: translateY(-1px);
         }
 
         @keyframes fadeInOverlay {
@@ -1309,7 +1379,7 @@
 
     <main class="main-content-area" id="seccion-tarjetas">
         <div class="modulos-carousel-wrapper" id="modulos-carousel-wrapper">
-            <button type="button" class="carousel-arrow" id="btn-prev-modulo" onclick="moverCarrusel(-1)" title="Tarjeta anterior" aria-label="Tarjeta anterior">‹</button>
+            <button type="button" class="carousel-arrow" id="btn-prev-modulo" title="Tarjeta anterior (pasa el cursor o mantén presionado)" aria-label="Tarjeta anterior">‹</button>
 
             <div class="modulos-viewport" id="modulos-viewport">
                 <div class="modulos-track" id="modulos-track">
@@ -1357,7 +1427,30 @@
                            data-da="Et rum til at spørge, lære og nyde sammen.">Un espacio para preguntar, aprender y disfrutar juntos.</p>
                     </a>
 
-                    <!-- 4) CLUB DE LOS GASTRONAUTAS -->
+                    <!-- 4) N2S - NORTE A SUR -->
+                    <a href="N2S.html" class="modulo-card" style="background-color: #FFF0B8;">
+                        <div class="modulo-logo-box">
+                            <img src="Logo_N2S_FN.jpg" alt="Logo N2S Norte a Sur" class="modulo-logo-img modulo-logo-img--redondo">
+                        </div>
+                        <div class="modulo-desc-group">
+                            <p class="modulo-title-inline trad"
+                               data-es="NORTE a SUR"
+                               data-en="NORTH to SOUTH"
+                               data-fr="DU NORD au SUD"
+                               data-pt="NORTE a SUL"
+                               data-nl="NOORD naar ZUID"
+                               data-da="NORD til SYD">NORTE a SUR</p>
+                            <p class="modulo-desc trad"
+                               data-es="Un camino de sabores"
+                               data-en="A path of flavors"
+                               data-fr="Un chemin de saveurs"
+                               data-pt="Um caminho de sabores"
+                               data-nl="Een pad van smaken"
+                               data-da="En vej af smage">Un camino de sabores</p>
+                        </div>
+                    </a>
+
+                    <!-- 5) CLUB DE LOS GASTRONAUTAS -->
                     <a href="construccion.html" class="modulo-card" style="background-color: #FFF0B8;">
                         <div class="modulo-logo-box">
                             <img src="Club_De_Los_Gastronautas.png" alt="Logo Club de los Gastronautas" class="modulo-logo-img">
@@ -1371,7 +1464,7 @@
                            data-da="Forenet af passionen for at opdage og dele">Unidos por la pasión de descubrir y compartir</p>
                     </a>
 
-                    <!-- 5) ENTUSIASTAS DEL SABOR -->
+                    <!-- 6) ENTUSIASTAS DEL SABOR -->
                     <a href="construccion.html" class="modulo-card" style="background-color: #FFF0B8;">
                         <div class="modulo-logo-box">
                             <img src="Entusiastas del Sabor.png" alt="Logo Entusiastas del Sabor" class="modulo-logo-img">
@@ -1387,7 +1480,7 @@
                 </div>
             </div>
 
-            <button type="button" class="carousel-arrow" id="btn-next-modulo" onclick="moverCarrusel(1)" title="Siguiente tarjeta" aria-label="Siguiente tarjeta">›</button>
+            <button type="button" class="carousel-arrow" id="btn-next-modulo" title="Siguiente tarjeta (pasa el cursor o mantén presionado)" aria-label="Siguiente tarjeta">›</button>
         </div>
     </main>
 
@@ -1483,8 +1576,38 @@
     <!-- POPUP DE DESPEDIDA -->
     <div class="exit-popup-overlay" id="exit-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="exit-popup-titulo">
         <div class="exit-popup-card">
-            <p class="exit-popup-titulo" id="exit-popup-titulo">¡Gracias por visitarnos!</p>
-            <p class="exit-popup-subtitulo" id="exit-popup-subtitulo">¡Vuelve pronto!</p>
+            <p class="exit-popup-titulo trad"
+               id="exit-popup-titulo"
+               data-es="¡Gracias por visitarnos!"
+               data-en="Thank you for visiting!"
+               data-fr="Merci pour votre visite !"
+               data-pt="Obrigado por nos visitar!"
+               data-nl="Bedankt voor je bezoek!"
+               data-da="Tak for dit besøg!">¡Gracias por visitarnos!</p>
+            <p class="exit-popup-subtitulo trad"
+               id="exit-popup-subtitulo"
+               data-es="¡Vuelve pronto!"
+               data-en="Come back soon!"
+               data-fr="Revenez vite !"
+               data-pt="Volte em breve!"
+               data-nl="Tot snel!"
+               data-da="Kom snart igen!">¡Vuelve pronto!</p>
+            <div class="exit-popup-acciones">
+                <button type="button" class="exit-btn-cancelar trad" onclick="cancelarSalida()"
+                        data-es="Cancelar"
+                        data-en="Cancel"
+                        data-fr="Annuler"
+                        data-pt="Cancelar"
+                        data-nl="Annuleren"
+                        data-da="Annuller">Cancelar</button>
+                <button type="button" class="exit-btn-confirmar trad" onclick="confirmarSalida()"
+                        data-es="Salir ahora"
+                        data-en="Exit now"
+                        data-fr="Quitter maintenant"
+                        data-pt="Sair agora"
+                        data-nl="Nu afsluiten"
+                        data-da="Afslut nu">Salir ahora</button>
+            </div>
         </div>
     </div>
 
@@ -1520,21 +1643,42 @@
         });
         irAlPrincipioSinScrollSuave();
 
+        let salidaTimeoutId = null;
+
+        function limpiarSalidaTimeout() {
+            if (salidaTimeoutId) {
+                clearTimeout(salidaTimeoutId);
+                salidaTimeoutId = null;
+            }
+        }
+
         function salirDelSitio() {
+            limpiarSalidaTimeout();
             const popup = document.getElementById('exit-popup-overlay');
             if (popup) {
                 popup.classList.add('visible');
             }
-            setTimeout(() => {
-                if (popup) {
-                    popup.classList.remove('visible');
-                }
-                window.open('', '_self');
-                window.close();
-                setTimeout(() => {
-                    window.location.href = 'about:blank';
-                }, 100);
-            }, 2000);
+        }
+
+        function cancelarSalida() {
+            limpiarSalidaTimeout();
+            const popup = document.getElementById('exit-popup-overlay');
+            if (popup) {
+                popup.classList.remove('visible');
+            }
+        }
+
+        function confirmarSalida() {
+            limpiarSalidaTimeout();
+            const popup = document.getElementById('exit-popup-overlay');
+            if (popup) {
+                popup.classList.remove('visible');
+            }
+            window.open('', '_self');
+            window.close();
+            salidaTimeoutId = setTimeout(() => {
+                window.location.href = 'about:blank';
+            }, 100);
         }
 
         const NUMERO_WHATSAPP = '5491126480867';
@@ -1761,6 +1905,11 @@
         /* CARRUSEL SUAVE CON VENTANA EXACTA (SIN TARJETAS CORTADAS) */
         let carruselAnimando = false;
         let pasoCarruselPx = 286;
+        let holdIntervalId = null;
+        let holdTimeoutId = null;
+        let holdDireccionActiva = 0;
+        let holdIgnorarClick = false;
+        let hoverCooldownHasta = 0;
 
         function actualizarVisibilidadFlechas() {
             const track = document.getElementById('modulos-track');
@@ -1811,26 +1960,40 @@
 
         function moverCarrusel(direccion) {
             const track = document.getElementById('modulos-track');
-            if (!track || carruselAnimando) return;
+            if (!track || carruselAnimando) return false;
             const tarjetas = Array.from(track.querySelectorAll('.modulo-card'));
             const visibles = window.innerWidth <= 850 ? 1 : 3;
-            if (tarjetas.length <= visibles) return;
+            if (tarjetas.length <= visibles) return false;
 
             carruselAnimando = true;
+            let finalizado = false;
+
+            const finalizarPaso = (reordenarSiguiente) => {
+                if (finalizado) return;
+                finalizado = true;
+                track.classList.add('sin-transicion');
+                if (reordenarSiguiente) {
+                    track.appendChild(tarjetas[0]);
+                }
+                track.style.transform = 'translateX(0px)';
+                void track.offsetWidth;
+                track.classList.remove('sin-transicion');
+                carruselAnimando = false;
+                reproducirVideoVoces();
+            };
 
             if (direccion > 0) {
                 track.style.transform = `translateX(-${pasoCarruselPx}px)`;
                 const onEnd = (e) => {
                     if (e.propertyName !== 'transform') return;
                     track.removeEventListener('transitionend', onEnd);
-                    track.classList.add('sin-transicion');
-                    track.appendChild(tarjetas[0]);
-                    track.style.transform = 'translateX(0px)';
-                    void track.offsetWidth;
-                    track.classList.remove('sin-transicion');
-                    carruselAnimando = false;
-                    reproducirVideoVoces();
+                    clearTimeout(respaldoTimer);
+                    finalizarPaso(true);
                 };
+                const respaldoTimer = setTimeout(() => {
+                    track.removeEventListener('transitionend', onEnd);
+                    finalizarPaso(true);
+                }, 560);
                 track.addEventListener('transitionend', onEnd);
             } else {
                 track.classList.add('sin-transicion');
@@ -1842,18 +2005,108 @@
                 const onEnd = (e) => {
                     if (e.propertyName !== 'transform') return;
                     track.removeEventListener('transitionend', onEnd);
-                    carruselAnimando = false;
-                    reproducirVideoVoces();
+                    clearTimeout(respaldoTimer);
+                    finalizarPaso(false);
                 };
+                const respaldoTimer = setTimeout(() => {
+                    track.removeEventListener('transitionend', onEnd);
+                    finalizarPaso(false);
+                }, 560);
                 track.addEventListener('transitionend', onEnd);
             }
+
+            return true;
         }
+
+        function detenerDesplazamientoContinuo() {
+            holdDireccionActiva = 0;
+            if (holdTimeoutId) {
+                clearTimeout(holdTimeoutId);
+                holdTimeoutId = null;
+            }
+            if (holdIntervalId) {
+                clearInterval(holdIntervalId);
+                holdIntervalId = null;
+            }
+        }
+
+        function iniciarPasoContinuo(direccion) {
+            if (holdDireccionActiva !== direccion) return;
+            if (!carruselAnimando) {
+                moverCarrusel(direccion);
+            }
+            holdTimeoutId = setTimeout(() => {
+                if (holdDireccionActiva !== direccion) return;
+                iniciarPasoContinuo(direccion);
+            }, carruselAnimando ? 70 : 500);
+        }
+
+        function configurarFlechaContinua(btn, direccion) {
+            if (!btn) return;
+
+            btn.addEventListener('mouseover', (e) => {
+                if (e.pointerType === 'touch') return;
+                const ahora = Date.now();
+                if (ahora < hoverCooldownHasta) return;
+                hoverCooldownHasta = ahora + 500;
+                if (!carruselAnimando) {
+                    moverCarrusel(direccion);
+                }
+            });
+
+            btn.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0 && e.pointerType === 'mouse') return;
+                e.preventDefault();
+                detenerDesplazamientoContinuo();
+                holdDireccionActiva = direccion;
+                holdIgnorarClick = false;
+                hoverCooldownHasta = Date.now() + 500;
+                moverCarrusel(direccion);
+
+                holdTimeoutId = setTimeout(() => {
+                    if (holdDireccionActiva !== direccion) return;
+                    holdIgnorarClick = true;
+                    iniciarPasoContinuo(direccion);
+                }, 220);
+            });
+
+            btn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+            btn.addEventListener('click', (e) => {
+                if (holdIgnorarClick) {
+                    e.preventDefault();
+                    holdIgnorarClick = false;
+                    return;
+                }
+                moverCarrusel(direccion);
+            });
+
+            ['pointerup', 'pointercancel'].forEach((evt) => {
+                btn.addEventListener(evt, detenerDesplazamientoContinuo);
+            });
+        }
+
+        configurarFlechaContinua(document.getElementById('btn-prev-modulo'), -1);
+        configurarFlechaContinua(document.getElementById('btn-next-modulo'), 1);
+        window.addEventListener('pointerup', detenerDesplazamientoContinuo);
+        window.addEventListener('pointercancel', detenerDesplazamientoContinuo);
+        window.addEventListener('blur', detenerDesplazamientoContinuo);
 
         document.addEventListener('keydown', (e) => {
             const tag = document.activeElement ? document.activeElement.tagName : '';
             if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+            if (e.key === 'Escape') {
+                cancelarSalida();
+                return;
+            }
             if (e.key === 'ArrowLeft') moverCarrusel(-1);
             if (e.key === 'ArrowRight') moverCarrusel(1);
+        });
+
+        document.getElementById('exit-popup-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'exit-popup-overlay') {
+                cancelarSalida();
+            }
         });
 
         window.addEventListener('resize', () => {
