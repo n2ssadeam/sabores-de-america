@@ -12,21 +12,17 @@
         }
 
         :root {
-            /* Paleta extraída del logo */
             --colibri-esmeralda: #007A5E;
             --colibri-verde: #2E9E44;
             --colibri-turquesa: #0099B8;
             --colibri-naranja: #F26522;
             --colibri-naranja-oscuro: #C84B11;
             --colibri-amarillo: #FDB813;
-            /* Fondo del body en la gama del logo */
             --colibri-fondo: #CFECE3;
             --colibri-borde: #B2DFDB;
-            /* Color claro visible elegido para el header: Amarillo Manteca / Vainilla Claro */
             --header-bg-claro: #FFF3C4;
             --header-borde-claro: #F3D98B;
             --footer-bg-verde: #96D4B8;
-            /* Colores genéricos del país (fáciles de cambiar al clonar la plantilla) */
             --pais-primario: #74ACDF;
             --pais-secundario: #FFFFFF;
             --pais-acento: #F6B40E;
@@ -44,7 +40,6 @@
             color: #263238;
         }
 
-        /* ENCABEZADO ESTÁTICO IDÉNTICO AL ATLAS */
         .main-header {
             position: sticky;
             top: 0;
@@ -98,7 +93,6 @@
             transform: scale(1.03);
         }
 
-        /* TÍTULO CON LOS COLORES DE LA BANDERA */
         .header-title {
             font-family: 'Fredoka', sans-serif;
             font-weight: 700;
@@ -352,7 +346,7 @@
             padding: 18px 20px;
             box-shadow: 0 6px 18px rgba(38, 50, 56, 0.12);
             display: grid;
-            grid-template-columns: 350px 240px 235px minmax(0, 1.5fr);
+            grid-template-columns: 345px 230px 235px minmax(0, 1.5fr);
             gap: 14px 16px;
             align-items: stretch;
             overflow: hidden;
@@ -367,6 +361,7 @@
             padding-top: 2px;
             text-align: center;
             min-width: 0;
+            width: 100%;
         }
 
         .ficha-bandera-img {
@@ -426,88 +421,95 @@
             color: var(--colibri-esmeralda);
         }
 
-        /* ACCESO DIRECTO N2S */
-        .n2s-fila-territorios {
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            gap: 14px;
-            margin-top: 34px;
+        .ficha-moneda-bandera {
+            margin-top: 23px;
+            padding-top: 0;
             width: 100%;
-            flex-wrap: wrap;
+            align-items: center;
+            text-align: center;
+            gap: 5px;
         }
 
-        .n2s-acceso-directo {
+        .ficha-moneda-bandera .capital-row-inline {
+            justify-content: center;
+            width: 100%;
+        }
+
+        .ficha-moneda-bandera .ficha-dato-valor {
+            font-size: 0.72em;
+            line-height: 1.3;
+            white-space: nowrap;
+            text-align: center;
+            color: var(--colibri-esmeralda);
+        }
+
+        .ficha-moneda-bandera .cotizacion-lista {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 8px;
+            gap: 4px;
+            margin-top: 6px;
+            font-size: 0.72em;
+            font-weight: 700;
+            color: #1B4D3E;
+            font-family: 'Courier New', monospace;
+            font-variant-numeric: tabular-nums;
         }
 
-        .n2s-logo-link {
-            display: inline-flex;
+        .cotizacion-item {
+            white-space: nowrap;
+        }
+
+        .cotizacion-accion-fila {
+            display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            border-radius: 50%;
-            text-decoration: none;
-            transition: transform 0.18s ease;
+            gap: 5px;
+            margin-top: 4px;
         }
 
-        .n2s-logo-link:hover,
-        .n2s-logo-link:focus-visible {
-            transform: translateY(-2px) scale(1.03);
-            outline: none;
-        }
-
-        .n2s-acceso-logo {
-            width: 92px;
-            height: 92px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--colibri-amarillo);
-            box-shadow: 0 5px 14px rgba(38, 50, 56, 0.24);
-            flex-shrink: 0;
-            display: block;
-        }
-
-        .n2s-logo-texto {
-            font-family: 'Pacifico', cursive;
-            font-weight: 400;
-            text-align: center;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            -webkit-text-stroke: 0.75px #1B262C;
-            filter: drop-shadow(0 2px 3px rgba(0, 176, 255, 0.35));
-            user-select: none;
-        }
-
-        .n2s-acceso-titulo {
-            font-size: 1.38em;
-            line-height: 1.25;
-            letter-spacing: 0.6px;
-            background: linear-gradient(
-                90deg,
-                #D91E18 0%,
-                #F26522 26%,
-                #00B0FF 50%,
-                #FDB813 76%,
-                #FFE85E 100%
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .n2s-acceso-subtitulo {
-            font-size: 1.04em;
-            line-height: 1.25;
+        .btn-actualizar-cotizacion {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid #E2B857;
+            background-color: rgba(255, 255, 255, 0.85);
+            color: #1B4D3E;
+            font-family: 'Verdana', sans-serif;
+            font-size: 0.96em;
+            font-weight: 700;
+            cursor: pointer;
             white-space: nowrap;
-            max-width: none;
-            background: none;
-            -webkit-background-clip: border-box;
-            -webkit-text-fill-color: #111111;
-            -webkit-text-stroke: 0;
-            filter: none;
-            color: #111111;
+            transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+        }
+
+        .btn-actualizar-cotizacion:hover:not(:disabled) {
+            background-color: var(--colibri-verde);
+            border-color: var(--colibri-esmeralda);
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .btn-actualizar-cotizacion:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .cotizacion-meta {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #E2B857;
+            font-family: 'Verdana', sans-serif;
+            font-size: 0.96em;
+            font-weight: 700;
+            color: #1B4D3E;
+            white-space: nowrap;
         }
 
         .map-popup-overlay {
@@ -581,51 +583,6 @@
             display: block;
         }
 
-        .calendar-popup-overlay {
-            width: 270px;
-            padding: 12px;
-        }
-
-        .calendar-day-banner {
-            background: #E8F5E9;
-            border: 1px solid #A5D6A7;
-            color: var(--colibri-esmeralda);
-            border-radius: 8px;
-            padding: 5px 8px;
-            text-align: center;
-            font-size: 0.82em;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .calendar-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 3px;
-            text-align: center;
-            font-size: 0.74em;
-        }
-
-        .calendar-weekday {
-            font-weight: 700;
-            color: var(--colibri-naranja-oscuro);
-            padding: 2px 0;
-        }
-
-        .calendar-day {
-            padding: 4px 0;
-            border-radius: 6px;
-            color: #263238;
-            font-weight: 600;
-        }
-
-        .calendar-day.is-today {
-            background: var(--colibri-naranja);
-            color: #ffffff;
-            font-weight: 700;
-            box-shadow: 0 2px 4px rgba(242, 101, 34, 0.35);
-        }
-
         .capital-row-inline {
             display: flex;
             align-items: center;
@@ -666,30 +623,12 @@
             flex-direction: column;
             align-items: flex-start;
             gap: 2px;
-            margin-top: 8px;
+            margin-top: 20px;
             line-height: 1.3;
         }
 
         .mejor-mes-visita .ficha-dato-detalle {
             white-space: pre-wrap;
-        }
-
-        .cotizacion-lista {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            margin-top: 3px;
-            font-size: 0.78em;
-            font-weight: 700;
-            color: #1B4D3E;
-            font-family: 'Courier New', monospace;
-        }
-
-        .cotizacion-meta {
-            font-family: 'Verdana', sans-serif;
-            font-size: 0.86em;
-            font-weight: normal;
-            color: var(--colibri-turquesa);
         }
 
         .aeropuertos-lista,
@@ -762,8 +701,9 @@
             gap: 8px;
             width: 100%;
             min-width: 0;
-            padding-right: 20px;
-            padding-top: 0;
+            margin-left: -10px;
+            padding-right: 18px;
+            padding-top: 2px;
             align-self: stretch;
             box-sizing: border-box;
         }
@@ -790,21 +730,24 @@
         .ficha-reloj-header .ficha-info-col-titulo {
             width: 100%;
             text-align: center;
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
         .ficha-reloj-huso-sub {
             font-family: 'Courier New', monospace;
-            font-size: 0.72em;
-            font-weight: bold;
-            color: var(--colibri-turquesa);
+            font-size: 0.74em;
+            font-weight: 900;
+            color: #111111;
             text-align: center;
             line-height: 1.15;
-            margin-top: 2px;
+            margin-top: 6px;
         }
 
         .analog-clock-svg {
             width: 118px;
             height: 118px;
+            margin-top: 8px;
             filter: drop-shadow(0 3px 6px rgba(38, 50, 56, 0.2));
         }
 
@@ -844,18 +787,30 @@
         }
 
         .ficha-reloj-fecha {
-            color: #263238;
-            font-size: 0.94em;
+            color: #111111;
+            font-size: 0.83em;
+            font-weight: 700;
             white-space: nowrap;
-            cursor: pointer;
-            text-decoration: none;
-            transition: color 0.2s;
+            text-align: center;
+            max-width: 100%;
+            margin-left: -34px;
+            margin-bottom: 4px;
         }
 
-        .ficha-reloj-fecha:hover,
-        .ficha-reloj-fecha:focus-visible {
-            color: var(--colibri-naranja);
-            outline: none;
+        .ficha-reloj-comunicaciones {
+            margin-top: 23px;
+            align-items: center;
+            text-align: center;
+            gap: 3px;
+        }
+
+        .ficha-reloj-comunicaciones .ficha-dato-label {
+            font-size: 0.79em;
+        }
+
+        .ficha-reloj-comunicaciones .ficha-dato-detalle {
+            font-size: 0.76em;
+            line-height: 1.32;
         }
 
         .ficha-info-col {
@@ -864,6 +819,10 @@
             gap: 8px;
             min-width: 0;
             padding-left: 6px;
+        }
+
+        .ficha-info-col.col-viajero {
+            gap: 8px;
         }
 
         .ficha-info-col-titulo {
@@ -978,7 +937,7 @@
                 grid-column: 1 / -1;
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 12px 24px;
+                gap: 20px 24px;
                 border-top: 1.5px solid #E2B857;
                 padding-top: 12px;
                 padding-left: 0;
@@ -999,9 +958,6 @@
             .header-right-column { align-items: center; }
             .desk-clock-date { white-space: normal; text-align: center; }
             .barra-navegacion-pais { justify-content: center; }
-            .n2s-fila-territorios { margin-top: 26px; flex-direction: column; align-items: center; }
-            .n2s-acceso-logo { width: 78px; height: 78px; }
-            .n2s-acceso-titulo { font-size: 1.22em; }
             .ficha-comun-strip {
                 grid-template-columns: 1fr 1fr;
                 text-align: center;
@@ -1012,10 +968,18 @@
             }
             .ficha-reloj-box {
                 min-width: 0;
+                margin-left: 0;
                 padding-right: 0;
+                padding-top: 0;
+            }
+            .ficha-reloj-fecha {
+                margin-left: 0;
             }
             .ficha-reloj-box::after {
                 display: none;
+            }
+            .ficha-reloj-comunicaciones {
+                margin-top: 6px;
             }
             .ficha-info-col {
                 grid-column: 1 / -1;
@@ -1080,19 +1044,19 @@
 
     <div class="barra-navegacion-pais">
         <a href="Atlas_1.html" class="btn-volver-atlas trad"
-           data-es="← Volver al Atlas"
-           data-en="← Back to Atlas"
-           data-fr="← Retour à l'Atlas"
-           data-pt="← Voltar ao Atlas"
-           data-nl="← Terug naar Atlas"
-           data-da="← Tilbage til Atlas">← Volver al Atlas</a>
+           data-es="← Atlas"
+           data-en="← Atlas"
+           data-fr="← Atlas"
+           data-pt="← Atlas"
+           data-nl="← Atlas"
+           data-da="← Atlas">← Atlas</a>
         <a href="index.html" class="btn-volver-atlas trad"
-           data-es="← Volver al inicio"
-           data-en="← Back to home"
-           data-fr="← Retour à l'accueil"
-           data-pt="← Voltar ao início"
-           data-nl="← Terug naar begin"
-           data-da="← Tilbage til start">← Volver al inicio</a>
+           data-es="← Inicio"
+           data-en="← Home"
+           data-fr="← Accueil"
+           data-pt="← Início"
+           data-nl="← Start"
+           data-da="← Start">← Inicio</a>
     </div>
 
     <main class="pais-main-content">
@@ -1163,26 +1127,41 @@
                                    data-nl="🌦️ Meteorologische Dienst (Officieel) ↗"
                                    data-da="🌦️ Meteorologisk Tjeneste (Officiel) ↗">🌦️ Servicio Meteorológico (Oficial) ↗</a>
                             </div>
+                        </div>
 
-                            <div class="n2s-fila-territorios">
-                                <div class="n2s-acceso-directo">
-                                    <a href="N2S.html" class="n2s-logo-link" title="Ir a N2S.html">
-                                        <img src="Logo_N2S_FN.jpg" alt="Logo N2S" class="n2s-acceso-logo">
-                                    </a>
-                                    <span class="n2s-logo-texto n2s-acceso-titulo trad"
-                                          data-es="NORTE a SUR"
-                                          data-en="NORTH to SOUTH"
-                                          data-fr="NORD au SUD"
-                                          data-pt="NORTE a SUL"
-                                          data-nl="NOORD naar ZUID"
-                                          data-da="NORD til SYD">NORTE a SUR</span>
-                                    <span class="n2s-logo-texto n2s-acceso-subtitulo trad"
-                                          data-es="Conoce la Gastronomia de Nuestro Pais"
-                                          data-en="Discover Our Country's Gastronomy"
-                                          data-fr="Découvrez la gastronomie de notre pays"
-                                          data-pt="Conheça a gastronomia do nosso país"
-                                          data-nl="Ontdek de gastronomie van ons land"
-                                          data-da="Oplev vores lands gastronomi">Conoce la Gastronomia de Nuestro Pais</span>
+                        <div class="ficha-dato ficha-moneda-bandera">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Moneda y cotización"
+                                  data-en="Currency & exchange rate"
+                                  data-fr="Monnaie et taux"
+                                  data-pt="Moeda e cotação"
+                                  data-nl="Valuta en koers"
+                                  data-da="Valuta og kurs">Moneda y cotización</span>
+                            <div class="capital-row-inline">
+                                <span class="ficha-dato-valor trad"
+                                      data-es="Peso argentino (ARS)"
+                                      data-en="Argentine peso (ARS)"
+                                      data-fr="Peso argentin (ARS)"
+                                      data-pt="Peso argentino (ARS)"
+                                      data-nl="Argentijnse peso (ARS)"
+                                      data-da="Argentinsk peso (ARS)">Peso argentino (ARS)</span>
+                            </div>
+                            <div class="cotizacion-lista" id="cotizacion-ars">
+                                <div class="cotizacion-item" id="rate-usd">1 USD = 1627,47 ARS</div>
+                                <div class="cotizacion-item" id="rate-eur">1 EUR = 1743,54 ARS</div>
+                                <div class="cotizacion-accion-fila">
+                                    <span class="cotizacion-meta" id="rate-status">Última actualización: --:-- ART</span>
+                                    <button type="button"
+                                            id="btn-actualizar-cotizacion"
+                                            class="btn-actualizar-cotizacion trad"
+                                            onclick="event.stopPropagation(); cargarCotizaciones(true);"
+                                            data-es="🔄 Actualizar"
+                                            data-en="🔄 Refresh"
+                                            data-fr="🔄 Actualiser"
+                                            data-pt="🔄 Atualizar"
+                                            data-nl="🔄 Vernieuwen"
+                                            data-da="🔄 Opdater"
+                                            title="Actualizar cotización">🔄 Actualizar</button>
                                 </div>
                             </div>
                         </div>
@@ -1190,6 +1169,7 @@
 
                     <div class="ficha-reloj-box" title="Hora local en vivo">
                         <div class="ficha-reloj-header">
+                            <span class="ficha-reloj-fecha" id="analog-fecha">Martes, 22 de diciembre de 2026</span>
                             <h3 class="ficha-info-col-titulo trad"
                                 data-es="Hora oficial"
                                 data-en="Official time"
@@ -1230,13 +1210,30 @@
 
                         <div class="ficha-reloj-meta" id="analog-meta">
                             <span class="ficha-reloj-momento" id="analog-momento">🌅 Mañana</span>
-                            <span class="ficha-reloj-fecha"
-                                  id="analog-fecha"
-                                  tabindex="0"
-                                  role="button"
-                                  aria-haspopup="dialog"
-                                  aria-controls="calendar-popup"
-                                  title="Pasá el mouse o hacé clic para ver el calendario">20 de diciembre de 2026</span>
+                        </div>
+
+                        <div class="ficha-dato ficha-reloj-comunicaciones">
+                            <span class="ficha-dato-label trad"
+                                  data-es="Comunicaciones y red"
+                                  data-en="Communications & web"
+                                  data-fr="Communications et web"
+                                  data-pt="Comunicações e rede"
+                                  data-nl="Communicatie en web"
+                                  data-da="Kommunikation og net">Comunicaciones y red</span>
+                            <span class="ficha-dato-detalle ficha-dato-nowrap trad"
+                                  data-es="📞 Código telefónico: +54"
+                                  data-en="📞 Calling code: +54"
+                                  data-fr="📞 Indicatif : +54"
+                                  data-pt="📞 Código do país: +54"
+                                  data-nl="📞 Landnummer: +54"
+                                  data-da="📞 Landekode: +54">📞 Código telefónico: +54</span>
+                            <span class="ficha-dato-detalle ficha-dato-nowrap trad"
+                                  data-es="🌐 Dominio de internet: .ar"
+                                  data-en="🌐 Internet domain: .ar"
+                                  data-fr="🌐 Domaine internet : .ar"
+                                  data-pt="🌐 Domínio de internet: .ar"
+                                  data-nl="🌐 Internetdomein: .ar"
+                                  data-da="🌐 Internetdomæne: .ar">🌐 Dominio de internet: .ar</span>
                         </div>
                     </div>
 
@@ -1302,100 +1299,56 @@
 
                         <div class="ficha-dato">
                             <span class="ficha-dato-label trad"
-                                  data-es="Independencia"
-                                  data-en="Independence"
-                                  data-fr="Indépendance"
-                                  data-pt="Independência"
-                                  data-nl="Onafhankelijkheid"
-                                  data-da="Uafhængighed">Independencia</span>
+                                  data-es="Religión"
+                                  data-en="Religion"
+                                  data-fr="Religion"
+                                  data-pt="Religião"
+                                  data-nl="Religie"
+                                  data-da="Religion">Religión</span>
                             <span class="ficha-dato-detalle trad"
-                                  data-es="9 de julio de 1816 (de España)"
-                                  data-en="July 9, 1816 (from Spain)"
-                                  data-fr="9 juillet 1816 (de l'Espagne)"
-                                  data-pt="9 de julho de 1816 (da Espanha)"
-                                  data-nl="9 juli 1816 (van Spanje)"
-                                  data-da="9. juli 1816 (fra Spanien)">9 de julio de 1816 (de España)</span>
+                                  data-es="Libertad de culto"
+                                  data-en="Freedom of worship"
+                                  data-fr="Liberté de culte"
+                                  data-pt="Liberdade de culto"
+                                  data-nl="Godsdienstvrijheid"
+                                  data-da="Religionsfrihed">Libertad de culto</span>
                         </div>
 
                         <div class="ficha-dato">
                             <span class="ficha-dato-label trad"
-                                  data-es="Límites"
-                                  data-en="Borders"
-                                  data-fr="Frontières"
-                                  data-pt="Fronteiras"
-                                  data-nl="Grenzen"
-                                  data-da="Grænser">Límites</span>
+                                  data-es="Límites Geográficos"
+                                  data-en="Geographic Borders"
+                                  data-fr="Frontières géographiques"
+                                  data-pt="Limites Geográficos"
+                                  data-nl="Geografische grenzen"
+                                  data-da="Geografiske grænser">Límites Geográficos</span>
                             <div class="ficha-dato-detalle limites-lista trad trad-html"
-                                 data-es="Norte: Bolivia y Paraguay<br>Este: Brasil, Uruguay y Atlántico<br>Oeste: Chile<br>Sur: Chile y Atlántico/Antártida"
-                                 data-en="North: Bolivia &amp; Paraguay<br>East: Brazil, Uruguay &amp; Atlantic<br>West: Chile<br>South: Chile &amp; Atlantic/Antarctica"
-                                 data-fr="Nord : Bolivie et Paraguay<br>Est : Brésil, Uruguay et Atlantique<br>Ouest : Chili<br>Sud : Chili et Atlantique/Antarctique"
-                                 data-pt="Norte: Bolívia e Paraguai<br>Leste: Brasil, Uruguai e Atlântico<br>Oeste: Chile<br>Sul: Chile e Atlântico/Antártida"
+                                 data-es="Norte: Bolivia y Paraguay<br>Este: Brasil, Uruguay y Océano Atlántico<br>Oeste: Chile<br>Sur: Chile y Océano Atlántico/Antártida"
+                                 data-en="North: Bolivia &amp; Paraguay<br>East: Brazil, Uruguay &amp; Atlantic Ocean<br>West: Chile<br>South: Chile &amp; Atlantic Ocean/Antarctica"
+                                 data-fr="Nord : Bolivie et Paraguay<br>Est : Brésil, Uruguay et Océan Atlantique<br>Ouest : Chili<br>Sud : Chili et Océan Atlantique/Antarctique"
+                                 data-pt="Norte: Bolívia e Paraguai<br>Leste: Brasil, Uruguai e Oceano Atlântico<br>Oeste: Chile<br>Sul: Chile e Oceano Atlântico/Antártida"
                                  data-nl="Noord: Bolivia en Paraguay<br>Oost: Brazilië, Uruguay en Atlantische Oceaan<br>West: Chili<br>Zuid: Chili en Atlantische Oceaan/Antarctica"
-                                 data-da="Nord: Bolivia og Paraguay<br>Øst: Brasilien, Uruguay og Atlanterhavet<br>Vest: Chile<br>Syd: Chile og Atlanterhavet/Antarktis">Norte: Bolivia y Paraguay<br>Este: Brasil, Uruguay y Atlántico<br>Oeste: Chile<br>Sur: Chile y Atlántico/Antártida</div>
+                                 data-da="Nord: Bolivia og Paraguay<br>Øst: Brasilien, Uruguay og Atlanterhavet<br>Vest: Chile<br>Syd: Chile og Atlanterhavet/Antarktis">Norte: Bolivia y Paraguay<br>Este: Brasil, Uruguay y Océano Atlántico<br>Oeste: Chile<br>Sur: Chile y Océano Atlántico/Antártida</div>
                         </div>
 
                         <div class="ficha-dato">
                             <span class="ficha-dato-label trad"
-                                  data-es="Comunicaciones y red"
-                                  data-en="Communications & web"
-                                  data-fr="Communications et web"
-                                  data-pt="Comunicações e rede"
-                                  data-nl="Communicatie en web"
-                                  data-da="Kommunikation og net">Comunicaciones y red</span>
-                            <span class="ficha-dato-detalle ficha-dato-nowrap trad"
-                                  data-es="📞 Código telefónico: +54"
-                                  data-en="📞 Calling code: +54"
-                                  data-fr="📞 Indicatif : +54"
-                                  data-pt="📞 Código do país: +54"
-                                  data-nl="📞 Landnummer: +54"
-                                  data-da="📞 Landekode: +54">📞 Código telefónico: +54</span>
-                            <span class="ficha-dato-detalle ficha-dato-nowrap trad"
-                                  data-es="🌐 Dominio de internet: .ar"
-                                  data-en="🌐 Internet domain: .ar"
-                                  data-fr="🌐 Domaine internet : .ar"
-                                  data-pt="🌐 Domínio de internet: .ar"
-                                  data-nl="🌐 Internetdomein: .ar"
-                                  data-da="🌐 Internetdomæne: .ar">🌐 Dominio de internet: .ar</span>
-                        </div>
-
-                        <div class="ficha-dato">
-                            <span class="ficha-dato-label trad"
-                                  data-es="Moneda y cotización"
-                                  data-en="Currency & exchange rate"
-                                  data-fr="Monnaie et taux"
-                                  data-pt="Moeda e cotação"
-                                  data-nl="Valuta en koers"
-                                  data-da="Valuta og kurs">Moneda y cotización</span>
-                            <span class="ficha-dato-valor trad"
-                                  data-es="Peso argentino (ARS)"
-                                  data-en="Argentine peso (ARS)"
-                                  data-fr="Peso argentin (ARS)"
-                                  data-pt="Peso argentino (ARS)"
-                                  data-nl="Argentijnse peso (ARS)"
-                                  data-da="Argentinsk peso (ARS)">Peso argentino (ARS)</span>
-                            <div class="cotizacion-lista" id="cotizacion-ars">
-                                <span id="rate-usd">1 USD ≈ cargando…</span>
-                                <span id="rate-eur">1 EUR ≈ cargando…</span>
-                                <span id="rate-brl">1 BRL ≈ cargando…</span>
-                                <span class="cotizacion-meta" id="rate-status"></span>
-                            </div>
-                        </div>
-
-                        <div class="ficha-dato">
-                            <span class="ficha-dato-label trad"
-                                  data-es="Religión oficial"
-                                  data-en="Official religion"
-                                  data-fr="Religion officielle"
-                                  data-pt="Religião oficial"
-                                  data-nl="Officiële religie"
-                                  data-da="Officiel religion">Religión oficial</span>
-                            <span class="ficha-dato-detalle trad"
-                                  data-es="Sin religión oficial (libertad de culto)."
-                                  data-en="No official religion (freedom of worship)."
-                                  data-fr="Sans religion officielle (liberté de culte)."
-                                  data-pt="Sem religião oficial (liberdade de culto)."
-                                  data-nl="Geen officiële religie (godsdienstvrijheid)."
-                                  data-da="Ingen officiel religion (religionsfrihed).">Sin religión oficial (libertad de culto).</span>
+                                  data-es="Feriados Nacionales"
+                                  data-en="National Holidays"
+                                  data-fr="Jours fériés nationaux"
+                                  data-pt="Feriados Nacionais"
+                                  data-nl="Nationale feestdagen"
+                                  data-da="Nationale helligdage">Feriados Nacionales</span>
+                            <a class="consulados-link trad"
+                               href="https://www.argentina.gob.ar/feriados"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               data-es="📅 Calendario (oficial) ↗"
+                               data-en="📅 Calendar (official) ↗"
+                               data-fr="📅 Calendrier (officiel) ↗"
+                               data-pt="📅 Calendário (oficial) ↗"
+                               data-nl="📅 Kalender (officieel) ↗"
+                               data-da="📅 Kalender (officiel) ↗">📅 Calendario (oficial) ↗</a>
                         </div>
                     </div>
 
@@ -1427,38 +1380,41 @@
                                href="https://turismo.buenosaires.gob.ar/es/article/visa-embajadas-y-consulados"
                                target="_blank"
                                rel="noopener noreferrer"
-                               data-es="🏛️ Ver embajadas y consulados en Argentina ↗"
-                               data-en="🏛️ View embassies & consulates in Argentina ↗"
-                               data-fr="🏛️ Voir ambassades et consulats en Argentine ↗"
-                               data-pt="🏛️ Ver embaixadas e consulados na Argentina ↗"
-                               data-nl="🏛️ Bekijk ambassades en consulaten in Argentinië ↗"
-                               data-da="🏛️ Se ambassader og konsulater i Argentina ↗">🏛️ Ver embajadas y consulados en Argentina ↗</a>
-                            <div class="ficha-dato" style="margin-top:6px;">
-                                <span class="ficha-dato-label trad"
-                                      data-es="💉 Vacunas"
-                                      data-en="💉 Vaccines"
-                                      data-fr="💉 Vaccins"
-                                      data-pt="💉 Vacinas"
-                                      data-nl="💉 Vaccinaties"
-                                      data-da="💉 Vaccinationer">💉 Vacunas</span>
-                                <span class="ficha-dato-detalle trad"
-                                      data-es="Sin vacunas obligatorias de rutina para ingresar."
-                                      data-en="No routine mandatory vaccines for entry."
-                                      data-fr="Pas de vaccins obligatoires de routine à l'entrée."
-                                      data-pt="Sem vacinas obrigatórias de rotina na entrada."
-                                      data-nl="Geen verplichte standaardvaccinaties bij binnenkomst."
-                                      data-da="Ingen obligatoriske rutinevacciner ved indrejse.">Sin vacunas obligatorias de rutina para ingresar.</span>
-                                <a class="consulados-link trad"
-                                   href="https://www.argentina.gob.ar/salud/vacunas"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   data-es="🏥 Ministerio de Salud (oficial) ↗"
-                                   data-en="🏥 Ministry of Health (official) ↗"
-                                   data-fr="🏥 Ministère de la Santé (officiel) ↗"
-                                   data-pt="🏥 Ministério da Saúde (oficial) ↗"
-                                   data-nl="🏥 Ministerie van Volksgezondheid (officieel) ↗"
-                                   data-da="🏥 Sundhedsministeriet (officiel) ↗">🏥 Ministerio de Salud (oficial) ↗</a>
-                            </div>
+                               data-es="🏛️ Consulados y embajadas en Argentina ↗"
+                               data-en="🏛️ Consulates & embassies in Argentina ↗"
+                               data-fr="🏛️ Consulats et ambassades en Argentine ↗"
+                               data-pt="🏛️ Consulados e embaixadas na Argentina ↗"
+                               data-nl="🏛️ Consulaten en ambassades in Argentinië ↗"
+                               data-da="🏛️ Konsulater og ambassader i Argentina ↗">🏛️ Consulados y embajadas en Argentina ↗</a>
+                            <br>
+                        </div>
+
+                        <div class="ficha-dato">
+                            <span class="ficha-dato-label trad"
+                                  data-es="💉 Vacunas"
+                                  data-en="💉 Vaccines"
+                                  data-fr="💉 Vaccins"
+                                  data-pt="💉 Vacinas"
+                                  data-nl="💉 Vaccinaties"
+                                  data-da="💉 Vaccinationer">💉 Vacunas</span>
+                            <span class="ficha-dato-detalle trad"
+                                  data-es="Sin vacunas obligatorias de rutina para ingresar."
+                                  data-en="No routine mandatory vaccines for entry."
+                                  data-fr="Pas de vaccins obligatoires de routine à l'entrée."
+                                  data-pt="Sem vacinas obrigatórias de rotina na entrada."
+                                  data-nl="Geen verplichte standaardvaccinaties bij binnenkomst."
+                                  data-da="Ingen obligatoriske rutinevacciner ved indrejse.">Sin vacunas obligatorias de rutina para ingresar.</span>
+                            <a class="consulados-link trad"
+                               href="https://www.argentina.gob.ar/salud/vacunas"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               data-es="🏥 Ministerio de Salud (oficial) ↗"
+                               data-en="🏥 Ministry of Health (official) ↗"
+                               data-fr="🏥 Ministère de la Santé (officiel) ↗"
+                               data-pt="🏥 Ministério da Saúde (oficial) ↗"
+                               data-nl="🏥 Ministerie van Volksgezondheid (officieel) ↗"
+                               data-da="🏥 Sundhedsministeriet (officiel) ↗">🏥 Ministerio de Salud (oficial) ↗</a>
+                            <br>
                         </div>
 
                         <div class="ficha-dato">
@@ -1491,6 +1447,7 @@
                                    data-nl="🛫 Aeroparque Jorge Newbery (AEP) – Binnenlands en regionaal ↗"
                                    data-da="🛫 Aeroparque Jorge Newbery (AEP) – Indenrigs og regional ↗">🛫 Aeroparque Jorge Newbery (AEP) – Doméstico y regional ↗</a>
                             </div>
+                            <br>
                         </div>
 
                         <div class="ficha-dato">
@@ -1576,23 +1533,17 @@
         </div>
     </div>
 
-    <div id="calendar-popup" class="map-popup-overlay calendar-popup-overlay" role="dialog" aria-label="Calendario">
-        <div class="map-popup-header">
-            <h3 id="calendar-popup-title" class="map-popup-title">Diciembre 2026</h3>
-            <div class="map-popup-actions">
-                <button type="button" id="calendar-popup-close" class="map-popup-close" aria-label="Cerrar calendario">&times;</button>
-            </div>
-        </div>
-        <div id="calendar-day-banner" class="calendar-day-banner">Hoy es domingo</div>
-        <div id="calendar-grid" class="calendar-grid"></div>
-    </div>
-
     <script>
         let idiomaActual = 'es';
         const TIME_ZONE_PAIS = 'America/Argentina/Buenos_Aires';
         const CODIGO_MONEDA = 'ARS';
         const LAT_CAPITAL = -34.6037;
         const LON_CAPITAL = -58.3816;
+
+        const COTIZACIONES_BASE = {
+            USD: '1627,47',
+            EUR: '1743,54'
+        };
 
         const localesMapa = {
             es: 'es-ES',
@@ -1612,6 +1563,15 @@
             da: 'UTC-3'
         };
 
+        const ETIQUETAS_ACTUALIZACION = {
+            es: 'Última actualización',
+            en: 'Last updated',
+            fr: 'Dernière mise à jour',
+            pt: 'Última atualização',
+            nl: 'Laatst bijgewerkt',
+            da: 'Sidst opdateret'
+        };
+
         const MOMENTOS_DIA = {
             es: { madrugada: 'Madrugada', manana: 'Mañana', tarde: 'Tarde', noche: 'Noche' },
             en: { madrugada: 'Early morning', manana: 'Morning', tarde: 'Afternoon', noche: 'Night' },
@@ -1628,15 +1588,6 @@
             pt: ['Espanhol', 'Inglês', 'Francês', 'Português', 'Neerlandês', 'Dinamarquês'],
             nl: ['Spaans', 'Engels', 'Frans', 'Portugees', 'Nederlands', 'Deens'],
             da: ['Spansk', 'Engelsk', 'Fransk', 'Portugisisk', 'Hollandsk', 'Dansk']
-        };
-
-        const DIAS_CORTO_SEMANA = {
-            es: ['L', 'M', 'X', 'J', 'V', 'S', 'D'],
-            en: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
-            fr: ['L', 'M', 'M', 'J', 'V', 'S', 'D'],
-            pt: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
-            nl: ['M', 'D', 'W', 'D', 'V', 'Z', 'Z'],
-            da: ['M', 'T', 'O', 'T', 'F', 'L', 'S']
         };
 
         function limpiarPrefijoPais(texto) {
@@ -1680,7 +1631,7 @@
             }
         }
 
-        function actualizarRelojAnalogico(ahora, siglaTZ, fechaSinDiaCapitalizada) {
+        function actualizarRelojAnalogico(ahora, siglaTZ, fechaCompletaCapitalizada) {
             const handHour = document.getElementById('hand-hour');
             const handMinute = document.getElementById('hand-minute');
             const handSecond = document.getElementById('hand-second');
@@ -1723,8 +1674,8 @@
                 handMinute.setAttribute('stroke', esDia ? '#263238' : '#FFFFFF');
             }
 
-            if (fechaAnalogEl && fechaSinDiaCapitalizada) {
-                fechaAnalogEl.textContent = fechaSinDiaCapitalizada;
+            if (fechaAnalogEl && fechaCompletaCapitalizada) {
+                fechaAnalogEl.textContent = fechaCompletaCapitalizada;
             }
             const momento = obtenerMomentoDelDia(h24, idiomaActual);
             if (momentoEl) momentoEl.textContent = `${momento.icono} ${momento.texto}`;
@@ -1749,15 +1700,6 @@
             const fechaLimpia = limpiarPrefijoPais(fechaRaw);
             const fechaCapitalizada = fechaLimpia.charAt(0).toUpperCase() + fechaLimpia.slice(1);
 
-            const fechaSinDiaRaw = ahora.toLocaleDateString(locale, {
-                timeZone: TIME_ZONE_PAIS,
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
-            });
-            const fechaSinDiaLimpia = limpiarPrefijoPais(fechaSinDiaRaw);
-            const fechaSinDiaCapitalizada = fechaSinDiaLimpia.charAt(0).toUpperCase() + fechaSinDiaLimpia.slice(1);
-
             if (fechaEl && horaEl && husoEl) {
                 const horaStr = ahora.toLocaleTimeString(locale, {
                     timeZone: TIME_ZONE_PAIS,
@@ -1772,97 +1714,79 @@
                 husoEl.textContent = siglaTZ;
             }
 
-            actualizarRelojAnalogico(ahora, siglaTZ, fechaSinDiaCapitalizada);
+            actualizarRelojAnalogico(ahora, siglaTZ, fechaCapitalizada);
         }
 
-        function renderizarCalendarioPopup() {
-            const titleEl = document.getElementById('calendar-popup-title');
-            const bannerEl = document.getElementById('calendar-day-banner');
-            const gridEl = document.getElementById('calendar-grid');
-            if (!titleEl || !bannerEl || !gridEl) return;
-
-            const locale = localesMapa[idiomaActual] || 'es-ES';
-            const ahora = new Date();
-
-            const partesFecha = new Intl.DateTimeFormat('en-US', {
-                timeZone: TIME_ZONE_PAIS,
-                year: 'numeric',
-                month: 'numeric',
-                day: 'numeric'
-            }).formatToParts(ahora);
-
-            const year = parseInt(partesFecha.find(p => p.type === 'year').value, 10);
-            const month = parseInt(partesFecha.find(p => p.type === 'month').value, 10) - 1;
-            const today = parseInt(partesFecha.find(p => p.type === 'day').value, 10);
-
-            const mesTitulo = ahora.toLocaleDateString(locale, {
-                timeZone: TIME_ZONE_PAIS,
-                month: 'long',
-                year: 'numeric'
-            });
-            titleEl.textContent = mesTitulo.charAt(0).toUpperCase() + mesTitulo.slice(1);
-
-            const diaNombre = ahora.toLocaleDateString(locale, {
-                timeZone: TIME_ZONE_PAIS,
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long'
-            });
-            bannerEl.textContent = diaNombre.charAt(0).toUpperCase() + diaNombre.slice(1);
-
-            const diasSemana = DIAS_CORTO_SEMANA[idiomaActual] || DIAS_CORTO_SEMANA.es;
-            let html = diasSemana.map(d => `<div class="calendar-weekday">${d}</div>`).join('');
-
-            const primerDiaSemana = (new Date(year, month, 1).getDay() + 6) % 7;
-            const totalDiasMes = new Date(year, month + 1, 0).getDate();
-
-            for (let i = 0; i < primerDiaSemana; i++) {
-                html += `<div class="calendar-day"></div>`;
-            }
-            for (let dia = 1; dia <= totalDiasMes; dia++) {
-                const clase = dia === today ? 'calendar-day is-today' : 'calendar-day';
-                html += `<div class="${clase}">${dia}</div>`;
-            }
-            gridEl.innerHTML = html;
+        function formatearMonedaComa(valor) {
+            return Number(valor).toFixed(2).replace('.', ',');
         }
 
-        function formatearMoneda(valor) {
-            return new Intl.NumberFormat(localesMapa[idiomaActual] || 'es-ES', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }).format(valor);
+        let ultimaHoraCotizacion = '';
+
+        function obtenerHoraActualArt() {
+            const partes = new Intl.DateTimeFormat('en-US', {
+                timeZone: TIME_ZONE_PAIS,
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            }).formatToParts(new Date());
+            const hora = partes.find(p => p.type === 'hour')?.value || '--';
+            const minuto = partes.find(p => p.type === 'minute')?.value || '--';
+            const periodo = (partes.find(p => p.type === 'dayPeriod')?.value || '').toUpperCase();
+            return `${hora}:${minuto} ${periodo}`.trim();
         }
 
-        async function cargarCotizaciones() {
+        function actualizarEstadoCotizacion() {
+            const statusEl = document.getElementById('rate-status');
+            if (!statusEl) return;
+            const etiqueta = ETIQUETAS_ACTUALIZACION[idiomaActual] || ETIQUETAS_ACTUALIZACION.es;
+            const hora = ultimaHoraCotizacion || '--:--';
+            statusEl.textContent = `${etiqueta}: ${hora} ART`;
+        }
+
+        function renderCotizaciones(valores) {
             const usdEl = document.getElementById('rate-usd');
             const eurEl = document.getElementById('rate-eur');
-            const brlEl = document.getElementById('rate-brl');
-            const statusEl = document.getElementById('rate-status');
-            if (!usdEl || !eurEl || !brlEl) return;
+            if (usdEl) usdEl.textContent = `1 USD = ${valores.USD} ARS`;
+            if (eurEl) eurEl.textContent = `1 EUR = ${valores.EUR} ARS`;
+        }
+
+        async function cargarCotizaciones(manual = false) {
+            const btnEl = document.getElementById('btn-actualizar-cotizacion');
+            renderCotizaciones(COTIZACIONES_BASE);
+            if (!ultimaHoraCotizacion) {
+                ultimaHoraCotizacion = obtenerHoraActualArt();
+            }
+            actualizarEstadoCotizacion();
+
+            if (btnEl) btnEl.disabled = true;
 
             try {
-                const [resUsd, resEur, resBrl] = await Promise.all([
-                    fetch('https://open.er-api.com/v6/latest/USD'),
-                    fetch('https://open.er-api.com/v6/latest/EUR'),
-                    fetch('https://open.er-api.com/v6/latest/BRL')
+                const cacheBust = manual ? `?t=${Date.now()}` : '';
+                const [resUsd, resEur] = await Promise.all([
+                    fetch(`https://open.er-api.com/v6/latest/USD${cacheBust}`, { cache: 'no-store' }),
+                    fetch(`https://open.er-api.com/v6/latest/EUR${cacheBust}`, { cache: 'no-store' })
                 ]);
-                const dataUsd = await resUsd.json();
-                const dataEur = await resEur.json();
-                const dataBrl = await resBrl.json();
+                const [dataUsd, dataEur] = await Promise.all([
+                    resUsd.json(),
+                    resEur.json()
+                ]);
 
                 const arsPorUsd = dataUsd?.rates?.[CODIGO_MONEDA];
                 const arsPorEur = dataEur?.rates?.[CODIGO_MONEDA];
-                const arsPorBrl = dataBrl?.rates?.[CODIGO_MONEDA];
 
-                if (arsPorUsd) usdEl.textContent = `1 USD = ${formatearMoneda(arsPorUsd)} ${CODIGO_MONEDA}`;
-                if (arsPorEur) eurEl.textContent = `1 EUR = ${formatearMoneda(arsPorEur)} ${CODIGO_MONEDA}`;
-                if (arsPorBrl) brlEl.textContent = `1 BRL = ${formatearMoneda(arsPorBrl)} ${CODIGO_MONEDA}`;
-                if (statusEl) statusEl.textContent = 'Tipo de cambio de referencia';
+                renderCotizaciones({
+                    USD: arsPorUsd ? formatearMonedaComa(arsPorUsd) : COTIZACIONES_BASE.USD,
+                    EUR: arsPorEur ? formatearMonedaComa(arsPorEur) : COTIZACIONES_BASE.EUR
+                });
+
+                ultimaHoraCotizacion = obtenerHoraActualArt();
+                actualizarEstadoCotizacion();
             } catch (e) {
-                usdEl.textContent = '1 USD = sin conexión';
-                eurEl.textContent = '1 EUR = sin conexión';
-                brlEl.textContent = '1 BRL = sin conexión';
-                if (statusEl) statusEl.textContent = '';
+                renderCotizaciones(COTIZACIONES_BASE);
+                actualizarEstadoCotizacion();
+            } finally {
+                if (btnEl) btnEl.disabled = false;
             }
         }
 
@@ -1899,8 +1823,8 @@
                 popupTitle.textContent = trigger.innerText;
             }
 
+            actualizarEstadoCotizacion();
             actualizarRelojArgentina();
-            renderizarCalendarioPopup();
         }
 
         function configurarPopupHover(triggers, anchorEl, popup, closeBtn, onOpen, onClose, options = {}) {
@@ -1996,17 +1920,6 @@
                     mapLoaded = true;
                 }
                 if (titleEl && anchor) titleEl.textContent = anchor.innerText;
-            });
-        })();
-
-        (function () {
-            const trigger = document.getElementById('analog-fecha');
-            const popup = document.getElementById('calendar-popup');
-            const closeBtn = document.getElementById('calendar-popup-close');
-            if (!trigger || !popup) return;
-
-            configurarPopupHover([trigger], trigger, popup, closeBtn, () => {
-                renderizarCalendarioPopup();
             });
         })();
 
