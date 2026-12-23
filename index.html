@@ -254,33 +254,33 @@
         .user-session-card {
             display: none;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
-            text-align: center;
-            background-color: #ffffff;
-            border: 1.5px solid var(--colibri-borde);
+            text-align: left;
+            background-color: var(--header-bg-claro);
+            border: 1.5px solid var(--colibri-verde);
             border-bottom: 3px solid var(--colibri-turquesa);
-            border-radius: 11px;
-            padding: 7px 14px;
-            font-size: 0.82em;
-            line-height: 1.3;
+            border-radius: 9px;
+            padding: 5px 11px;
+            font-size: 0.8em;
+            line-height: 1.25;
             color: var(--colibri-esmeralda);
-            box-shadow: 0 2px 8px rgba(0, 122, 94, 0.1);
-            gap: 2px;
+            box-shadow: 0 2px 6px rgba(0, 122, 94, 0.14);
+            gap: 1px;
             flex-shrink: 0;
         }
         .user-session-card.visible { display: flex; }
         .user-session-name {
             font-family: 'Fredoka', sans-serif;
             font-weight: 700;
-            font-size: 1.05em;
+            font-size: 1.02em;
             color: var(--colibri-naranja);
             white-space: nowrap;
         }
         .user-session-last {
             font-weight: 600;
-            font-size: 0.9em;
-            color: #455A64;
+            font-size: 0.88em;
+            color: #1B4D3E;
             white-space: nowrap;
         }
 
@@ -435,6 +435,7 @@
             .modulo-logo-box, .modulo-video-wrapper { height: 126px; }
             .main-footer { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
             .footer-exit-wrapper { justify-self: center; justify-content: center; }
+            .user-session-card { align-items: center; text-align: center; }
             .footer-center-content, .footer-redes-block, .footer-contacto-linea { width: 100%; align-items: center; justify-content: center; text-align: center; }
             .whatsapp-widget { justify-self: center; align-self: center; align-items: center; margin-top: 0; }
             .whatsapp-chat-box { right: 16px; bottom: 200px; width: 295px; }
@@ -534,10 +535,6 @@
                       data-nl="Zet de bel aan"
                       data-da="Slå klokken til">Activa la campana</span>
             </div>
-        </div>
-        <div class="user-session-card" id="user-session-card" aria-live="polite">
-            <span class="user-session-name" id="user-session-name"></span>
-            <span class="user-session-last" id="user-session-last"></span>
         </div>
     </section>
 
@@ -654,6 +651,10 @@
                       data-nl="Afsluiten"
                       data-da="Afslut">Salir</span>
             </button>
+            <div class="user-session-card" id="user-session-card" aria-live="polite">
+                <span class="user-session-name" id="user-session-name"></span>
+                <span class="user-session-last" id="user-session-last"></span>
+            </div>
         </div>
 
         <div class="footer-center-content">
@@ -1761,6 +1762,22 @@
             actualizarVisibilidadFlechas();
             ajustarAnchoTarjetas();
         });
+
+        // Detectar si vino redirigido desde una página protegida (?next=N2S.html)
+        (function verificarRedireccionPendiente() {
+            const params = new URLSearchParams(window.location.search);
+            const next = params.get('next');
+            if (!next || /^https?:\/\//i.test(next) || next.startsWith('//') || next.includes('..')) {
+                return;
+            }
+            window.addEventListener('load', () => {
+                if (!auth.currentUser) {
+                    abrirPopupLogin(next);
+                } else {
+                    window.location.href = next;
+                }
+            });
+        })();
 
         actualizarVisibilidadFlechas();
         mostrarMenuChat();
