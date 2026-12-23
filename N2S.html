@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>N2S - NORTE a SUR</title>
+    <title>N2S - NORTE A SUR</title>
     <link rel="icon" type="image/x-icon" href="icono_redondo.ico">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
     <style>
@@ -155,7 +155,6 @@
             }
         }
 
-        /* ONDA EXPANSIVA DE CHOQUE EN EL ENCABEZADO */
         .explosion-onda {
             position: absolute;
             top: 50%;
@@ -172,17 +171,10 @@
         }
 
         @keyframes n2s-onda-expansiva {
-            0% {
-                opacity: 0.95;
-                transform: translate(-50%, -50%) scale(0.25);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(-50%, -50%) scale(11);
-            }
+            0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(11); }
         }
 
-        /* CHISPAS / FRAGMENTOS DE LA EXPLOSIÓN */
         .explosion-chispa {
             position: absolute;
             top: 50%;
@@ -199,24 +191,13 @@
         }
 
         @keyframes n2s-chispa-vuelo {
-            0% {
-                opacity: 1;
-                transform: translate(-50%, -50%) scale(1.2);
-            }
-            75% {
-                opacity: 0.9;
-            }
-            100% {
-                opacity: 0;
-                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
-            }
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            75% { opacity: 0.9; }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .header-title,
-            .header-subtitle,
-            .explosion-onda,
-            .explosion-chispa {
+            .header-title, .header-subtitle, .explosion-onda, .explosion-chispa {
                 animation: none !important;
                 opacity: 1 !important;
                 transform: none !important;
@@ -266,30 +247,72 @@
         .desk-clock-digits { font-family: 'Courier New', monospace; font-size: 1.05em; font-weight: bold; color: #FF2A2A; }
         .desk-clock-tz { font-family: 'Courier New', monospace; font-size: 0.7em; font-weight: bold; color: #ff6b6b; }
 
-        /* NAVEGACIÓN */
-        .barra-navegacion {
+        /* BARRA SUPERIOR: GASTRONOMÍA NACIONAL CENTRADA + INICIO A LA DERECHA */
+        .barra-superior-acciones {
+            position: relative;
             display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            padding: 12px 3% 0 3%;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 3% 0 3%;
+            min-height: 44px;
+        }
+
+        .barra-superior-der {
+            position: absolute;
+            right: 3%;
+            top: 14px;
+            display: flex;
+            align-items: center;
         }
 
         .btn-nav {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
-            padding: 8px 18px;
+            padding: 10px 22px;
             background: linear-gradient(180deg, var(--n2s-naranja) 0%, var(--n2s-naranja-oscuro) 100%);
             color: #ffffff;
             text-decoration: none;
             font-family: 'Fredoka', sans-serif;
-            font-size: 0.95em;
+            font-size: 1.02em;
+            line-height: 1.2;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
             transition: transform 0.15s, box-shadow 0.2s;
         }
 
         .btn-nav:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(242, 101, 34, 0.4); }
+
+        .btn-nav--nacional {
+            padding: 10px 26px;
+            font-size: 1.05em;
+            background: linear-gradient(180deg, #00A8FF 0%, #14569E 100%);
+            border-color: rgba(255, 224, 130, 0.75);
+            box-shadow: 0 4px 16px rgba(0, 168, 255, 0.28);
+        }
+
+        .btn-oficial-provincias {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 18px;
+            background: linear-gradient(180deg, #1D5FA7 0%, #123F73 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.92em;
+            border-radius: 10px;
+            border: 1px solid rgba(253, 184, 19, 0.65);
+            white-space: nowrap;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .btn-oficial-provincias:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(0, 168, 255, 0.35);
+        }
 
         /* CONTENIDO */
         .n2s-main {
@@ -346,6 +369,13 @@
             box-shadow: 0 0 0 2px var(--chip-acento, var(--n2s-azul)), 0 4px 12px rgba(0, 0, 0, 0.35);
         }
 
+        .buscador-fila {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
         .buscador-input {
             background-color: #10131A;
             color: #FFFFFF;
@@ -369,16 +399,16 @@
         /* GRILLA DE PROVINCIAS */
         .provincias-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 14px;
         }
 
         .provincia-card {
             background-color: var(--region-bg, var(--n2s-card));
             color: var(--region-texto, #FFFFFF);
             border: 1px solid rgba(0, 0, 0, 0.22);
-            border-top: 5px solid var(--region-acento, var(--n2s-amarillo));
-            border-radius: 14px;
+            border-top: 4px solid var(--region-acento, var(--n2s-amarillo));
+            border-radius: 13px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -397,21 +427,16 @@
             cursor: pointer;
         }
 
-        .provincia-media-btn.sin-video {
-            cursor: default;
-        }
+        .provincia-media-btn.sin-video { cursor: default; }
 
         .provincia-media {
             width: 100%;
-            height: 175px;
+            height: 152px;
             object-fit: cover;
             display: block;
         }
 
-        /* TARJETA MAPA DE REGIÓN (PRIMERA TARJETA) */
-        .mapa-region-card {
-            animation: n2s-card-fade 0.35s ease both;
-        }
+        .mapa-region-card { animation: n2s-card-fade 0.35s ease both; }
 
         @keyframes n2s-card-fade {
             from { opacity: 0; transform: translateY(10px) scale(0.98); }
@@ -423,8 +448,8 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            height: 210px;
-            padding: 10px;
+            height: 176px;
+            padding: 8px;
             box-sizing: border-box;
             border: 0;
             background: #FFFFFF;
@@ -443,14 +468,12 @@
             transition: transform 0.25s ease;
         }
 
-        .mapa-region-media-btn:hover .mapa-region-img {
-            transform: scale(1.04);
-        }
+        .mapa-region-media-btn:hover .mapa-region-img { transform: scale(1.04); }
 
         .mapa-region-badge {
             display: inline-block;
             align-self: flex-start;
-            font-size: 0.72em;
+            font-size: 0.7em;
             font-weight: 700;
             letter-spacing: 0.4px;
             text-transform: uppercase;
@@ -460,28 +483,16 @@
             color: var(--region-texto, #FFFFFF);
         }
 
-        .mapa-region-hint {
-            margin-top: auto;
-            padding-top: 8px;
-            border-top: 1px dashed var(--region-borde-dato, rgba(255, 255, 255, 0.35));
-            font-size: 0.8em;
-            font-weight: 600;
-            opacity: 0.9;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
         .provincia-sin-video {
             width: 100%;
-            height: 175px;
+            height: 152px;
             display: flex;
             align-items: center;
             justify-content: center;
             background: linear-gradient(135deg, #151922 0%, #0D1016 100%);
             color: rgba(255, 255, 255, 0.55);
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.35em;
+            font-size: 1.25em;
             font-weight: 700;
             letter-spacing: 3px;
             text-transform: uppercase;
@@ -489,43 +500,34 @@
         }
 
         .provincia-cuerpo {
-            padding: 15px 16px 16px 16px;
+            padding: 12px 14px 14px 14px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 1.15em;
             flex: 1;
         }
 
-        .provincia-nombre { font-family: 'Fredoka', sans-serif; font-size: 1.32em; margin: 0; color: var(--region-texto, #FFFFFF); }
-        .provincia-meta { font-size: 0.84em; color: var(--region-texto, #FFFFFF); opacity: 0.92; line-height: 1.45; }
+        .provincia-nombre { font-family: 'Fredoka', sans-serif; font-size: 1.2em; margin: 0; color: var(--region-texto, #FFFFFF); }
+        .provincia-meta { font-size: 0.82em; color: var(--region-texto, #FFFFFF); opacity: 0.92; line-height: 1.4; }
 
         .provincia-gastronomia {
-            margin-top: auto;
-            padding-top: 8px;
-            border-top: 1px dashed var(--region-borde-dato, rgba(255, 255, 255, 0.35));
+            margin-top: 0;
+            padding-top: 0;
+            border-top: 0;
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            font-size: 0.82em;
+            font-size: 0.84em;
+            line-height: 1.4;
             color: var(--region-texto, #FFFFFF);
         }
 
         .provincia-linea { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .provincia-bebida { color: var(--region-texto, #FFFFFF); opacity: 0.92; }
 
-        .provincia-casa-link {
-            color: inherit;
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            text-decoration-thickness: 1.5px;
-            font-weight: 600;
-        }
-
-        .provincia-casa-link:hover {
-            opacity: 0.78;
-        }
-
-        .receta-texto-link {
+        .gastro-combo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
             color: inherit;
             text-decoration: underline;
             text-underline-offset: 2px;
@@ -534,19 +536,17 @@
             font-weight: 600;
         }
 
-        .receta-texto-link:hover {
-            opacity: 0.78;
-        }
+        .gastro-combo-link:hover { opacity: 0.78; }
 
         .icono-gastro {
-            width: 17px;
-            height: 17px;
+            width: 24px;
+            height: 24px;
             flex-shrink: 0;
             display: inline-block;
-            filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
         }
 
-        /* LIGHTBOX VIDEO / MAPA */
+        /* LIGHTBOX VIDEO / RECETA / MAPA */
         .foto-lightbox {
             position: fixed;
             inset: 0;
@@ -638,7 +638,8 @@
             .header-title { font-size: 2.5em; }
             .header-subtitle { font-size: 1.45em; }
             .header-right-column { align-items: center; }
-            .barra-navegacion { justify-content: center; }
+            .barra-superior-acciones { flex-direction: column; gap: 10px; }
+            .barra-superior-der { position: static; }
             .buscador-input { max-width: 100%; }
         }
     </style>
@@ -689,21 +690,30 @@
         </div>
     </header>
 
-    <nav class="barra-navegacion">
-        <a href="index.html" class="btn-nav trad"
-           data-es="← Inicio"
-           data-en="← Home"
-           data-fr="← Accueil"
-           data-pt="← Início"
-           data-nl="← Start"
-           data-da="← Hjem">← Inicio</a>
-    </nav>
+    <div class="barra-superior-acciones" aria-label="Acciones principales">
+        <button type="button" id="btn-plato-bebida-nacional" class="btn-nav btn-nav--nacional trad"
+                data-es="Gastronomía Nacional"
+                data-en="National Gastronomy"
+                data-fr="Gastronomie Nationale"
+                data-pt="Gastronomia Nacional"
+                data-nl="Nationale Gastronomie"
+                data-da="National Gastronomi">Gastronomía Nacional</button>
+        <div class="barra-superior-der">
+            <a href="index.html" class="btn-nav trad"
+               data-es="← Inicio"
+               data-en="← Home"
+               data-fr="← Accueil"
+               data-pt="← Início"
+               data-nl="← Start"
+               data-da="← Hjem">← Inicio</a>
+        </div>
+    </div>
 
     <main class="n2s-main">
         <section class="regiones-bloque" id="regiones-bloque" aria-label="Regiones y búsqueda">
             <div class="controles-fila">
                 <div class="filtros-regiones" id="filtros-regiones">
-                    <button type="button" class="btn-region trad" id="btn-regiones-mapa" data-region="Identidad Nacional"
+                    <button type="button" class="btn-region trad" id="btn-regiones-mapa"
                             data-es="REGIONES" data-en="REGIONS" data-fr="RÉGIONS" data-pt="REGIÕES" data-nl="REGIO'S" data-da="REGIONER"
                             style="--chip-bg:#1D5FA7;--chip-texto:#FFFFFF;--chip-acento:#FDB813;">REGIONES</button>
                     <button type="button" class="btn-region trad" data-region="Noroeste Argentino (NOA)"
@@ -726,8 +736,14 @@
                             style="--chip-bg:#4E8C5A;--chip-texto:#FFFFFF;--chip-acento:#FDB813;">REGIÓN METROPOLITANA DE BUENOS AIRES (AMBA)</button>
                 </div>
 
-                <input type="search" id="buscador-provincia" class="buscador-input"
-                       placeholder="Buscar provincia, capital, plato o bebida..." aria-label="Buscar provincia">
+                <div class="buscador-fila">
+                    <input type="search" id="buscador-provincia" class="buscador-input"
+                           placeholder="Buscar provincia, capital, plato o bebida..." aria-label="Buscar provincia">
+                    <a href="https://www.argentina.gob.ar/pais/provincias"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-oficial-provincias">sitio oficial provincias</a>
+                </div>
             </div>
         </section>
 
@@ -759,23 +775,33 @@
 
     <script>
         const ICONO_PLATO = `<svg class="icono-gastro" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 3v7a2 2 0 0 0 2 2v9M6 7h4M10 3v4a2 2 0 0 1-2 2" fill="none" stroke="#E53935" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M17 3v18M17 3c2 0 3 2 3 5s-1 4-3 4" fill="#F26522" fill-opacity="0.25" stroke="#F26522" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+                <linearGradient id="n2sTen" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FF1744"/>
+                    <stop offset="55%" stop-color="#FF6D00"/>
+                    <stop offset="100%" stop-color="#FFD600"/>
+                </linearGradient>
+                <linearGradient id="n2sCuch" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFEA00"/>
+                    <stop offset="50%" stop-color="#FF9100"/>
+                    <stop offset="100%" stop-color="#D50000"/>
+                </linearGradient>
+            </defs>
+            <path d="M5.5 3.5v7.5a2 2 0 0 0 2 2v8M5.5 8h4M9.5 3.5v4a2 2 0 0 1-2 2" fill="none" stroke="url(#n2sTen)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17.5 3.5v17.5M17.5 3.5c2.4 0 3.6 2.1 3.6 5.2s-1.2 4.2-3.6 4.2" fill="url(#n2sCuch)" stroke="#FF3D00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>`;
 
         const ICONO_BEBIDA = `<svg class="icono-gastro" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 3h10l-1.2 8.5a4 4 0 0 1-7.6 0L7 3z" fill="#E91E63" fill-opacity="0.35" stroke="#AD1457" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M12 15v6M8 21h8" fill="none" stroke="#AD1457" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>`;
-
-        const ICONO_CASA = `<svg class="icono-gastro" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" fill="#FDB813" stroke="#1D5FA7" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M10 21v-6h4v6" fill="#00A8FF" stroke="#1D5FA7" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg>`;
-
-        const ICONO_MAPA = `<svg class="icono-gastro" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M9 4v13M15 6.5v13" fill="none" stroke="currentColor" stroke-width="2"/>
+            <defs>
+                <linearGradient id="n2sCopa" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FF4081"/>
+                    <stop offset="55%" stop-color="#D500F9"/>
+                    <stop offset="100%" stop-color="#FF6E40"/>
+                </linearGradient>
+            </defs>
+            <path d="M6.5 3.5h11l-1.3 9a4.2 4.2 0 0 1-8.4 0L6.5 3.5z" fill="url(#n2sCopa)" stroke="#880E4F" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9.5 6.2h5.2" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 16.5v4.5M8 21h8" fill="none" stroke="#AD1457" stroke-width="2.4" stroke-linecap="round"/>
         </svg>`;
 
         const COLORES_REGION = {
@@ -802,124 +828,95 @@
             es: {
                 buscar: 'Buscar provincia, capital, plato o bebida...',
                 capital: 'Ciudad Capital',
-                plato: 'Plato Provincial',
-                bebida: 'Bebida Provincial',
-                platoNacional: 'Plato Nacional',
-                bebidaNacional: 'Bebida Nacional',
-                casaProvincia: 'Casa de Provincia',
-                receta: 'Receta',
+                gastroLink: 'gastronomía',
                 recetaNoDisponible: 'Video de receta no disponible todavía',
                 sinVideo: 'VIDEO',
                 mapaRegion: 'Mapa de la región',
-                mapaGeneral: 'Mapa de regiones',
-                verMapaGrande: 'Clic en el mapa para ampliar'
+                mapaGeneral: 'Mapa de regiones'
             },
             en: {
                 buscar: 'Search province, capital, dish or drink...',
                 capital: 'Capital City',
-                plato: 'Provincial Dish',
-                bebida: 'Provincial Drink',
-                platoNacional: 'National Dish',
-                bebidaNacional: 'National Drink',
-                casaProvincia: 'Provincial House',
-                receta: 'Recipe',
+                gastroLink: 'gastronomía',
                 recetaNoDisponible: 'Recipe video not available yet',
                 sinVideo: 'VIDEO',
                 mapaRegion: 'Region map',
-                mapaGeneral: 'Regions map',
-                verMapaGrande: 'Click map to enlarge'
+                mapaGeneral: 'Regions map'
             },
             fr: {
                 buscar: 'Rechercher province, capitale, plat ou boisson...',
                 capital: 'Capitale',
-                plato: 'Plat Provincial',
-                bebida: 'Boisson Provinciale',
-                platoNacional: 'Plat National',
-                bebidaNacional: 'Boisson Nationale',
-                casaProvincia: 'Maison de Province',
-                receta: 'Recette',
+                gastroLink: 'gastronomía',
                 recetaNoDisponible: 'Vidéo de recette pas encore disponible',
                 sinVideo: 'VIDEO',
                 mapaRegion: 'Carte de la région',
-                mapaGeneral: 'Carte des régions',
-                verMapaGrande: 'Cliquez pour agrandir'
+                mapaGeneral: 'Carte des régions'
             },
             pt: {
                 buscar: 'Buscar província, capital, prato ou bebida...',
                 capital: 'Cidade Capital',
-                plato: 'Prato Provincial',
-                bebida: 'Bebida Provincial',
-                platoNacional: 'Prato Nacional',
-                bebidaNacional: 'Bebida Nacional',
-                casaProvincia: 'Casa da Província',
-                receta: 'Receita',
+                gastroLink: 'gastronomía',
                 recetaNoDisponible: 'Vídeo da receita ainda não disponível',
                 sinVideo: 'VIDEO',
                 mapaRegion: 'Mapa da região',
-                mapaGeneral: 'Mapa de regiões',
-                verMapaGrande: 'Clique no mapa para ampliar'
+                mapaGeneral: 'Mapa de regiões'
             },
             nl: {
                 buscar: 'Zoek provincie, hoofdstad, gerecht of drank...',
                 capital: 'Hoofdstad',
-                plato: 'Provinciaal Gerecht',
-                bebida: 'Provinciale Drank',
-                platoNacional: 'Nationaal Gerecht',
-                bebidaNacional: 'Nationale Drank',
-                casaProvincia: 'Provinciehuis',
-                receta: 'Recept',
+                gastroLink: 'gastronomía',
                 recetaNoDisponible: 'Receptvideo nog niet beschikbaar',
                 sinVideo: 'VIDEO',
                 mapaRegion: 'Regiokaart',
-                mapaGeneral: 'Regiokaart',
-                verMapaGrande: 'Klik op de kaart om te vergroten'
+                mapaGeneral: 'Regiokaart'
             },
             da: {
                 buscar: 'Søg provins, hovedstad, ret eller drik...',
                 capital: 'Hovedstad',
-                plato: 'Provinsret',
-                bebida: 'Provinsdrik',
-                platoNacional: 'Nationalret',
-                bebidaNacional: 'Nationaldrik',
-                casaProvincia: 'Provinshus',
-                receta: 'Opskrift',
+                gastroLink: 'gastronomía',
                 recetaNoDisponible: 'Opskriftsvideo ikke tilgængelig endnu',
                 sinVideo: 'VIDEO',
                 mapaRegion: 'Regionskort',
-                mapaGeneral: 'Regionskort',
-                verMapaGrande: 'Klik på kortet for at forstørre'
+                mapaGeneral: 'Regionskort'
             }
         };
 
         const CARPETA_RECETAS = './recetas_provincias/';
         const CARPETA_RECETAS_FALLBACK = './recetas_provinvias/';
 
+        const GASTRONOMIA_NACIONAL = {
+            nombre: 'Argentina',
+            plato: 'Asado y empanadas',
+            bebida: 'Mate y vino malbec',
+            recetaPlato: 'argentina_plato.mp4',
+            recetaBebida: 'argentina_bebida.mp4'
+        };
+
         const PROVINCIAS_N2S = [
-            { nombre: 'Argentina', capital: 'Buenos Aires', region: 'Identidad Nacional', esNacional: true, plato: 'Asado y empanadas', bebida: 'Mate y vino malbec', casaUrl: null, video: './videos_provincias/argentina.mp4', recetaPlato: 'argentina_plato.mp4', recetaBebida: 'argentina_bebida.mp4' },
-            { nombre: 'Jujuy', capital: 'San Salvador de Jujuy', region: 'Noroeste Argentino (NOA)', plato: 'Empanada jujeña', bebida: 'Chicha de maíz', casaNombre: 'Casa de Jujuy en Buenos Aires', casaUrl: 'https://casadejujuy.jujuy.gob.ar/', video: './videos_provincias/jujuy.mp4', recetaPlato: 'jujuy_plato.mp4', recetaBebida: 'jujuy_bebida.mp4' },
-            { nombre: 'Salta', capital: 'Salta', region: 'Noroeste Argentino (NOA)', plato: 'Empanada salteña', bebida: 'Torrontés de Cafayate', casaUrl: 'https://casa.salta.gob.ar/', video: './videos_provincias/salta.mp4', recetaPlato: 'salta_plato.mp4', recetaBebida: 'salta_bebida.mp4' },
-            { nombre: 'Formosa', capital: 'Formosa', region: 'Noreste Argentino (NEA)', plato: 'Chipa guazú', bebida: 'Tereré', casaUrl: 'https://www.formosa.gob.ar/tramites/organismo/632/casa_de_formosa_en_buenos_aires', video: './videos_provincias/formosa.mp4', recetaPlato: 'formosa_plato.mp4', recetaBebida: 'formosa_bebida.mp4' },
-            { nombre: 'Chaco', capital: 'Resistencia', region: 'Noreste Argentino (NEA)', plato: 'Chipá mbocá', bebida: 'Tereré', casaUrl: 'https://www.argentina.gob.ar/chaco', video: './videos_provincias/chaco.mp4', recetaPlato: 'chaco_plato.mp4', recetaBebida: 'chaco_bebida.mp4' },
-            { nombre: 'Tucumán', capital: 'San Miguel de Tucumán', region: 'Noroeste Argentino (NOA)', plato: 'Empanada tucumana', bebida: 'Aloja de algarroba', casaUrl: 'https://www.casadetucuman.gob.ar/', video: './videos_provincias/tucuman.mp4', recetaPlato: 'tucuman_plato.mp4', recetaBebida: 'tucuman_bebida.mp4' },
-            { nombre: 'Misiones', capital: 'Posadas', region: 'Noreste Argentino (NEA)', plato: 'Mbejú', bebida: 'Mate cocido', casaUrl: 'https://casa.misiones.gob.ar/', video: './videos_provincias/misiones.mp4', recetaPlato: 'misiones_plato.mp4', recetaBebida: 'misiones_bebida.mp4' },
-            { nombre: 'Catamarca', capital: 'San Fernando del Valle de Catamarca', region: 'Noroeste Argentino (NOA)', plato: 'Locro', bebida: 'Mistela', casaUrl: 'https://portal.catamarca.gob.ar/organismos/secretaria-casa-de-catamarca-en-caba', video: './videos_provincias/catamarca.mp4', recetaPlato: 'catamarca_plato.mp4', recetaBebida: 'catamarca_bebida.mp4' },
-            { nombre: 'Santiago del Estero', capital: 'Santiago del Estero', region: 'Noroeste Argentino (NOA)', plato: 'Cabrito al horno', bebida: 'Añapa', casaUrl: 'https://www.casadesantiago.gob.ar/', video: './videos_provincias/santiago_del_estero.mp4', recetaPlato: 'santiago_del_estero_plato.mp4', recetaBebida: 'santiago_del_estero_bebida.mp4' },
-            { nombre: 'Corrientes', capital: 'Corrientes', region: 'Noreste Argentino (NEA)', plato: 'Mbeyú', bebida: 'Caña con ruda', casaUrl: 'https://corrientes.gob.ar/', video: './videos_provincias/corrientes.mp4', recetaPlato: 'corrientes_plato.mp4', recetaBebida: 'corrientes_bebida.mp4' },
-            { nombre: 'La Rioja', capital: 'La Rioja', region: 'Noroeste Argentino (NOA)', plato: 'Turrón riojano', bebida: 'Torrontés riojano', casaUrl: 'https://turismo.larioja.gob.ar/oficinas_turismo/casa-de-la-rioja-buenos-aires/', video: './videos_provincias/la_rioja.mp4', recetaPlato: 'la_rioja_plato.mp4', recetaBebida: 'la_rioja_bebida.mp4' },
-            { nombre: 'Entre Ríos', capital: 'Paraná', region: 'Región Pampeana', plato: 'Pescado de río a la parrilla', bebida: 'Licor de yatay', casaUrl: 'https://www.casadeentrerios.gov.ar/', video: './videos_provincias/entre_rios.mp4', recetaPlato: 'entre_rios_plato.mp4', recetaBebida: 'entre_rios_bebida.mp4' },
-            { nombre: 'Santa Fe', capital: 'Santa Fe', region: 'Región Pampeana', plato: 'Boga a la parrilla', bebida: 'Liso santafesino', casaUrl: 'https://www.santafe.gov.ar/index.php/web/content/view/full/189126/(subtema)/189125', video: './videos_provincias/santa_fe.mp4', recetaPlato: 'santa_fe_plato.mp4', recetaBebida: 'santa_fe_bebida.mp4' },
-            { nombre: 'Córdoba', capital: 'Córdoba', region: 'Región Pampeana', plato: 'Cabrito a las brasas', bebida: 'Fernet con coca', casaUrl: 'https://www.cba.gov.ar/delegacion-oficial-en-buenos-aires/', video: './videos_provincias/cordoba.mp4', recetaPlato: 'cordoba_plato.mp4', recetaBebida: 'cordoba_bebida.mp4' },
-            { nombre: 'San Juan', capital: 'San Juan', region: 'Cuyo', plato: 'Semita sanjuanina', bebida: 'Vino syrah', casaUrl: 'https://www.casadesanjuan.gob.ar/', video: './videos_provincias/san_juan.mp4', recetaPlato: 'san_juan_plato.mp4', recetaBebida: 'san_juan_bebida.mp4' },
-            { nombre: 'San Luis', capital: 'San Luis', region: 'Cuyo', plato: 'Chivo al asador', bebida: 'Licor de peperina', casaUrl: null, video: './videos_provincias/san_luis.mp4', recetaPlato: 'san_luis_plato.mp4', recetaBebida: 'san_luis_bebida.mp4' },
-            { nombre: 'Mendoza', capital: 'Mendoza', region: 'Cuyo', plato: 'Carne a la masa', bebida: 'Vino malbec', casaUrl: 'https://sitios.mendoza.gob.ar/casa-de-mendoza/', video: './videos_provincias/mendoza.mp4', recetaPlato: 'mendoza_plato.mp4', recetaBebida: 'mendoza_bebida.mp4' },
-            { nombre: 'CABA', capital: 'Ciudad Autónoma de Buenos Aires', region: 'Región Metropolitana de Buenos Aires', plato: 'Pizza porteña', bebida: 'Vermú con soda', casaUrl: null, video: './videos_provincias/caba.mp4', recetaPlato: 'caba_plato.mp4', recetaBebida: 'caba_bebida.mp4' },
-            { nombre: 'Buenos Aires', capital: 'La Plata', region: 'Región Pampeana', plato: 'Asado criollo', bebida: 'Vino de la costa', casaUrl: 'https://www.gba.gob.ar/casaPBA', video: './videos_provincias/buenos_aires.mp4', recetaPlato: 'buenos_aires_plato.mp4', recetaBebida: 'buenos_aires_bebida.mp4' },
-            { nombre: 'La Pampa', capital: 'Santa Rosa', region: 'Región Pampeana', plato: 'Matambre pampeano', bebida: 'Vino de Casa de Piedra', casaUrl: 'https://casadelapampa.lapampa.gob.ar/', video: './videos_provincias/la_pampa.mp4', recetaPlato: 'la_pampa_plato.mp4', recetaBebida: 'la_pampa_bebida.mp4' },
-            { nombre: 'Neuquén', capital: 'Neuquén', region: 'Patagonia', plato: 'Chivito neuquino', bebida: 'Pinot noir', casaUrl: 'https://www.neuquen.gob.ar/', video: './videos_provincias/neuquen.mp4', recetaPlato: 'neuquen_plato.mp4', recetaBebida: 'neuquen_bebida.mp4' },
-            { nombre: 'Río Negro', capital: 'Viedma', region: 'Patagonia', plato: 'Cordero patagónico', bebida: 'Sidra artesanal', casaUrl: 'https://casa.rionegro.gov.ar/', video: './videos_provincias/rio_negro.mp4', recetaPlato: 'rio_negro_plato.mp4', recetaBebida: 'rio_negro_bebida.mp4' },
-            { nombre: 'Chubut', capital: 'Rawson', region: 'Patagonia', plato: 'Torta galesa', bebida: 'Té galés', casaUrl: 'https://chubut.gob.ar/', video: './videos_provincias/chubut.mp4', recetaPlato: 'chubut_plato.mp4', recetaBebida: 'chubut_bebida.mp4' },
-            { nombre: 'Santa Cruz', capital: 'Río Gallegos', region: 'Patagonia', plato: 'Cordero al palo', bebida: 'Licor de calafate', casaUrl: 'https://www.casadesantacruz.gob.ar/', video: './videos_provincias/santa_cruz.mp4', recetaPlato: 'santa_cruz_plato.mp4', recetaBebida: 'santa_cruz_bebida.mp4' },
-            { nombre: 'Tierra del Fuego', capital: 'Ushuaia', region: 'Patagonia', plato: 'Centolla fueguina', bebida: 'Gin fueguino', casaUrl: 'https://www.tierradelfuego.gob.ar/', video: './videos_provincias/tierra_del_fuego.mp4', recetaPlato: 'tierra_del_fuego_plato.mp4', recetaBebida: 'tierra_del_fuego_bebida.mp4' }
+            { nombre: 'Jujuy', capital: 'San Salvador de Jujuy', region: 'Noroeste Argentino (NOA)', plato: 'Empanada jujeña', bebida: 'Chicha de maíz', video: './videos_provincias/jujuy.mp4', recetaPlato: 'jujuy_plato.mp4', recetaBebida: 'jujuy_bebida.mp4' },
+            { nombre: 'Salta', capital: 'Salta', region: 'Noroeste Argentino (NOA)', plato: 'Empanada salteña', bebida: 'Torrontés de Cafayate', video: './videos_provincias/salta.mp4', recetaPlato: 'salta_plato.mp4', recetaBebida: 'salta_bebida.mp4' },
+            { nombre: 'Formosa', capital: 'Formosa', region: 'Noreste Argentino (NEA)', plato: 'Chipa guazú', bebida: 'Tereré', video: './videos_provincias/formosa.mp4', recetaPlato: 'formosa_plato.mp4', recetaBebida: 'formosa_bebida.mp4' },
+            { nombre: 'Chaco', capital: 'Resistencia', region: 'Noreste Argentino (NEA)', plato: 'Chipá mbocá', bebida: 'Tereré', video: './videos_provincias/chaco.mp4', recetaPlato: 'chaco_plato.mp4', recetaBebida: 'chaco_bebida.mp4' },
+            { nombre: 'Tucumán', capital: 'San Miguel de Tucumán', region: 'Noroeste Argentino (NOA)', plato: 'Empanada tucumana', bebida: 'Aloja de algarroba', video: './videos_provincias/tucuman.mp4', recetaPlato: 'tucuman_plato.mp4', recetaBebida: 'tucuman_bebida.mp4' },
+            { nombre: 'Misiones', capital: 'Posadas', region: 'Noreste Argentino (NEA)', plato: 'Mbejú', bebida: 'Mate cocido', video: './videos_provincias/misiones.mp4', recetaPlato: 'misiones_plato.mp4', recetaBebida: 'misiones_bebida.mp4' },
+            { nombre: 'Catamarca', capital: 'San Fernando del Valle de Catamarca', region: 'Noroeste Argentino (NOA)', plato: 'Locro', bebida: 'Mistela', video: './videos_provincias/catamarca.mp4', recetaPlato: 'catamarca_plato.mp4', recetaBebida: 'catamarca_bebida.mp4' },
+            { nombre: 'Santiago del Estero', capital: 'Santiago del Estero', region: 'Noroeste Argentino (NOA)', plato: 'Cabrito al horno', bebida: 'Añapa', video: './videos_provincias/santiago_del_estero.mp4', recetaPlato: 'santiago_del_estero_plato.mp4', recetaBebida: 'santiago_del_estero_bebida.mp4' },
+            { nombre: 'Corrientes', capital: 'Corrientes', region: 'Noreste Argentino (NEA)', plato: 'Mbeyú', bebida: 'Caña con ruda', video: './videos_provincias/corrientes.mp4', recetaPlato: 'corrientes_plato.mp4', recetaBebida: 'corrientes_bebida.mp4' },
+            { nombre: 'La Rioja', capital: 'La Rioja', region: 'Noroeste Argentino (NOA)', plato: 'Turrón riojano', bebida: 'Torrontés riojano', video: './videos_provincias/la_rioja.mp4', recetaPlato: 'la_rioja_plato.mp4', recetaBebida: 'la_rioja_bebida.mp4' },
+            { nombre: 'Entre Ríos', capital: 'Paraná', region: 'Región Pampeana', plato: 'Pescado de río a la parrilla', bebida: 'Licor de yatay', video: './videos_provincias/entre_rios.mp4', recetaPlato: 'entre_rios_plato.mp4', recetaBebida: 'entre_rios_bebida.mp4' },
+            { nombre: 'Santa Fe', capital: 'Santa Fe', region: 'Región Pampeana', plato: 'Boga a la parrilla', bebida: 'Liso santafesino', video: './videos_provincias/santa_fe.mp4', recetaPlato: 'santa_fe_plato.mp4', recetaBebida: 'santa_fe_bebida.mp4' },
+            { nombre: 'Córdoba', capital: 'Córdoba', region: 'Región Pampeana', plato: 'Cabrito a las brasas', bebida: 'Fernet con coca', video: './videos_provincias/cordoba.mp4', recetaPlato: 'cordoba_plato.mp4', recetaBebida: 'cordoba_bebida.mp4' },
+            { nombre: 'San Juan', capital: 'San Juan', region: 'Cuyo', plato: 'Semita sanjuanina', bebida: 'Vino syrah', video: './videos_provincias/san_juan.mp4', recetaPlato: 'san_juan_plato.mp4', recetaBebida: 'san_juan_bebida.mp4' },
+            { nombre: 'San Luis', capital: 'San Luis', region: 'Cuyo', plato: 'Chivo al asador', bebida: 'Licor de peperina', video: './videos_provincias/san_luis.mp4', recetaPlato: 'san_luis_plato.mp4', recetaBebida: 'san_luis_bebida.mp4' },
+            { nombre: 'Mendoza', capital: 'Mendoza', region: 'Cuyo', plato: 'Carne a la masa', bebida: 'Vino malbec', video: './videos_provincias/mendoza.mp4', recetaPlato: 'mendoza_plato.mp4', recetaBebida: 'mendoza_bebida.mp4' },
+            { nombre: 'CABA', capital: 'Ciudad Autónoma de Buenos Aires', region: 'Región Metropolitana de Buenos Aires', plato: 'Pizza porteña', bebida: 'Vermú con soda', video: './videos_provincias/caba.mp4', recetaPlato: 'caba_plato.mp4', recetaBebida: 'caba_bebida.mp4' },
+            { nombre: 'Buenos Aires', capital: 'La Plata', region: 'Región Pampeana', plato: 'Asado criollo', bebida: 'Vino de la costa', video: './videos_provincias/buenos_aires.mp4', recetaPlato: 'buenos_aires_plato.mp4', recetaBebida: 'buenos_aires_bebida.mp4' },
+            { nombre: 'La Pampa', capital: 'Santa Rosa', region: 'Región Pampeana', plato: 'Matambre pampeano', bebida: 'Vino de Casa de Piedra', video: './videos_provincias/la_pampa.mp4', recetaPlato: 'la_pampa_plato.mp4', recetaBebida: 'la_pampa_bebida.mp4' },
+            { nombre: 'Neuquén', capital: 'Neuquén', region: 'Patagonia', plato: 'Chivito neuquino', bebida: 'Pinot noir', video: './videos_provincias/neuquen.mp4', recetaPlato: 'neuquen_plato.mp4', recetaBebida: 'neuquen_bebida.mp4' },
+            { nombre: 'Río Negro', capital: 'Viedma', region: 'Patagonia', plato: 'Cordero patagónico', bebida: 'Sidra artesanal', video: './videos_provincias/rio_negro.mp4', recetaPlato: 'rio_negro_plato.mp4', recetaBebida: 'rio_negro_bebida.mp4' },
+            { nombre: 'Chubut', capital: 'Rawson', region: 'Patagonia', plato: 'Torta galesa', bebida: 'Té galés', video: './videos_provincias/chubut.mp4', recetaPlato: 'chubut_plato.mp4', recetaBebida: 'chubut_bebida.mp4' },
+            { nombre: 'Santa Cruz', capital: 'Río Gallegos', region: 'Patagonia', plato: 'Cordero al palo', bebida: 'Licor de calafate', video: './videos_provincias/santa_cruz.mp4', recetaPlato: 'santa_cruz_plato.mp4', recetaBebida: 'santa_cruz_bebida.mp4' },
+            { nombre: 'Tierra del Fuego', capital: 'Ushuaia', region: 'Patagonia', plato: 'Centolla fueguina', bebida: 'Gin fueguino', video: './videos_provincias/tierra_del_fuego.mp4', recetaPlato: 'tierra_del_fuego_plato.mp4', recetaBebida: 'tierra_del_fuego_bebida.mp4' }
         ];
 
         let idiomaActual = 'es';
@@ -928,7 +925,6 @@
 
         const localesMapa = { es: 'es-AR', en: 'en-US', fr: 'fr-FR', pt: 'pt-PT', nl: 'nl-NL', da: 'da-DK' };
 
-        /* EXPLOSIÓN INICIAL EN TÍTULO Y SUBTÍTULO */
         function dispararExplosionEncabezado() {
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const box = document.getElementById('header-explosion-box');
@@ -1004,21 +1000,35 @@
             lightboxVideo.play().catch(() => {});
         }
 
-        function abrirReceta(titulo, archivo) {
-            recetaFallbackActivo = false;
-            recetaArchivoActual = archivo;
-            lightboxTitle.textContent = titulo;
+        function abrirGastronomiaUnificada(provincia) {
+            const t = TEXTOS_IDIOMA[idiomaActual] || TEXTOS_IDIOMA.es;
+            const archivo = provincia.recetaPlato || provincia.recetaBebida || '';
+
+            lightboxTitle.textContent = `${provincia.plato} - ${provincia.bebida}`;
             lightboxImg.style.display = 'none';
             lightboxImg.removeAttribute('src');
             lightboxMsg.style.display = 'none';
             lightboxMsg.textContent = '';
-            lightboxVideo.style.display = 'block';
-            lightboxVideo.src = CARPETA_RECETAS + archivo;
             lightbox.classList.add('is-open');
-            lightboxVideo.play().catch(() => {});
+
+            if (archivo) {
+                recetaFallbackActivo = false;
+                recetaArchivoActual = archivo;
+                lightboxVideo.style.display = 'block';
+                lightboxVideo.src = CARPETA_RECETAS + archivo;
+                lightboxVideo.play().catch(() => {});
+            } else {
+                recetaFallbackActivo = false;
+                recetaArchivoActual = '';
+                lightboxVideo.pause();
+                lightboxVideo.removeAttribute('src');
+                lightboxVideo.style.display = 'none';
+                lightboxMsg.style.display = 'block';
+                lightboxMsg.textContent = t.recetaNoDisponible;
+            }
         }
 
-        function abrirLightboxImagen(titulo, imgSrc) {
+        function abrirLightboxImagen(titulo, imgSrc, fallbackSrc = '') {
             recetaFallbackActivo = false;
             recetaArchivoActual = '';
             lightboxTitle.textContent = titulo;
@@ -1027,10 +1037,20 @@
             lightboxVideo.removeAttribute('src');
             lightboxMsg.style.display = 'none';
             lightboxImg.style.display = 'block';
+            lightboxImg.dataset.fallbackSrc = fallbackSrc;
+            lightboxImg.dataset.fallbackTried = '';
             lightboxImg.src = imgSrc;
             lightboxImg.alt = titulo;
             lightbox.classList.add('is-open');
         }
+
+        lightboxImg.addEventListener('error', () => {
+            if (!lightboxImg.getAttribute('src')) return;
+            if (!lightboxImg.dataset.fallbackTried && lightboxImg.dataset.fallbackSrc) {
+                lightboxImg.dataset.fallbackTried = '1';
+                lightboxImg.src = lightboxImg.dataset.fallbackSrc;
+            }
+        });
 
         function cerrarLightbox() {
             recetaFallbackActivo = false;
@@ -1039,6 +1059,8 @@
             lightboxVideo.pause();
             lightboxVideo.removeAttribute('src');
             lightboxImg.removeAttribute('src');
+            lightboxImg.dataset.fallbackSrc = '';
+            lightboxImg.dataset.fallbackTried = '';
             lightboxImg.style.display = 'none';
             lightboxMsg.style.display = 'none';
             lightboxMsg.textContent = '';
@@ -1055,7 +1077,7 @@
 
         function seleccionarRegion(reg) {
             regionActiva = regionActiva === reg ? null : reg;
-            document.querySelectorAll('.btn-region').forEach(b => {
+            document.querySelectorAll('.btn-region[data-region]').forEach(b => {
                 b.classList.toggle('is-active', b.getAttribute('data-region') === regionActiva);
             });
             renderProvincias();
@@ -1065,9 +1087,8 @@
             const mapaInfo = MAPAS_REGION[region];
             if (!mapaInfo) return null;
 
-            const esGeneral = region === 'Identidad Nacional';
-            const badgeTexto = esGeneral ? t.mapaGeneral : t.mapaRegion;
-            const tituloTarjeta = esGeneral ? 'Argentina — Regiones' : region;
+            const badgeTexto = t.mapaRegion;
+            const tituloTarjeta = region;
 
             const pal = COLORES_REGION[region] || { bg: '#1D5FA7', texto: '#FFFFFF', acento: '#FDB813', bordeDato: 'rgba(255, 255, 255, 0.35)' };
             const card = document.createElement('article');
@@ -1095,7 +1116,7 @@
 
             btn.appendChild(img);
             btn.addEventListener('click', () => {
-                abrirLightboxImagen(`${badgeTexto} — ${tituloTarjeta}`, img.currentSrc || mapaInfo.src);
+                abrirLightboxImagen(`${badgeTexto} — ${tituloTarjeta}`, img.currentSrc || mapaInfo.src, mapaInfo.fallback);
             });
 
             const cuerpo = document.createElement('div');
@@ -1103,24 +1124,11 @@
             cuerpo.innerHTML = `
                 <span class="mapa-region-badge">${badgeTexto}</span>
                 <h2 class="provincia-nombre">${tituloTarjeta}</h2>
-                <div class="mapa-region-hint">${ICONO_MAPA}<span>${t.verMapaGrande}</span></div>
             `;
 
             card.appendChild(btn);
             card.appendChild(cuerpo);
             return card;
-        }
-
-        function crearEnlaceReceta(texto, titulo, archivo) {
-            const a = document.createElement('a');
-            a.href = '#';
-            a.className = 'receta-texto-link';
-            a.textContent = texto;
-            a.addEventListener('click', (e) => {
-                e.preventDefault();
-                abrirReceta(titulo, archivo);
-            });
-            return a;
         }
 
         function renderProvincias() {
@@ -1145,8 +1153,7 @@
                 return matchRegion && matchTexto;
             });
 
-            // Si se eligió una región (incluyendo REGIONES -> Identidad Nacional), insertar como PRIMERA tarjeta su mapa
-            if (regionActiva && MAPAS_REGION[regionActiva]) {
+            if (regionActiva && regionActiva !== 'Identidad Nacional' && MAPAS_REGION[regionActiva]) {
                 const tarjetaMapa = crearTarjetaMapaRegion(regionActiva, t);
                 if (tarjetaMapa) grid.appendChild(tarjetaMapa);
             }
@@ -1196,9 +1203,6 @@
                     mostrarPlaceholderVideo();
                 }
 
-                const labelPlato = p.esNacional ? t.platoNacional : t.plato;
-                const labelBebida = p.esNacional ? t.bebidaNacional : t.bebida;
-
                 const cuerpo = document.createElement('div');
                 cuerpo.className = 'provincia-cuerpo';
 
@@ -1213,40 +1217,20 @@
                 const gastro = document.createElement('div');
                 gastro.className = 'provincia-gastronomia';
 
-                const lineaPlato = document.createElement('span');
-                lineaPlato.className = 'provincia-linea';
-                lineaPlato.innerHTML = `${ICONO_PLATO}<strong>${labelPlato}:</strong> `;
-                if (p.recetaPlato) {
-                    lineaPlato.appendChild(crearEnlaceReceta(p.plato, p.plato, p.recetaPlato));
-                } else {
-                    lineaPlato.appendChild(document.createTextNode(p.plato));
-                }
+                const lineaUnificada = document.createElement('div');
+                lineaUnificada.className = 'provincia-linea';
 
-                const lineaBebida = document.createElement('span');
-                lineaBebida.className = 'provincia-linea provincia-bebida';
-                lineaBebida.innerHTML = `${ICONO_BEBIDA}<strong>${labelBebida}:</strong> `;
-                if (p.recetaBebida) {
-                    lineaBebida.appendChild(crearEnlaceReceta(p.bebida, p.bebida, p.recetaBebida));
-                } else {
-                    lineaBebida.appendChild(document.createTextNode(p.bebida));
-                }
+                const linkCombo = document.createElement('a');
+                linkCombo.href = '#';
+                linkCombo.className = 'gastro-combo-link';
+                linkCombo.innerHTML = `${ICONO_PLATO}${ICONO_BEBIDA}<span>${t.gastroLink}</span>`;
+                linkCombo.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    abrirGastronomiaUnificada(p);
+                });
 
-                gastro.appendChild(lineaPlato);
-                gastro.appendChild(lineaBebida);
-
-                if (!p.esNacional && p.casaUrl) {
-                    const lineaCasa = document.createElement('span');
-                    lineaCasa.className = 'provincia-linea';
-                    lineaCasa.innerHTML = `${ICONO_CASA}`;
-                    const linkCasa = document.createElement('a');
-                    linkCasa.href = p.casaUrl;
-                    linkCasa.target = '_blank';
-                    linkCasa.rel = 'noopener noreferrer';
-                    linkCasa.className = 'provincia-casa-link';
-                    linkCasa.textContent = p.casaNombre || t.casaProvincia;
-                    lineaCasa.appendChild(linkCasa);
-                    gastro.appendChild(lineaCasa);
-                }
+                lineaUnificada.appendChild(linkCombo);
+                gastro.appendChild(lineaUnificada);
 
                 cuerpo.appendChild(titulo);
                 cuerpo.appendChild(meta);
@@ -1288,7 +1272,17 @@
             actualizarReloj();
         }
 
-        document.querySelectorAll('.btn-region').forEach(btn => {
+        document.getElementById('btn-plato-bebida-nacional').addEventListener('click', () => {
+            abrirGastronomiaUnificada(GASTRONOMIA_NACIONAL);
+        });
+        document.getElementById('btn-regiones-mapa').addEventListener('click', () => {
+            const t = TEXTOS_IDIOMA[idiomaActual] || TEXTOS_IDIOMA.es;
+            const mapaGeneral = MAPAS_REGION['Identidad Nacional'];
+            if (mapaGeneral) {
+                abrirLightboxImagen(`${t.mapaGeneral} — Argentina`, mapaGeneral.src, mapaGeneral.fallback);
+            }
+        });
+        document.querySelectorAll('.btn-region[data-region]').forEach(btn => {
             btn.addEventListener('click', () => seleccionarRegion(btn.getAttribute('data-region')));
         });
         document.getElementById('buscador-provincia').addEventListener('input', (e) => { textoBusqueda = e.target.value; renderProvincias(); });

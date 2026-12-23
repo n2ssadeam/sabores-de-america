@@ -21,6 +21,8 @@
             --colibri-turquesa: #0099B8;
             --colibri-naranja: #F26522;
             --colibri-amarillo: #FDB813;
+            --colibri-ambar: #D97706;
+            --colibri-ambar-oscuro: #9A4E00;
             --colibri-fondo: #CFECE3;
             --colibri-borde: #B2DFDB;
             --card-fondo: #FFF0B8;
@@ -707,12 +709,14 @@
             gap: 14px;
         }
 
-        /* BOTÓN SALIR */
+        /* BOTÓN SALIR + BADGE DE USUARIO */
         .footer-exit-wrapper {
             grid-column: 1;
             justify-self: start;
             display: flex;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .btn-salir {
@@ -745,7 +749,27 @@
             transform: scale(0.97);
         }
 
-        /* POPUP DE DESPEDIDA */
+        .footer-user-badge {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background-color: var(--header-bg-claro);
+            color: var(--colibri-esmeralda);
+            border: 2px solid var(--colibri-verde);
+            border-radius: 7px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.92em;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0, 122, 94, 0.14);
+        }
+
+        .footer-user-badge.visible {
+            display: inline-flex;
+        }
+
+        /* POPUP DE DESPEDIDA Y POPUP DE ACCESO (MISMO LOOK & FEEL) */
         .exit-popup-overlay {
             display: none;
             position: fixed;
@@ -769,7 +793,7 @@
             border-top: 6px solid var(--colibri-verde);
             border-radius: 18px;
             padding: 28px 36px;
-            max-width: 420px;
+            max-width: 440px;
             width: 100%;
             box-sizing: border-box;
             box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
@@ -794,20 +818,138 @@
             line-height: 1.2;
         }
 
+        .login-popup-logo {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--colibri-verde);
+            box-shadow: 0 4px 10px rgba(0, 122, 94, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .login-popup-subtitulo {
+            margin: 0 0 16px 0;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15em;
+            font-weight: 600;
+            color: var(--colibri-esmeralda);
+            line-height: 1.35;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .login-field {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .login-field.visible {
+            display: flex;
+        }
+
+        .login-label {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: var(--colibri-esmeralda);
+        }
+
+        .login-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 14px;
+            border: 2px solid var(--colibri-borde);
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #263238;
+            font-family: 'Verdana', sans-serif;
+            font-size: 0.9em;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .login-input:focus {
+            border-color: var(--colibri-naranja);
+            box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.16);
+        }
+
+        .login-error {
+            display: none;
+            margin: 2px 0 0 0;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background-color: #ffebee;
+            border: 1.5px solid #ef5350;
+            color: #b71c1c;
+            font-size: 0.82em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .login-error.visible {
+            display: block;
+        }
+
+        .login-status-ok {
+            display: none;
+            margin: 2px 0 0 0;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background-color: #e8f5e9;
+            border: 1.5px solid var(--colibri-verde);
+            color: var(--colibri-esmeralda);
+            font-size: 0.82em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .login-status-ok.visible {
+            display: block;
+        }
+
         .exit-popup-acciones {
             display: flex;
-            gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .login-acciones-fila {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            width: 100%;
+        }
+
+        .login-acciones-fila.oculto {
+            display: none;
         }
 
         .exit-btn-cancelar,
-        .exit-btn-confirmar {
-            padding: 10px 22px;
+        .exit-btn-confirmar,
+        .login-btn-registrar,
+        .login-btn-recuperar {
+            width: 100%;
+            min-height: 44px;
+            padding: 8px 10px;
+            box-sizing: border-box;
             border-radius: 10px;
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.05em;
+            font-size: 0.94em;
             font-weight: 600;
+            line-height: 1.15;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
             cursor: pointer;
             border: none;
             transition: transform 0.15s, background-color 0.2s;
@@ -832,6 +974,28 @@
 
         .exit-btn-confirmar:hover {
             background-color: #d45214;
+            transform: translateY(-1px);
+        }
+
+        .login-btn-registrar {
+            background-color: var(--colibri-turquesa);
+            color: #ffffff;
+            border-bottom: 3px solid #006f87;
+        }
+
+        .login-btn-registrar:hover {
+            background-color: #007f99;
+            transform: translateY(-1px);
+        }
+
+        .login-btn-recuperar {
+            background-color: var(--colibri-ambar);
+            color: #ffffff;
+            border-bottom: 3px solid var(--colibri-ambar-oscuro);
+        }
+
+        .login-btn-recuperar:hover {
+            background-color: #b45309;
             transform: translateY(-1px);
         }
 
@@ -1259,6 +1423,7 @@
             }
             .footer-exit-wrapper {
                 justify-self: center;
+                justify-content: center;
             }
             .footer-center-content,
             .footer-redes-block,
@@ -1278,6 +1443,9 @@
                 right: 16px;
                 bottom: 200px;
                 width: 295px;
+            }
+            .exit-popup-card {
+                padding: 22px 20px;
             }
         }
     </style>
@@ -1383,7 +1551,7 @@
 
             <div class="modulos-viewport" id="modulos-viewport">
                 <div class="modulos-track" id="modulos-track">
-                    <!-- 1) ATLAS DEL SABOR -->
+                    <!-- 1) ATLAS DEL SABOR (Acceso libre) -->
                     <a href="Atlas_1.html" class="modulo-card" style="background-color: #FFF0B8;">
                         <div class="modulo-logo-box">
                             <img src="Atlas_Del_Sabor.png" alt="Logo Atlas del Sabor" class="modulo-logo-img">
@@ -1496,6 +1664,7 @@
                       data-nl="Afsluiten"
                       data-da="Afslut">Salir</span>
             </button>
+            <span class="footer-user-badge" id="footer-user-badge" aria-live="polite"></span>
         </div>
 
         <div class="footer-center-content">
@@ -1573,6 +1742,94 @@
         </div>
     </footer>
 
+    <!-- POPUP DE ACCESO / REGISTRO / RECUPERACIÓN (LOGIN) -->
+    <div class="exit-popup-overlay" id="login-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="login-popup-subtitulo">
+        <div class="exit-popup-card">
+            <img src="Logo_Colibri.jpeg" alt="Logo La ruta del sabor" class="login-popup-logo">
+            <p class="login-popup-subtitulo trad"
+               id="login-popup-subtitulo"
+               data-es="Ingresa tu correo registrado y disfrutemos juntos"
+               data-en="Enter your registered email and let's enjoy together"
+               data-fr="Entrez votre e-mail enregistré et profitons ensemble"
+               data-pt="Digite seu e-mail cadastrado e vamos aproveitar juntos"
+               data-nl="Voer je geregistreerde e-mailadres in en laten we samen genieten"
+               data-da="Indtast din registrerede e-mail, så lad os nyde det sammen">Ingresa tu correo registrado y disfrutemos juntos</p>
+
+            <form class="login-form" id="login-form" onsubmit="validarLogin(event)">
+                <div class="login-field" id="login-nombre-field">
+                    <label for="login-nombre" class="login-label trad"
+                           data-es="Nombre"
+                           data-en="Name"
+                           data-fr="Nom"
+                           data-pt="Nome"
+                           data-nl="Naam"
+                           data-da="Navn">Nombre</label>
+                    <input type="text" id="login-nombre" class="login-input" placeholder="Tu nombre" autocomplete="off">
+                </div>
+
+                <div class="login-field visible">
+                    <label for="login-email" class="login-label trad"
+                           data-es="Correo electrónico"
+                           data-en="Email address"
+                           data-fr="Adresse e-mail"
+                           data-pt="E-mail"
+                           data-nl="E-mailadres"
+                           data-da="E-mailadresse">Correo electrónico</label>
+                    <input type="email" id="login-email" class="login-input" placeholder="ejemplo@correo.com" autocomplete="off" required>
+                </div>
+
+                <div class="login-field visible" id="login-password-field">
+                    <label for="login-password" class="login-label trad"
+                           data-es="Contraseña"
+                           data-en="Password"
+                           data-fr="Mot de passe"
+                           data-pt="Senha"
+                           data-nl="Wachtwoord"
+                           data-da="Adgangskode">Contraseña</label>
+                    <input type="password" id="login-password" class="login-input" placeholder="••••••••" autocomplete="new-password" required>
+                </div>
+
+                <p class="login-error" id="login-error-msg"></p>
+                <p class="login-status-ok" id="login-ok-msg"></p>
+
+                <div class="exit-popup-acciones">
+                    <div class="login-acciones-fila" id="login-fila-principal">
+                        <button type="button" class="exit-btn-cancelar trad" id="btn-cancelar-login" onclick="cerrarPopupLogin()"
+                                data-es="Cancelar"
+                                data-en="Cancel"
+                                data-fr="Annuler"
+                                data-pt="Cancelar"
+                                data-nl="Annuleren"
+                                data-da="Annuller">Cancelar</button>
+                        <button type="submit" class="exit-btn-confirmar trad" id="btn-submit-login"
+                                data-es="Ingresar"
+                                data-en="Sign in"
+                                data-fr="Entrer"
+                                data-pt="Entrar"
+                                data-nl="Inloggen"
+                                data-da="Log ind">Ingresar</button>
+                    </div>
+                    <div class="login-acciones-fila" id="login-fila-secundaria">
+                        <button type="button" class="login-btn-recuperar trad" id="btn-modo-recuperar" onclick="alternarModoRecuperar()"
+                                data-es="Recuperar contraseña"
+                                data-en="Recover password"
+                                data-fr="Récupérer le mot de passe"
+                                data-pt="Recuperar senha"
+                                data-nl="Wachtwoord herstellen"
+                                data-da="Gendan adgangskode">Recuperar contraseña</button>
+                        <button type="button" class="login-btn-registrar trad" id="btn-modo-registro" onclick="alternarModoRegistro()"
+                                data-es="Registrarse"
+                                data-en="Sign up"
+                                data-fr="S'inscrire"
+                                data-pt="Cadastrar-se"
+                                data-nl="Registreren"
+                                data-da="Tilmeld">Registrarse</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- POPUP DE DESPEDIDA -->
     <div class="exit-popup-overlay" id="exit-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="exit-popup-titulo">
         <div class="exit-popup-card">
@@ -1593,20 +1850,22 @@
                data-nl="Tot snel!"
                data-da="Kom snart igen!">¡Vuelve pronto!</p>
             <div class="exit-popup-acciones">
-                <button type="button" class="exit-btn-cancelar trad" onclick="cancelarSalida()"
-                        data-es="Cancelar"
-                        data-en="Cancel"
-                        data-fr="Annuler"
-                        data-pt="Cancelar"
-                        data-nl="Annuleren"
-                        data-da="Annuller">Cancelar</button>
-                <button type="button" class="exit-btn-confirmar trad" onclick="confirmarSalida()"
-                        data-es="Salir ahora"
-                        data-en="Exit now"
-                        data-fr="Quitter maintenant"
-                        data-pt="Sair agora"
-                        data-nl="Nu afsluiten"
-                        data-da="Afslut nu">Salir ahora</button>
+                <div class="login-acciones-fila">
+                    <button type="button" class="exit-btn-cancelar trad" onclick="cancelarSalida()"
+                            data-es="Cancelar"
+                            data-en="Cancel"
+                            data-fr="Annuler"
+                            data-pt="Cancelar"
+                            data-nl="Annuleren"
+                            data-da="Annuller">Cancelar</button>
+                    <button type="button" class="exit-btn-confirmar trad" onclick="confirmarSalida()"
+                            data-es="Salir ahora"
+                            data-en="Exit now"
+                            data-fr="Quitter maintenant"
+                            data-pt="Sair agora"
+                            data-nl="Nu afsluiten"
+                            data-da="Afslut nu">Salir ahora</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1643,6 +1902,355 @@
         });
         irAlPrincipioSinScrollSuave();
 
+        /* =========================================================
+           CONTROL DE ACCESO, REGISTRO Y RECUPERACIÓN
+           ========================================================= */
+        const USUARIOS_BASE = {
+            'saboresdeamerica.tv@gmail.com': {
+                password: 'sabores2026',
+                nombre: 'Sabores de América'
+            },
+            'invitado@larutadelsabor.com': {
+                password: '123456',
+                nombre: 'Invitado'
+            }
+        };
+
+        const USERS_STORAGE_KEY = 'lrs_usuarios_registrados';
+        const SESSION_KEY = 'lrs_usuario_sesion';
+
+        const MENSAJES_LOGIN_ERROR = {
+            es: 'Correo o contraseña incorrectos. Verifica tus datos.',
+            en: 'Incorrect email or password. Please check your details.',
+            fr: 'E-mail ou mot de passe incorrect. Vérifiez vos informations.',
+            pt: 'E-mail ou senha incorretos. Verifique seus dados.',
+            nl: 'Onjuist e-mailadres of wachtwoord. Controleer je gegevens.',
+            da: 'Forkert e-mail eller adgangskode. Tjek dine oplysninger.'
+        };
+
+        const MENSAJES_REGISTRO = {
+            existe: {
+                es: 'Ese correo ya está registrado. Intenta ingresar.',
+                en: 'That email is already registered. Try signing in.',
+                fr: 'Cet e-mail est déjà enregistré. Essayez de vous connecter.',
+                pt: 'Esse e-mail já está cadastrado. Tente entrar.',
+                nl: 'Dat e-mailadres is al geregistreerd. Probeer in te loggen.',
+                da: 'Den e-mail er allerede registreret. Prøv at logge ind.'
+            },
+            campos: {
+                es: 'Completa nombre, correo y contraseña (mínimo 4 caracteres).',
+                en: 'Fill in name, email, and password (at least 4 characters).',
+                fr: 'Remplissez le nom, l’e-mail et le mot de passe (min. 4 caractères).',
+                pt: 'Preencha nome, e-mail e senha (mínimo 4 caracteres).',
+                nl: 'Vul naam, e-mail en wachtwoord in (min. 4 tekens).',
+                da: 'Udfyld navn, e-mail og adgangskode (mindst 4 tegn).'
+            },
+            creado: {
+                es: 'Cuenta registrada. Ingresando...',
+                en: 'Account registered. Signing in...',
+                fr: 'Compte créé. Connexion...',
+                pt: 'Conta cadastrada. Entrando...',
+                nl: 'Account geregistreerd. Inloggen...',
+                da: 'Konto oprettet. Logger ind...'
+            }
+        };
+
+        const MENSAJES_RECUPERAR = {
+            noExiste: {
+                es: 'No encontramos ese correo registrado.',
+                en: 'We could not find that registered email.',
+                fr: 'Cet e-mail enregistré est introuvable.',
+                pt: 'Não encontramos esse e-mail cadastrado.',
+                nl: 'We konden dat geregistreerde e-mailadres niet vinden.',
+                da: 'Vi kunne ikke finde den registrerede e-mail.'
+            },
+            enviado: {
+                es: 'Enviamos instrucciones de recuperación a {email}.',
+                en: 'We sent recovery instructions to {email}.',
+                fr: 'Nous avons envoyé des instructions de récupération à {email}.',
+                pt: 'Enviamos instruções de recuperação para {email}.',
+                nl: 'We hebben herstelinstructies verzonden naar {email}.',
+                da: 'Vi har sendt gendannelsesinstruktioner til {email}.'
+            }
+        };
+
+        let urlDestinoPendiente = null;
+        let modoPopupLogin = 'login'; // 'login' | 'registro' | 'recuperar'
+
+        function obtenerUsuariosRegistrados() {
+            let extras = {};
+            try {
+                const raw = localStorage.getItem(USERS_STORAGE_KEY);
+                if (raw) extras = JSON.parse(raw) || {};
+            } catch (_) {}
+            return { ...USUARIOS_BASE, ...extras };
+        }
+
+        function guardarUsuarioRegistrado(email, usuarioObj) {
+            let extras = {};
+            try {
+                const raw = localStorage.getItem(USERS_STORAGE_KEY);
+                if (raw) extras = JSON.parse(raw) || {};
+            } catch (_) {}
+            extras[email] = usuarioObj;
+            try {
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(extras));
+            } catch (_) {}
+        }
+
+        function obtenerSesionActiva() {
+            try {
+                const raw = sessionStorage.getItem(SESSION_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function limpiarSesionActiva() {
+            try {
+                sessionStorage.removeItem(SESSION_KEY);
+            } catch (_) {}
+            renderizarUsuarioFooter();
+        }
+
+        function renderizarUsuarioFooter() {
+            const badge = document.getElementById('footer-user-badge');
+            if (!badge) return;
+            const sesion = obtenerSesionActiva();
+            if (sesion && sesion.nombre) {
+                badge.textContent = `👤 ${sesion.nombre}`;
+                badge.classList.add('visible');
+            } else {
+                badge.textContent = '';
+                badge.classList.remove('visible');
+            }
+        }
+
+        function esPaginaAtlas(href) {
+            return /atlas/i.test(href || '');
+        }
+
+        function actualizarTextosModoLogin() {
+            const subtituloEl = document.getElementById('login-popup-subtitulo');
+            const nombreField = document.getElementById('login-nombre-field');
+            const nombreInput = document.getElementById('login-nombre');
+            const passField = document.getElementById('login-password-field');
+            const passInput = document.getElementById('login-password');
+            const filaSecundaria = document.getElementById('login-fila-secundaria');
+            const btnCancelar = document.getElementById('btn-cancelar-login');
+            const btnSubmit = document.getElementById('btn-submit-login');
+            const btnToggleRegistro = document.getElementById('btn-modo-registro');
+            const btnToggleRecuperar = document.getElementById('btn-modo-recuperar');
+
+            const esRegistro = modoPopupLogin === 'registro';
+            const esRecuperar = modoPopupLogin === 'recuperar';
+
+            if (nombreField) nombreField.classList.toggle('visible', esRegistro);
+            if (nombreInput) nombreInput.required = esRegistro;
+
+            if (passField) passField.classList.toggle('visible', !esRecuperar);
+            if (passInput) passInput.required = !esRecuperar;
+
+            if (filaSecundaria) filaSecundaria.classList.toggle('oculto', modoPopupLogin !== 'login');
+            if (btnCancelar) btnCancelar.textContent = btnCancelar.getAttribute('data-' + idiomaActual) || 'Cancelar';
+
+            if (esRegistro) {
+                if (subtituloEl) subtituloEl.textContent = {
+                    es: 'Completa tus datos para registrarte y disfrutemos juntos',
+                    en: 'Fill in your details to sign up and let\'s enjoy together',
+                    fr: 'Remplissez vos informations pour vous inscrire et profitons ensemble',
+                    pt: 'Preencha seus dados para se cadastrar e vamos aproveitar juntos',
+                    nl: 'Vul je gegevens in om te registreren en laten we samen genieten',
+                    da: 'Udfyld dine oplysninger for at tilmelde dig, så lad os nyde det sammen'
+                }[idiomaActual] || 'Completa tus datos para registrarte y disfrutemos juntos';
+                if (btnSubmit) btnSubmit.textContent = {
+                    es: 'Registrarme', en: 'Register', fr: 'S’inscrire',
+                    pt: 'Cadastrar', nl: 'Registreren', da: 'Tilmeld'
+                }[idiomaActual] || 'Registrarme';
+            } else if (esRecuperar) {
+                if (subtituloEl) subtituloEl.textContent = {
+                    es: 'Ingresa tu correo registrado para recuperar tu contraseña',
+                    en: 'Enter your registered email to recover your password',
+                    fr: 'Entrez votre e-mail enregistré pour récupérer votre mot de passe',
+                    pt: 'Digite seu e-mail cadastrado para recuperar sua senha',
+                    nl: 'Voer je geregistreerde e-mailadres in om je wachtwoord te herstellen',
+                    da: 'Indtast din registrerede e-mail for at gendanne din adgangskode'
+                }[idiomaActual] || 'Ingresa tu correo registrado para recuperar tu contraseña';
+                if (btnSubmit) btnSubmit.textContent = {
+                    es: 'Enviar enlace', en: 'Send link', fr: 'Envoyer le lien',
+                    pt: 'Enviar link', nl: 'Link verzenden', da: 'Send link'
+                }[idiomaActual] || 'Enviar enlace';
+            } else {
+                if (subtituloEl) subtituloEl.textContent = subtituloEl.getAttribute('data-' + idiomaActual) || 'Ingresa tu correo registrado y disfrutemos juntos';
+                if (btnToggleRegistro) btnToggleRegistro.textContent = btnToggleRegistro.getAttribute('data-' + idiomaActual) || 'Registrarse';
+                if (btnToggleRecuperar) btnToggleRecuperar.textContent = btnToggleRecuperar.getAttribute('data-' + idiomaActual) || 'Recuperar contraseña';
+                if (btnSubmit) btnSubmit.textContent = btnSubmit.getAttribute('data-' + idiomaActual) || 'Ingresar';
+            }
+        }
+
+        function limpiarMensajesLogin() {
+            const errorEl = document.getElementById('login-error-msg');
+            const okEl = document.getElementById('login-ok-msg');
+            if (errorEl) { errorEl.classList.remove('visible'); errorEl.textContent = ''; }
+            if (okEl) { okEl.classList.remove('visible'); okEl.textContent = ''; }
+        }
+
+        function alternarModoRegistro() {
+            modoPopupLogin = modoPopupLogin === 'registro' ? 'login' : 'registro';
+            limpiarMensajesLogin();
+            actualizarTextosModoLogin();
+            const foco = modoPopupLogin === 'registro' ? document.getElementById('login-nombre') : document.getElementById('login-email');
+            if (foco) foco.focus();
+        }
+
+        function alternarModoRecuperar() {
+            modoPopupLogin = modoPopupLogin === 'recuperar' ? 'login' : 'recuperar';
+            limpiarMensajesLogin();
+            actualizarTextosModoLogin();
+            const emailEl = document.getElementById('login-email');
+            if (emailEl) emailEl.focus();
+        }
+
+        function abrirPopupLogin(href) {
+            urlDestinoPendiente = href;
+            modoPopupLogin = 'login';
+            const popup = document.getElementById('login-popup-overlay');
+            const nombreEl = document.getElementById('login-nombre');
+            const emailEl = document.getElementById('login-email');
+            const passEl = document.getElementById('login-password');
+
+            limpiarMensajesLogin();
+            if (nombreEl) nombreEl.value = '';
+            if (emailEl) emailEl.value = '';
+            if (passEl) passEl.value = '';
+            actualizarTextosModoLogin();
+            if (popup) popup.classList.add('visible');
+
+            setTimeout(() => {
+                if (emailEl) emailEl.focus();
+            }, 80);
+        }
+
+        function cerrarPopupLogin() {
+            const popup = document.getElementById('login-popup-overlay');
+            if (popup) popup.classList.remove('visible');
+            const nombreEl = document.getElementById('login-nombre');
+            const emailEl = document.getElementById('login-email');
+            const passEl = document.getElementById('login-password');
+            if (nombreEl) nombreEl.value = '';
+            if (emailEl) emailEl.value = '';
+            if (passEl) passEl.value = '';
+            modoPopupLogin = 'login';
+            limpiarMensajesLogin();
+            urlDestinoPendiente = null;
+        }
+
+        function iniciarSesionYRedirigir(email, nombre) {
+            const sesion = { email, nombre: nombre || email };
+            try {
+                sessionStorage.setItem(SESSION_KEY, JSON.stringify(sesion));
+            } catch (_) {}
+            renderizarUsuarioFooter();
+
+            const destino = urlDestinoPendiente;
+            cerrarPopupLogin();
+            if (destino) {
+                window.location.href = destino;
+            }
+        }
+
+        function validarLogin(e) {
+            e.preventDefault();
+            const nombreEl = document.getElementById('login-nombre');
+            const emailEl = document.getElementById('login-email');
+            const passEl = document.getElementById('login-password');
+            const errorEl = document.getElementById('login-error-msg');
+            const okEl = document.getElementById('login-ok-msg');
+
+            const nombre = nombreEl ? nombreEl.value.trim() : '';
+            const email = emailEl ? emailEl.value.trim().toLowerCase() : '';
+            const password = passEl ? passEl.value : '';
+            const usuarios = obtenerUsuariosRegistrados();
+
+            limpiarMensajesLogin();
+
+            if (modoPopupLogin === 'recuperar') {
+                if (!email || !usuarios[email]) {
+                    if (errorEl) {
+                        errorEl.textContent = MENSAJES_RECUPERAR.noExiste[idiomaActual] || MENSAJES_RECUPERAR.noExiste.es;
+                        errorEl.classList.add('visible');
+                    }
+                    return;
+                }
+                const tpl = MENSAJES_RECUPERAR.enviado[idiomaActual] || MENSAJES_RECUPERAR.enviado.es;
+                if (okEl) {
+                    okEl.textContent = tpl.replace('{email}', email);
+                    okEl.classList.add('visible');
+                }
+                return;
+            }
+
+            if (modoPopupLogin === 'registro') {
+                if (!nombre || !email || password.length < 4) {
+                    if (errorEl) {
+                        errorEl.textContent = MENSAJES_REGISTRO.campos[idiomaActual] || MENSAJES_REGISTRO.campos.es;
+                        errorEl.classList.add('visible');
+                    }
+                    return;
+                }
+                if (usuarios[email]) {
+                    if (errorEl) {
+                        errorEl.textContent = MENSAJES_REGISTRO.existe[idiomaActual] || MENSAJES_REGISTRO.existe.es;
+                        errorEl.classList.add('visible');
+                    }
+                    return;
+                }
+                guardarUsuarioRegistrado(email, { password, nombre });
+                if (okEl) {
+                    okEl.textContent = MENSAJES_REGISTRO.creado[idiomaActual] || MENSAJES_REGISTRO.creado.es;
+                    okEl.classList.add('visible');
+                }
+                setTimeout(() => iniciarSesionYRedirigir(email, nombre), 450);
+                return;
+            }
+
+            const usuario = usuarios[email];
+            if (usuario && usuario.password === password) {
+                iniciarSesionYRedirigir(email, usuario.nombre || email);
+            } else {
+                if (errorEl) {
+                    errorEl.textContent = MENSAJES_LOGIN_ERROR[idiomaActual] || MENSAJES_LOGIN_ERROR.es;
+                    errorEl.classList.add('visible');
+                }
+                if (passEl) {
+                    passEl.value = '';
+                    passEl.focus();
+                }
+            }
+        }
+
+        document.querySelectorAll('.modulo-card').forEach((card) => {
+            card.addEventListener('click', (e) => {
+                const href = card.getAttribute('href');
+                if (!href || esPaginaAtlas(href)) return;
+                if (obtenerSesionActiva()) return;
+                e.preventDefault();
+                abrirPopupLogin(href);
+            });
+        });
+
+        // Deslogueo automático al cerrar la pestaña/ventana (no al restaurar desde bfcache)
+        window.addEventListener('pagehide', (e) => {
+            if (!e.persisted) {
+                limpiarSesionActiva();
+            }
+        });
+        window.addEventListener('unload', limpiarSesionActiva);
+        window.addEventListener('DOMContentLoaded', renderizarUsuarioFooter);
+        window.addEventListener('pageshow', renderizarUsuarioFooter);
+        renderizarUsuarioFooter();
+
         let salidaTimeoutId = null;
 
         function limpiarSalidaTimeout() {
@@ -1670,6 +2278,7 @@
 
         function confirmarSalida() {
             limpiarSalidaTimeout();
+            limpiarSesionActiva();
             const popup = document.getElementById('exit-popup-overlay');
             if (popup) {
                 popup.classList.remove('visible');
@@ -1879,6 +2488,13 @@
             const inputWA = document.getElementById('wa-mensaje');
             if (inputWA && placeholdersWA[lang]) {
                 inputWA.placeholder = placeholdersWA[lang];
+            }
+            const errorEl = document.getElementById('login-error-msg');
+            if (errorEl && errorEl.classList.contains('visible')) {
+                errorEl.textContent = MENSAJES_LOGIN_ERROR[lang] || MENSAJES_LOGIN_ERROR.es;
+            }
+            if (document.getElementById('login-popup-overlay').classList.contains('visible')) {
+                actualizarTextosModoLogin();
             }
             mostrarMenuChat();
             actualizarRelojArgentina();
@@ -2093,12 +2709,13 @@
         window.addEventListener('blur', detenerDesplazamientoContinuo);
 
         document.addEventListener('keydown', (e) => {
-            const tag = document.activeElement ? document.activeElement.tagName : '';
-            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
             if (e.key === 'Escape') {
+                cerrarPopupLogin();
                 cancelarSalida();
                 return;
             }
+            const tag = document.activeElement ? document.activeElement.tagName : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
             if (e.key === 'ArrowLeft') moverCarrusel(-1);
             if (e.key === 'ArrowRight') moverCarrusel(1);
         });
@@ -2106,6 +2723,12 @@
         document.getElementById('exit-popup-overlay').addEventListener('click', (e) => {
             if (e.target.id === 'exit-popup-overlay') {
                 cancelarSalida();
+            }
+        });
+
+        document.getElementById('login-popup-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'login-popup-overlay') {
+                cerrarPopupLogin();
             }
         });
 
