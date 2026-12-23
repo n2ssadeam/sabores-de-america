@@ -326,9 +326,6 @@
         .btn-salir:hover { background-color: var(--colibri-naranja); border-bottom-color: #b8440e; transform: translateY(-1px); }
         .btn-salir:active { transform: scale(0.97); }
 
-        .footer-user-badge { display: none; align-items: center; gap: 6px; padding: 6px 12px; background-color: var(--header-bg-claro); color: var(--colibri-esmeralda); border: 2px solid var(--colibri-verde); border-radius: 7px; font-family: 'Fredoka', sans-serif; font-size: 0.92em; font-weight: 700; white-space: nowrap; box-shadow: 0 2px 6px rgba(0, 122, 94, 0.14); }
-        .footer-user-badge.visible { display: inline-flex; }
-
         .exit-popup-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background-color: rgba(27, 77, 62, 0.55); backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 20px; }
         .exit-popup-overlay.visible { display: flex; animation: fadeInOverlay 0.25s ease-out; }
 
@@ -657,7 +654,6 @@
                       data-nl="Afsluiten"
                       data-da="Afslut">Salir</span>
             </button>
-            <span class="footer-user-badge" id="footer-user-badge" aria-live="polite"></span>
         </div>
 
         <div class="footer-center-content">
@@ -779,7 +775,7 @@
                            data-pt="Senha"
                            data-nl="Wachtwoord"
                            data-da="Adgangskode">Contraseña</label>
-                    <input type="password" id="login-password" class="login-input" placeholder="••••••••" autocomplete="current-password" required>
+                    <input type="password" id="login-password" class="login-input" placeholder="••••••••" autocomplete="current-password" onfocus="this.placeholder=''" onblur="if(!this.value)this.placeholder='••••••••'" required>
                 </div>
 
                 <p class="login-error" id="login-error-msg"></p>
@@ -1076,7 +1072,6 @@
         }
 
         function renderizarUsuarioFooter() {
-            const badge = document.getElementById('footer-user-badge');
             const card = document.getElementById('user-session-card');
             const nameEl = document.getElementById('user-session-name');
             const lastEl = document.getElementById('user-session-last');
@@ -1085,10 +1080,6 @@
                 const etiqueta = usuarioFirebaseActual.displayName || usuarioFirebaseActual.email;
                 const ultimo = formatearUltimoLogin(usuarioFirebaseActual);
 
-                if (badge) {
-                    badge.textContent = `👤 ${etiqueta}`;
-                    badge.classList.add('visible');
-                }
                 if (card && nameEl && lastEl) {
                     nameEl.textContent = `👤 ${etiqueta}`;
                     const prefijo = {
@@ -1102,16 +1093,10 @@
                     lastEl.textContent = ultimo ? `${prefijo}${ultimo}` : '';
                     card.classList.add('visible');
                 }
-            } else {
-                if (badge) {
-                    badge.textContent = '';
-                    badge.classList.remove('visible');
-                }
-                if (card && nameEl && lastEl) {
-                    nameEl.textContent = '';
-                    lastEl.textContent = '';
-                    card.classList.remove('visible');
-                }
+            } else if (card && nameEl && lastEl) {
+                nameEl.textContent = '';
+                lastEl.textContent = '';
+                card.classList.remove('visible');
             }
         }
 
@@ -1216,7 +1201,10 @@
             limpiarMensajesLogin();
             if (nombreEl) nombreEl.value = '';
             if (emailEl) emailEl.value = '';
-            if (passEl) passEl.value = '';
+            if (passEl) {
+                passEl.value = '';
+                passEl.placeholder = '••••••••';
+            }
             actualizarTextosModoLogin();
             if (popup) popup.classList.add('visible');
 
@@ -1233,7 +1221,10 @@
             const passEl = document.getElementById('login-password');
             if (nombreEl) nombreEl.value = '';
             if (emailEl) emailEl.value = '';
-            if (passEl) passEl.value = '';
+            if (passEl) {
+                passEl.value = '';
+                passEl.placeholder = '••••••••';
+            }
             modoPopupLogin = 'login';
             limpiarMensajesLogin();
             urlDestinoPendiente = null;
@@ -1314,6 +1305,7 @@
                 mostrarError(traducirErrorFirebase(err, idiomaActual));
                 if (passEl && modoPopupLogin === 'login') {
                     passEl.value = '';
+                    passEl.placeholder = '••••••••';
                     passEl.focus();
                 }
             } finally {
