@@ -56,7 +56,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 3.5%;
+            padding: 8px 3.5%;
             background-color: var(--header-bg-claro);
             border-top: 3px solid var(--header-borde-claro);
             border-bottom: 2px solid var(--colibri-naranja);
@@ -65,8 +65,8 @@
         }
 
         .logo-left {
-            height: 92px;
-            width: 92px;
+            height: 86px;
+            width: 86px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid var(--colibri-verde);
@@ -98,9 +98,7 @@
             justify-content: center;
         }
 
-        .header-title-link:hover {
-            transform: scale(1.03);
-        }
+        .header-title-link:hover { transform: scale(1.03); }
 
         .header-title {
             font-family: 'Fredoka', sans-serif;
@@ -231,11 +229,67 @@
             .modulos-track { transition: none !important; }
         }
 
-        .youtube-banner-section { flex-shrink: 0; padding: 8px 4% 4px 4%; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; text-align: center; }
-        .youtube-banner { display: flex; align-items: center; justify-content: center; gap: 14px; background-color: #ffffff; border: 2px solid var(--colibri-borde); border-bottom: 3px solid #FF0000; border-radius: 13px; padding: 7px 16px; text-decoration: none; color: #263238; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; flex-shrink: 0; }
+        .top-secondary-wrap {
+            flex-shrink: 0;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 5px 3% 2px 3%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+        .youtube-banner-section {
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            text-align: center;
+        }
+        .youtube-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background-color: #ffffff;
+            border: 2px solid var(--colibri-borde);
+            border-bottom: 3px solid #FF0000;
+            border-radius: 14px;
+            padding: 9px 18px;
+            text-decoration: none;
+            color: #263238;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.09);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
         .youtube-banner:hover { transform: translateY(-2px); border-color: #FF0000; box-shadow: 0 6px 14px rgba(255, 0, 0, 0.16); }
-        .chongui-box { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 12px; text-align: center; }
-        .chongui-side-img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background-color: #ffffff; border: 3px solid var(--colibri-verde); box-shadow: 0 4px 12px rgba(0, 122, 94, 0.22); flex-shrink: 0; transform-origin: center bottom; animation: campanilleoChongui 2.8s ease-in-out infinite; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        .chongui-box {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .chongui-side-img {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #ffffff;
+            border: 3px solid var(--colibri-verde);
+            box-shadow: 0 4px 12px rgba(0, 122, 94, 0.22);
+            flex-shrink: 0;
+            transform-origin: center bottom;
+            animation: campanilleoChongui 2.8s ease-in-out infinite;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
         .chongui-side-img:hover { border-color: var(--colibri-naranja); box-shadow: 0 6px 14px rgba(242, 101, 34, 0.26); }
 
         @keyframes campanilleoChongui {
@@ -247,9 +301,38 @@
             60% { transform: rotate(0deg) scale(1); }
         }
 
-        .chongui-leyenda { background-color: #ffffff; border: 1.5px solid var(--colibri-borde); border-bottom: 3px solid var(--colibri-naranja); border-radius: 11px; padding: 7px 14px; font-size: 0.84em; font-weight: bold; line-height: 1.3; color: var(--colibri-esmeralda); box-shadow: 0 2px 8px rgba(0, 122, 94, 0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; }
+        .chongui-leyenda {
+            background-color: #ffffff;
+            border: 1.5px solid var(--colibri-borde);
+            border-bottom: 3px solid var(--colibri-naranja);
+            border-radius: 12px;
+            padding: 8px 15px;
+            font-size: 0.88em;
+            font-weight: bold;
+            line-height: 1.28;
+            color: var(--colibri-esmeralda);
+            box-shadow: 0 2px 8px rgba(0, 122, 94, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 2px;
+            flex-shrink: 0;
+        }
         .chongui-linea-1 { white-space: nowrap; }
-        .chongui-linea-2 { display: block; font-size: 1.05em; }
+        .chongui-linea-2 { display: block; font-size: 1.06em; white-space: nowrap; }
+
+        .auth-bar-center {
+            display: inline-flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 6px;
+            margin-bottom: 2px;
+        }
 
         .user-session-card {
             display: none;
@@ -261,9 +344,9 @@
             border: 1.5px solid var(--colibri-verde);
             border-bottom: 3px solid var(--colibri-turquesa);
             border-radius: 9px;
-            padding: 5px 11px;
-            font-size: 0.8em;
-            line-height: 1.25;
+            padding: 4px 12px;
+            font-size: 0.78em;
+            line-height: 1.22;
             color: var(--colibri-esmeralda);
             box-shadow: 0 2px 6px rgba(0, 122, 94, 0.14);
             gap: 1px;
@@ -284,47 +367,65 @@
             white-space: nowrap;
         }
 
-        .youtube-logo-svg { width: 38px; height: 26px; flex-shrink: 0; }
+        .youtube-logo-svg { width: 40px; height: 28px; flex-shrink: 0; }
         .youtube-info { display: flex; flex-direction: column; align-items: center; text-align: center; }
-        .youtube-cta { font-size: 0.92em; font-weight: 600; color: #455A64; margin-bottom: 2px; }
-        .youtube-channel-name { font-size: 1.12em; font-weight: bold; color: var(--colibri-naranja); }
+        .youtube-cta { font-size: 0.94em; font-weight: 600; color: #455A64; margin-bottom: 1px; white-space: nowrap; }
+        .youtube-channel-name { font-size: 1.14em; font-weight: bold; color: var(--colibri-naranja); white-space: nowrap; }
         .youtube-handle { font-size: 0.88em; font-weight: normal; color: var(--colibri-verde); }
 
-        .main-content-area { position: relative; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 2%; width: 100%; box-sizing: border-box; margin: 0 auto; flex: 1 1 auto; min-height: 0; align-self: stretch; overflow: hidden; }
+        .main-content-area { position: relative; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2px 2%; width: 100%; box-sizing: border-box; margin: 0 auto; flex: 1 1 auto; min-height: 0; align-self: stretch; overflow: hidden; }
         .modulos-carousel-wrapper { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; max-width: 1280px; box-sizing: border-box; }
 
         .carousel-arrow { flex: 0 0 64px; width: 64px; height: 84px; border: none; border-radius: 0; background: transparent; color: var(--colibri-esmeralda); font-family: 'Fredoka', sans-serif; font-size: 3.8em; font-weight: 700; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: none; text-shadow: 0 3px 10px rgba(0, 122, 94, 0.22); transition: transform 0.22s ease, color 0.22s ease, text-shadow 0.22s ease; user-select: none; -webkit-user-select: none; touch-action: manipulation; padding: 0 0 6px 0; }
         .carousel-arrow:hover { transform: scale(1.2); color: var(--colibri-naranja); text-shadow: 0 4px 14px rgba(242, 101, 34, 0.32); }
         .carousel-arrow:active { transform: scale(0.95); }
 
-        .modulos-viewport { overflow: hidden; padding: 6px 0; box-sizing: border-box; flex: 0 0 auto; }
+        .modulos-viewport { overflow: hidden; padding: 7px 0 5px 0; box-sizing: border-box; flex: 0 0 auto; }
         .modulos-track { display: flex; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: var(--card-gap); box-sizing: border-box; will-change: transform; transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
         .modulos-track.sin-transicion { transition: none !important; }
 
-        .modulo-card { flex: 0 0 var(--card-ancho); width: var(--card-ancho); min-height: 205px; box-sizing: border-box; background: var(--card-fondo) !important; background-color: #FFF0B8 !important; border: 2px solid #E2B857; border-top: 4px solid var(--colibri-verde); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; box-shadow: 0 4px 12px rgba(0, 122, 94, 0.14); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; text-decoration: none; color: inherit; }
+        .modulo-card { flex: 0 0 var(--card-ancho); width: var(--card-ancho); min-height: 215px; box-sizing: border-box; background: var(--card-fondo) !important; background-color: var(--card-fondo) !important; border: 2px solid #E2B857; border-top: 4px solid var(--colibri-verde); border-radius: 12px; padding: 15px 13px 11px 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; box-shadow: 0 4px 12px rgba(0, 122, 94, 0.14); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; text-decoration: none; color: inherit; }
         .modulo-card:hover { transform: translateY(-3px); border-color: var(--colibri-naranja); border-top-color: var(--colibri-naranja); box-shadow: 0 8px 18px rgba(230, 81, 0, 0.16); }
 
-        .modulo-logo-box { width: 100%; height: 140px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .modulo-logo-img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; display: block; user-select: none; mix-blend-mode: multiply; background: transparent; filter: contrast(1.06); transition: transform 0.2s ease; }
-        .modulo-logo-img--redondo { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; mix-blend-mode: normal; border: 3px solid var(--colibri-verde); box-shadow: 0 4px 10px rgba(0, 122, 94, 0.2); }
+        .modulo-logo-box { width: 100%; height: 138px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; z-index: 1; background-color: var(--card-fondo); border-radius: 10px; overflow: hidden; }
+        .modulo-logo-img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; display: block; user-select: none; mix-blend-mode: multiply; background-color: transparent; filter: contrast(1.06); transition: transform 0.2s ease; }
+        .modulo-logo-img--redondo { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; mix-blend-mode: normal; background-color: var(--card-fondo); border: 3px solid var(--colibri-verde); box-shadow: 0 4px 10px rgba(0, 122, 94, 0.2); }
         .modulo-logo-img--detodounpoco { transform: scale(1.07); }
         .modulo-card:hover .modulo-logo-img { transform: scale(1.04); }
         .modulo-card:hover .modulo-logo-img--detodounpoco { transform: scale(1.10); }
 
-        .modulo-video-wrapper { width: 100%; max-width: 300px; height: 140px; overflow: hidden; border-radius: 10px; flex-shrink: 0; background: transparent; transition: transform 0.2s ease; }
-        .modulo-video { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; pointer-events: none; mix-blend-mode: multiply; background: transparent; filter: contrast(1.05); }
-        .modulo-card:hover .modulo-video-wrapper { transform: scale(1.04); }
+        .modulo-video-wrapper { position: relative; z-index: 1; width: 100%; max-width: 340px; height: 138px; overflow: hidden; border-radius: 10px; flex-shrink: 0; background-color: var(--card-fondo); transform-origin: center top; transition: transform 0.2s ease; }
+        .modulo-video { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; pointer-events: none; mix-blend-mode: multiply; background-color: transparent; filter: contrast(1.05); }
+        .modulo-card:hover .modulo-video-wrapper { transform: scale(1.02); }
 
-        .modulo-desc { font-size: 0.86em; font-weight: 600; line-height: 1.28; color: var(--colibri-esmeralda); margin: 0; }
-        .modulo-title-inline { font-family: 'Fredoka', sans-serif; font-size: 1.05em; font-weight: 700; line-height: 1.15; color: var(--colibri-naranja); margin: 0; letter-spacing: 0.4px; }
-        .modulo-desc-group { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+        .modulo-desc { position: relative; z-index: 2; font-size: 0.85em; font-weight: 600; line-height: 1.25; color: var(--colibri-esmeralda); margin: 0; }
+        .modulo-title-inline { font-family: 'Fredoka', sans-serif; font-size: 1.04em; font-weight: 700; line-height: 1.15; color: var(--colibri-naranja); margin: 0; letter-spacing: 0.4px; }
+        .modulo-desc-group { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 2px; }
 
-        .main-footer { flex-shrink: 0; position: relative; z-index: 900; width: 100%; box-sizing: border-box; background-color: var(--footer-bg-verde); border-top: 2px solid var(--colibri-naranja); box-shadow: 0 -4px 14px rgba(38, 50, 56, 0.12); text-align: center; padding: 8px 3.5%; font-size: 0.8em; font-weight: 600; line-height: 1.35; color: #1B4D3E; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
-        .footer-exit-wrapper { grid-column: 1; justify-self: start; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .main-footer { flex-shrink: 0; position: relative; z-index: 900; width: 100%; box-sizing: border-box; background-color: var(--footer-bg-verde); border-top: 2px solid var(--colibri-naranja); box-shadow: 0 -4px 14px rgba(38, 50, 56, 0.12); text-align: center; padding: 6px 3.5%; font-size: 0.8em; font-weight: 600; line-height: 1.35; color: #1B4D3E; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; }
+        .footer-exit-wrapper { grid-column: 1; justify-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 
-        .btn-salir { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background-color: var(--colibri-verde); color: #ffffff; text-decoration: none; font-family: 'Fredoka', sans-serif; font-size: 0.95em; font-weight: 600; border: none; border-radius: 7px; border-bottom: 3px solid var(--colibri-esmeralda); box-shadow: 0 2px 6px rgba(0, 122, 94, 0.2); transition: background-color 0.2s, transform 0.15s; white-space: nowrap; cursor: pointer; }
+        .btn-salir, .btn-ingresar {
+            display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+            color: #ffffff; text-decoration: none; font-family: 'Fredoka', sans-serif;
+            font-size: 0.92em; font-weight: 600; border: none; border-radius: 7px;
+            transition: background-color 0.2s, transform 0.15s; white-space: nowrap; cursor: pointer;
+        }
+        .btn-salir {
+            background-color: var(--colibri-verde);
+            border-bottom: 3px solid var(--colibri-esmeralda);
+            box-shadow: 0 2px 6px rgba(0, 122, 94, 0.2);
+        }
         .btn-salir:hover { background-color: var(--colibri-naranja); border-bottom-color: #b8440e; transform: translateY(-1px); }
         .btn-salir:active { transform: scale(0.97); }
+
+        .btn-ingresar {
+            background-color: var(--colibri-turquesa);
+            border-bottom: 3px solid #006f87;
+            box-shadow: 0 2px 6px rgba(0, 153, 184, 0.24);
+        }
+        .btn-ingresar:hover { background-color: var(--colibri-naranja); border-bottom-color: #b8440e; transform: translateY(-1px); }
+        .btn-ingresar:active { transform: scale(0.97); }
 
         .exit-popup-overlay { display: none; position: fixed; inset: 0; z-index: 9999; background-color: rgba(27, 77, 62, 0.55); backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 20px; }
         .exit-popup-overlay.visible { display: flex; animation: fadeInOverlay 0.25s ease-out; }
@@ -372,30 +473,32 @@
         .footer-redes-block { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center; gap: 12px; }
         .footer-redes-leyenda { color: #1B4D3E; font-size: 1.12em; font-weight: 700; text-align: center; }
         .footer-redes-img { height: 46px; width: auto; border-radius: 8px; object-fit: contain; }
-        .footer-contacto-linea { display: flex; align-items: center; justify-content: center; text-align: center; gap: 7px; color: #1B4D3E; font-size: 1.02em; font-weight: 700; }
+        .footer-contacto-linea { display: inline-flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: flex-start; text-align: left; gap: 7px; color: #1B4D3E; font-size: 1.02em; font-weight: 700; white-space: nowrap; }
         .footer-envelope-svg { width: 22px; height: 16px; flex-shrink: 0; display: inline-block; }
-        .footer-contacto-link { color: #1B4D3E; font-weight: 700; text-decoration: underline; }
+        .footer-contacto-link { color: #1B4D3E; font-weight: 700; text-decoration: underline; white-space: nowrap; }
         .footer-contacto-link:hover { color: #000000; }
 
         .whatsapp-widget { grid-column: 3; justify-self: end; align-self: center; position: static; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; }
-        .whatsapp-chat-box { display: none; position: fixed; right: 24px; bottom: 120px; z-index: 2000; width: 330px; max-width: calc(100vw - 32px); background-color: #ffffff; border-radius: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); overflow: hidden; border: 2px solid var(--colibri-borde); animation: aparecerChat 0.22s ease-out; }
+        .whatsapp-chat-box { display: none; position: fixed; right: 24px; top: var(--wa-top, 118px); z-index: 2000; width: 336px; max-width: calc(100vw - 32px); max-height: calc(100dvh - var(--wa-top, 118px) - 24px); background-color: #ffffff; border-radius: 16px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); overflow: hidden; border: 2px solid var(--colibri-borde); animation: aparecerChat 0.22s ease-out; }
         .whatsapp-chat-box.abierto { display: flex; flex-direction: column; }
 
-        @keyframes aparecerChat { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes aparecerChat { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-        .wa-body { position: relative; background-color: #ECE5DD; padding: 14px; min-height: 170px; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; justify-content: flex-start; }
-        .wa-close { position: sticky; top: 0; align-self: flex-end; background: rgba(255, 255, 255, 0.9); border: none; border-radius: 50%; width: 26px; height: 26px; color: #263238; font-size: 1.15em; cursor: pointer; line-height: 1; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-bottom: -26px; z-index: 2; }
+        .wa-body { position: relative; background-color: #ECE5DD; padding: 14px; min-height: 170px; flex: 1 1 auto; max-height: none; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; justify-content: flex-start; }
         .wa-bubble { background-color: #ffffff; color: #263238; padding: 12px 14px; border-radius: 12px; font-size: 0.85em; line-height: 1.45; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); max-width: 94%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
-        .wa-bubble-logo { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; background-color: #FFF9E6; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16); }
+        .wa-bubble-logo { width: 86px; height: 86px; border-radius: 50%; object-fit: cover; background-color: #FFF9E6; border: 3px solid var(--colibri-verde); box-shadow: 0 4px 10px rgba(0, 122, 94, 0.2); }
         .wa-menu-lista { display: flex; flex-direction: column; gap: 7px; width: 100%; }
-        .wa-menu-btn { width: 100%; text-align: left; background-color: #ffffff; color: #1B4D3E; border: 1.5px solid var(--colibri-turquesa); border-radius: 9px; padding: 8px 11px; font-family: inherit; font-size: 0.82em; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.12s; }
+        .wa-menu-btn { width: 100%; text-align: left; background-color: #ffffff; color: #1B4D3E; border: 1.5px solid var(--colibri-turquesa); border-radius: 9px; padding: 8px 11px; font-family: inherit; font-size: 0.82em; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.12s; display: flex; flex-direction: column; gap: 2px; }
         .wa-menu-btn:hover { background-color: var(--colibri-esmeralda); border-color: var(--colibri-esmeralda); color: #ffffff; transform: translateY(-1px); }
+        .wa-menu-btn:hover .wa-menu-desc { color: #E8F5E9; }
+        .wa-menu-desc { font-size: 0.88em; font-weight: 500; color: #455A64; line-height: 1.25; }
         .wa-menu-btn.salir { border-color: var(--colibri-naranja); color: #b8440e; }
         .wa-menu-btn.salir:hover { background-color: var(--colibri-naranja); border-color: var(--colibri-naranja); color: #ffffff; }
-        .wa-respuesta-box { background-color: #ffffff; color: #263238; padding: 11px 13px; border-radius: 12px; font-size: 0.84em; line-height: 1.45; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); display: flex; flex-direction: column; gap: 9px; }
+        .wa-respuesta-box { background-color: #ffffff; color: #263238; padding: 13px 14px; border-radius: 12px; font-size: 0.85em; line-height: 1.45; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+        .wa-respuesta-logo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; background-color: #FFF9E6; border: 3px solid var(--colibri-verde); box-shadow: 0 4px 10px rgba(0, 122, 94, 0.2); }
         .wa-volver-menu-btn { align-self: flex-start; background-color: #e8f5e9; color: var(--colibri-esmeralda); border: 1px solid var(--colibri-verde); border-radius: 7px; padding: 5px 10px; font-family: inherit; font-size: 0.78em; font-weight: 700; cursor: pointer; }
         .wa-volver-menu-btn:hover { background-color: var(--colibri-verde); color: #ffffff; }
-        .wa-footer { background-color: #F0F0F0; padding: 10px; display: flex; gap: 8px; align-items: center; }
+        .wa-footer { background-color: #F0F0F0; padding: 10px; display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
         .wa-input { flex: 1; border: 1px solid #cccccc; border-radius: 20px; padding: 8px 14px; font-size: 0.85em; font-family: inherit; outline: none; }
         .wa-input:focus { border-color: var(--whatsapp-verde); }
         .wa-send-btn { background-color: var(--whatsapp-verde); color: #ffffff; border: none; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: background-color 0.2s, transform 0.15s; }
@@ -412,7 +515,7 @@
             66% { transform: scale(1); }
         }
 
-        .wa-float-logo { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; border: none; background-color: #FFF9E6; flex-shrink: 0; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2); }
+        .wa-float-logo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: none; background-color: #FFF9E6; flex-shrink: 0; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2); }
         .wa-float-badge { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.28em; color: #111111; letter-spacing: 0.2px; }
 
         @media (max-width: 1240px) { .header-subtitle { font-size: clamp(1rem, 1.48vw, 1.38rem); } }
@@ -423,22 +526,25 @@
             .header-subtitle { white-space: normal; font-size: clamp(0.88rem, 2.8vw, 1.15rem); }
             .header-right-column { align-items: center; }
             .desk-clock-date { white-space: normal; text-align: center; }
-            .youtube-banner-section { flex-direction: column; gap: 10px; }
-            .youtube-banner { flex-direction: column; text-align: center; padding: 10px 14px; }
+            .youtube-banner-section { flex-direction: column; flex-wrap: wrap; align-items: center; gap: 12px; }
+            .youtube-banner { flex-direction: column; text-align: center; padding: 10px 14px; white-space: normal; }
+            .youtube-cta, .youtube-channel-name { white-space: normal; }
             .youtube-info { text-align: center; }
-            .chongui-box { flex-direction: column; max-width: 100%; justify-content: center; }
-            .chongui-linea-1 { white-space: normal; }
+            .chongui-box { flex-direction: column; flex-wrap: wrap; max-width: 100%; justify-content: center; }
+            .chongui-linea-1, .chongui-linea-2 { white-space: normal; }
+            .auth-bar-center { flex-wrap: wrap; margin-top: 4px; margin-bottom: 2px; }
             .main-content-area { padding: 6px 2% 12px 2%; }
             .modulos-carousel-wrapper { gap: 8px; }
             .carousel-arrow { flex: 0 0 44px; width: 44px; height: 64px; font-size: 2.9em; padding-bottom: 4px; }
-            .modulo-card { min-height: 185px; padding: 10px; }
-            .modulo-logo-box, .modulo-video-wrapper { height: 126px; }
+            .modulo-card { min-height: 215px; padding: 15px 12px 11px 12px; gap: 10px; }
+            .modulo-logo-box, .modulo-video-wrapper { height: 140px; }
             .main-footer { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
-            .footer-exit-wrapper { justify-self: center; justify-content: center; }
+            .footer-exit-wrapper { justify-self: center; align-items: center; justify-content: center; }
+            .footer-contacto-linea { justify-content: center; text-align: center; white-space: normal; flex-wrap: wrap; }
             .user-session-card { align-items: center; text-align: center; }
-            .footer-center-content, .footer-redes-block, .footer-contacto-linea { width: 100%; align-items: center; justify-content: center; text-align: center; }
+            .footer-center-content, .footer-redes-block { width: 100%; align-items: center; justify-content: center; text-align: center; }
             .whatsapp-widget { justify-self: center; align-self: center; align-items: center; margin-top: 0; }
-            .whatsapp-chat-box { right: 16px; bottom: 200px; width: 295px; }
+            .whatsapp-chat-box { right: 16px; width: 295px; }
             .exit-popup-card { padding: 22px 20px; }
         }
     </style>
@@ -500,43 +606,73 @@
         </div>
     </header>
 
-    <section class="youtube-banner-section">
-        <a href="https://www.youtube.com/@saboresdeamerica-tv" target="_blank" rel="noopener noreferrer" class="youtube-banner">
-            <svg class="youtube-logo-svg" viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg" aria-label="YouTube">
-                <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"/>
-                <path d="M 45,24 27,14 27,34" fill="#FFFFFF"/>
-            </svg>
-            <div class="youtube-info">
-                <span class="youtube-cta trad"
-                      data-es="Síguenos en nuestro canal oficial de YouTube"
-                      data-en="Follow us on our official YouTube channel"
-                      data-fr="Suivez-nous sur notre chaîne YouTube officielle"
-                      data-pt="Siga-nos em nosso canal oficial do YouTube"
-                      data-nl="Volg ons op ons officiële YouTube-kanaal"
-                      data-da="Følg os på vores officielle YouTube-kanal">Síguenos en nuestro canal oficial de YouTube</span>
-                <span class="youtube-channel-name">Sabores de América <span class="youtube-handle">(@saboresdeamerica-tv)</span></span>
+    <div class="top-secondary-wrap">
+        <section class="youtube-banner-section">
+            <a href="https://www.youtube.com/@saboresdeamerica-tv" target="_blank" rel="noopener noreferrer" class="youtube-banner">
+                <svg class="youtube-logo-svg" viewBox="0 0 68 48" xmlns="http://www.w3.org/2000/svg" aria-label="YouTube">
+                    <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"/>
+                    <path d="M 45,24 27,14 27,34" fill="#FFFFFF"/>
+                </svg>
+                <div class="youtube-info">
+                    <span class="youtube-cta trad"
+                          data-es="Síguenos en nuestro canal oficial de YouTube"
+                          data-en="Follow us on our official YouTube channel"
+                          data-fr="Suivez-nous sur notre chaîne YouTube officielle"
+                          data-pt="Siga-nos em nosso canal oficial do YouTube"
+                          data-nl="Volg ons op ons officiële YouTube-kanaal"
+                          data-da="Følg os på vores officielle YouTube-kanal">Síguenos en nuestro canal oficial de YouTube</span>
+                    <span class="youtube-channel-name">Sabores de América <span class="youtube-handle">(@saboresdeamerica-tv)</span></span>
+                </div>
+            </a>
+
+            <div class="chongui-box">
+                <img src="Chongui Bell.png" alt="Chongui Bell" class="chongui-side-img">
+                <div class="chongui-leyenda">
+                    <span class="chongui-linea-1 trad"
+                          data-es="¡¡¡ Chongui Bell te avisa para que no te pierdas nada !!!"
+                          data-en="¡ Chongui Bell lets you know so you don't miss a thing !"
+                          data-fr="¡ Chongui Bell te prévient pour que tu ne rien manques !"
+                          data-pt="¡ Chongui Bell avisa você para não perder nada !"
+                          data-nl="¡ Chongui Bell laat het je weten zodat je niets mist !"
+                          data-da="¡ Chongui Bell giver dig besked, så du ikke går glip af noget !">¡¡¡ Chongui Bell te avisa para que no te pierdas nada !!!</span>
+                    <span class="chongui-linea-2 trad"
+                          data-es="Activa la campana"
+                          data-en="Ring the bell"
+                          data-fr="Active la cloche"
+                          data-pt="Ative o sino"
+                          data-nl="Zet de bel aan"
+                          data-da="Slå klokken til">Activa la campana</span>
+                </div>
             </div>
-        </a>
-        <div class="chongui-box">
-            <img src="Chongui Bell.png" alt="Chongui Bell" class="chongui-side-img">
-            <div class="chongui-leyenda">
-                <span class="chongui-linea-1 trad"
-                      data-es="¡¡¡ Chongui Bell te avisa para que no te pierdas nada !!!"
-                      data-en="¡ Chongui Bell lets you know so you don't miss a thing !"
-                      data-fr="¡ Chongui Bell te prévient pour que tu ne rien manques !"
-                      data-pt="¡ Chongui Bell avisa você para não perder nada !"
-                      data-nl="¡ Chongui Bell laat het je weten zodat je niets mist !"
-                      data-da="¡ Chongui Bell giver dig besked, så du ikke går glip af noget !">¡¡¡ Chongui Bell te avisa para que no te pierdas nada !!!</span>
-                <span class="chongui-linea-2 trad"
-                      data-es="Activa la campana"
-                      data-en="Ring the bell"
-                      data-fr="Active la cloche"
-                      data-pt="Ative o sino"
-                      data-nl="Zet de bel aan"
-                      data-da="Slå klokken til">Activa la campana</span>
+        </section>
+
+        <div class="auth-bar-center">
+            <button type="button" class="btn-salir" id="btn-salir" onclick="salirDelSitio()" aria-label="Salir">
+                <span aria-hidden="true">←</span>
+                <span class="trad"
+                      data-es="Salir"
+                      data-en="Exit"
+                      data-fr="Quitter"
+                      data-pt="Sair"
+                      data-nl="Afsluiten"
+                      data-da="Afslut">Salir</span>
+            </button>
+            <button type="button" class="btn-ingresar" id="btn-ingresar" onclick="abrirPopupLogin(null)" aria-label="Ingresar">
+                <span aria-hidden="true">→</span>
+                <span class="trad"
+                      data-es="Ingresar"
+                      data-en="Sign in"
+                      data-fr="Entrer"
+                      data-pt="Entrar"
+                      data-nl="Inloggen"
+                      data-da="Log ind">Ingresar</span>
+            </button>
+            <div class="user-session-card" id="user-session-card" aria-live="polite">
+                <span class="user-session-name" id="user-session-name"></span>
+                <span class="user-session-last" id="user-session-last"></span>
             </div>
         </div>
-    </section>
+    </div>
 
     <main class="main-content-area" id="seccion-tarjetas">
         <div class="modulos-carousel-wrapper" id="modulos-carousel-wrapper">
@@ -571,7 +707,7 @@
                     </a>
 
                     <a href="vocesdelacocina.html" class="modulo-card" style="background-color: #FFF0B8;">
-                        <div class="modulo-video-wrapper" style="background: transparent;">
+                        <div class="modulo-video-wrapper">
                             <video id="video-voces-america" class="modulo-video" autoplay muted loop playsinline preload="auto" poster="Voces_de_America.png" aria-label="Voces de América">
                                 <source src="voces.mp4" type="video/mp4">
                             </video>
@@ -641,19 +777,19 @@
 
     <footer class="main-footer">
         <div class="footer-exit-wrapper">
-            <button type="button" class="btn-salir" onclick="salirDelSitio()" aria-label="Salir">
-                <span aria-hidden="true">←</span>
+            <div class="footer-contacto-linea">
                 <span class="trad"
-                      data-es="Salir"
-                      data-en="Exit"
-                      data-fr="Quitter"
-                      data-pt="Sair"
-                      data-nl="Afsluiten"
-                      data-da="Afslut">Salir</span>
-            </button>
-            <div class="user-session-card" id="user-session-card" aria-live="polite">
-                <span class="user-session-name" id="user-session-name"></span>
-                <span class="user-session-last" id="user-session-last"></span>
+                      data-es="Escribinos"
+                      data-en="Write to us"
+                      data-fr="Écrivez-nous"
+                      data-pt="Escreva para nós"
+                      data-nl="Schrijf ons"
+                      data-da="Skriv til os">Escribinos</span>
+                <svg class="footer-envelope-svg" viewBox="0 0 24 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="21" height="15" rx="2.5" fill="#FDB813" stroke="#111111" stroke-width="2"/>
+                    <path d="M2.5 2.5L12 10.2L21.5 2.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <a href="mailto:saboresdeamerica.tv@gmail.com" class="footer-contacto-link">saboresdeamerica.tv@gmail.com</a>
             </div>
         </div>
 
@@ -668,20 +804,6 @@
                       data-da="Se nyhederne på vores sociale medier">Mirá las novedades en las redes</span>
                 <img src="Redes.png" alt="Redes sociales: Instagram, Facebook y TikTok" class="footer-redes-img">
             </div>
-            <div class="footer-contacto-linea">
-                <span class="trad"
-                      data-es="Contacto"
-                      data-en="Contact"
-                      data-fr="Contact"
-                      data-pt="Contato"
-                      data-nl="Contact"
-                      data-da="Kontakt">Contacto</span>
-                <svg class="footer-envelope-svg" viewBox="0 0 24 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="1.5" y="1.5" width="21" height="15" rx="2.5" fill="#FDB813" stroke="#111111" stroke-width="2"/>
-                    <path d="M2.5 2.5L12 10.2L21.5 2.5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <a href="mailto:saboresdeamerica.tv@gmail.com" class="footer-contacto-link">saboresdeamerica.tv@gmail.com</a>
-            </div>
             <span class="trad"
                   data-es="© 2026 Sabores de América — Todos los derechos reservados."
                   data-en="© 2026 Flavors of America — All rights reserved."
@@ -694,17 +816,22 @@
         <div class="whatsapp-widget">
             <div class="whatsapp-chat-box" id="wa-chat-box">
                 <div class="wa-body" id="wa-body">
-                    <button type="button" class="wa-close" onclick="toggleWhatsApp()" title="Cerrar">×</button>
-                    <div class="wa-bubble">
+                    <div class="wa-bubble" id="wa-intro-bubble">
                         <img src="Americo.jpg" alt="Américo" class="wa-bubble-logo">
-                        <span id="wa-saludo-texto">Hola! Elige una opción para comenzar:</span>
+                        <strong id="wa-titulo-texto">¡ Hola soy Americo !</strong>
+                        <span id="wa-saludo-texto">Elige una opción o escribe para comenzar</span>
                     </div>
                     <div class="wa-menu-lista" id="wa-menu-lista">
                         <button type="button" class="wa-menu-btn" id="wa-opt-1" onclick="seleccionarOpcionChat(1)"></button>
                         <button type="button" class="wa-menu-btn" id="wa-opt-2" onclick="seleccionarOpcionChat(2)"></button>
-                        <button type="button" class="wa-menu-btn salir" id="wa-opt-3" onclick="seleccionarOpcionChat(3)"></button>
+                        <button type="button" class="wa-menu-btn" id="wa-opt-3" onclick="seleccionarOpcionChat(3)"></button>
+                        <button type="button" class="wa-menu-btn" id="wa-opt-4" onclick="seleccionarOpcionChat(4)"></button>
+                        <button type="button" class="wa-menu-btn" id="wa-opt-5" onclick="seleccionarOpcionChat(5)"></button>
+                        <button type="button" class="wa-menu-btn" id="wa-opt-6" onclick="seleccionarOpcionChat(6)"></button>
+                        <button type="button" class="wa-menu-btn salir" id="wa-opt-7" onclick="seleccionarOpcionChat(7)"></button>
                     </div>
                     <div class="wa-respuesta-box" id="wa-respuesta-box" style="display: none;">
+                        <img src="Americo.jpg" alt="Américo" class="wa-respuesta-logo">
                         <div id="wa-respuesta-texto"></div>
                         <button type="button" class="wa-volver-menu-btn" id="wa-volver-menu-btn" onclick="mostrarMenuChat()"></button>
                     </div>
@@ -939,9 +1066,6 @@
         });
         irAlPrincipioSinScrollSuave();
 
-        /* =========================================================
-           CONTROL DE ACCESO, REGISTRO Y RECUPERACIÓN (FIREBASE)
-           ========================================================= */
         const MENSAJES_LOGIN_ERROR = {
             es: 'Correo o contraseña incorrectos. Verifica tus datos.',
             en: 'Incorrect email or password. Please check your details.',
@@ -1094,10 +1218,12 @@
                     lastEl.textContent = ultimo ? `${prefijo}${ultimo}` : '';
                     card.classList.add('visible');
                 }
-            } else if (card && nameEl && lastEl) {
-                nameEl.textContent = '';
-                lastEl.textContent = '';
-                card.classList.remove('visible');
+            } else {
+                if (card && nameEl && lastEl) {
+                    nameEl.textContent = '';
+                    lastEl.textContent = '';
+                    card.classList.remove('visible');
+                }
             }
         }
 
@@ -1191,8 +1317,8 @@
             if (emailEl) emailEl.focus();
         }
 
-        function abrirPopupLogin(href) {
-            urlDestinoPendiente = href;
+        function abrirPopupLogin(href = null) {
+            urlDestinoPendiente = href || null;
             modoPopupLogin = 'login';
             const popup = document.getElementById('login-popup-overlay');
             const nombreEl = document.getElementById('login-nombre');
@@ -1317,6 +1443,11 @@
 
         document.querySelectorAll('.modulo-card').forEach((card) => {
             card.addEventListener('click', (e) => {
+                if (tickerIgnorarClick) {
+                    e.preventDefault();
+                    tickerIgnorarClick = false;
+                    return;
+                }
                 const href = card.getAttribute('href');
                 if (!href || esPaginaAtlas(href)) return;
                 if (usuarioFirebaseActual || auth.currentUser) return;
@@ -1374,69 +1505,153 @@
 
         const MENU_CHAT = {
             es: {
-                saludo: '¡Hola! Soy Américo. Elige una opción para comenzar:',
-                opt1: '1. Conocer el Atlas y sus regiones',
-                opt2: '2. Ver recetas, videos y novedades',
-                opt3: '3. Salir',
-                resp1: 'En el <strong>Atlas del Sabor</strong> puedes explorar países y regiones de toda América con mapas, videos y cultura.',
-                resp2: 'Visita <strong>De Todo un Poco</strong>, <strong>Voces de América</strong> y nuestro canal de YouTube <strong>@saboresdeamerica-tv</strong> para ver novedades.',
-                mensajeDefault: '¡Hola Américo! Vengo desde La Ruta del Sabor y quiero hacer una consulta.',
-                despedida: '¡Hasta pronto! Gracias por visitar La Ruta del Sabor.',
+                titulo: '¡ Hola soy Americo !',
+                saludo: 'Elige una opción o escribe para comenzar',
+                opt1: '1) Atlas del Sabor',
+                desc1: 'Países y regiones de América, mapas, videos y cultura.',
+                opt2: '2) De Todo un Poco',
+                desc2: 'Historias, curiosidades y preparaciones de cada rincón.',
+                opt3: '3) EL Club de los Gastroautas',
+                desc3: 'Comunidad para descubrir y compartir mesas.',
+                opt4: '4) Entusiastas del Sabor',
+                desc4: 'Quienes acompañan y hacen crecer el proyecto.',
+                opt5: '5) Norte a Sur',
+                desc5: 'Caminos, provincias y sabores de punta a punta.',
+                opt6: '6) Voces de America',
+                desc6: 'Espacio para preguntar, aprender y charlar.',
+                opt7: '7) Salir',
+                resp1: 'En <strong>Atlas del Sabor</strong> puedes explorar países y regiones de toda América con mapas, videos y cultura.',
+                resp2: 'En <strong>De Todo un Poco</strong> descubres historias, curiosidades y preparaciones de cada rincón.',
+                resp3: '<strong>EL Club de los Gastroautas</strong> reúne a quienes disfrutan descubrir y compartir mesas.',
+                resp4: '<strong>Entusiastas del Sabor</strong> destaca a quienes acompañan y hacen crecer el proyecto.',
+                resp5: '<strong>Norte a Sur</strong> recorre caminos, provincias y sabores de punta a punta.',
+                resp6: 'En <strong>Voces de America</strong> podés preguntar, aprender y disfrutar en comunidad.',
+                mensajeDefault: 'Quiero hablar con alguien',
                 volverMenu: '← Volver al menú'
             },
             en: {
-                saludo: 'Hi! I am Américo. Choose an option to get started:',
-                opt1: '1. Explore the Atlas and its regions',
-                opt2: '2. See recipes, videos, and updates',
-                opt3: '3. Exit',
-                resp1: 'In the <strong>Flavor Route Atlas</strong> you can explore countries and regions across America with maps, videos, and culture.',
-                resp2: 'Visit <strong>De Todo un Poco</strong>, <strong>Voces de América</strong>, and our YouTube channel <strong>@saboresdeamerica-tv</strong> for updates.',
-                mensajeDefault: 'Hi Américo! I am visiting from The Flavor Route and would like to ask a question.',
-                despedida: 'See you soon! Thanks for visiting The Flavor Route.',
+                titulo: '¡ Hola soy Americo !',
+                saludo: 'Choose an option or type to begin',
+                opt1: '1) Atlas del Sabor',
+                desc1: 'American countries, maps, videos, and culture.',
+                opt2: '2) De Todo un Poco',
+                desc2: 'Stories, curiosities, and recipes from every corner.',
+                opt3: '3) EL Club de los Gastroautas',
+                desc3: 'Community to discover and share tables.',
+                opt4: '4) Entusiastas del Sabor',
+                desc4: 'Supporters who help grow the project.',
+                opt5: '5) Norte a Sur',
+                desc5: 'Routes, provinces, and flavors end to end.',
+                opt6: '6) Voces de America',
+                desc6: 'Space to ask questions, learn, and chat.',
+                opt7: '7) Exit',
+                resp1: 'In <strong>Atlas del Sabor</strong> explore countries and regions across America with maps, videos, and culture.',
+                resp2: '<strong>De Todo un Poco</strong> features stories, curiosities, and preparations from every corner.',
+                resp3: '<strong>EL Club de los Gastroautas</strong> brings together explorers who love sharing.',
+                resp4: '<strong>Entusiastas del Sabor</strong> highlights those who support and grow the route.',
+                resp5: '<strong>Norte a Sur</strong> travels routes, provinces, and flavors end to end.',
+                resp6: '<strong>Voces de America</strong> is a space to ask, learn, and enjoy together.',
+                mensajeDefault: 'Quiero hablar con alguien',
                 volverMenu: '← Back to menu'
             },
             fr: {
-                saludo: 'Bonjour ! Je suis Américo. Choisissez une option pour commencer :',
-                opt1: '1. Découvrir l’Atlas et ses régions',
-                opt2: '2. Voir recettes, vidéos et nouveautés',
-                opt3: '3. Quitter',
-                resp1: 'Dans l’<strong>Atlas de la Route des Saveurs</strong>, découvrez les pays et régions d’Amérique avec cartes, vidéos et culture.',
-                resp2: 'Visitez <strong>De Todo un Poco</strong>, <strong>Voces de América</strong> et notre chaîne YouTube <strong>@saboresdeamerica-tv</strong> pour les nouveautés.',
-                mensajeDefault: 'Bonjour Américo ! Je viens de La Route des Saveurs et j’aimerais poser une question.',
-                despedida: 'À bientôt ! Merci d’avoir visité La Route des Saveurs.',
+                titulo: '¡ Hola soy Americo !',
+                saludo: 'Choisis une option ou écris pour commencer',
+                opt1: '1) Atlas del Sabor',
+                desc1: 'Pays d’Amérique, cartes, vidéos et culture.',
+                opt2: '2) De Todo un Poco',
+                desc2: 'Histoires, curiosités et recettes de chaque recoin.',
+                opt3: '3) EL Club de los Gastroautas',
+                desc3: 'Communauté pour découvrir et partager.',
+                opt4: '4) Entusiastas del Sabor',
+                desc4: 'Ceux qui soutiennent et font grandir le projet.',
+                opt5: '5) Norte a Sur',
+                desc5: 'Routes, provinces et saveurs du nord au sud.',
+                opt6: '6) Voces de America',
+                desc6: 'Espace pour poser des questions et échanger.',
+                opt7: '7) Quitter',
+                resp1: 'Dans <strong>Atlas del Sabor</strong>, explore les pays et régions d’Amérique.',
+                resp2: '<strong>De Todo un Poco</strong> rassemble histoires et préparations de chaque recoin.',
+                resp3: '<strong>EL Club de los Gastroautas</strong> réunit les passionnés de découverte.',
+                resp4: '<strong>Entusiastas del Sabor</strong> met en avant ceux qui soutiennent le projet.',
+                resp5: '<strong>Norte a Sur</strong> parcourt routes, provinces et saveurs.',
+                resp6: '<strong>Voces de America</strong> est l’espace pour poser des questions et apprendre.',
+                mensajeDefault: 'Quiero hablar con alguien',
                 volverMenu: '← Retour au menu'
             },
             pt: {
-                saludo: 'Olá! Sou Américo. Escolha uma opção para começar:',
-                opt1: '1. Conhecer o Atlas e suas regiões',
-                opt2: '2. Ver receitas, vídeos e novidades',
-                opt3: '3. Sair',
-                resp1: 'No <strong>Atlas da Rota do Sabor</strong> você explora países e regiões de toda a América com mapas, vídeos e cultura.',
-                resp2: 'Acesse <strong>De Todo un Poco</strong>, <strong>Voces de América</strong> e nosso canal no YouTube <strong>@saboresdeamerica-tv</strong> para novidades.',
-                mensajeDefault: 'Olá Américo! Venho da Rota do Sabor e gostaria de fazer uma pergunta.',
-                despedida: 'Até logo! Obrigado por visitar A Rota do Sabor.',
+                titulo: '¡ Hola soy Americo !',
+                saludo: 'Escolha uma opção ou escreva para começar',
+                opt1: '1) Atlas del Sabor',
+                desc1: 'Países da América, mapas, vídeos e cultura.',
+                opt2: '2) De Todo un Poco',
+                desc2: 'Histórias, curiosidades e receitas de cada cantinho.',
+                opt3: '3) EL Club de los Gastroautas',
+                desc3: 'Comunidade para descobrir e compartilhar.',
+                opt4: '4) Entusiastas del Sabor',
+                desc4: 'Quem apoia e faz o projeto crescer.',
+                opt5: '5) Norte a Sur',
+                desc5: 'Rotas, províncias e sabores de ponta a ponta.',
+                opt6: '6) Voces de America',
+                desc6: 'Espaço para perguntar, aprender e conversar.',
+                opt7: '7) Sair',
+                resp1: 'Em <strong>Atlas del Sabor</strong> você explora países e regiões de toda a América.',
+                resp2: '<strong>De Todo un Poco</strong> traz histórias e preparações de cada cantinho.',
+                resp3: '<strong>EL Club de los Gastroautas</strong> reúne quem ama descobrir e compartilhar.',
+                resp4: '<strong>Entusiastas del Sabor</strong> destaca quem apoia o crescimento do projeto.',
+                resp5: '<strong>Norte a Sur</strong> percorre rotas, províncias e sabores.',
+                resp6: '<strong>Voces de America</strong> é o espaço para perguntar, aprender e curtir.',
+                mensajeDefault: 'Quiero hablar con alguien',
                 volverMenu: '← Voltar ao menu'
             },
             nl: {
-                saludo: 'Hallo! Ik ben Américo. Kies een optie om te beginnen:',
-                opt1: '1. De Atlas en regio’s ontdekken',
-                opt2: '2. Recepten, video’s en nieuws bekijken',
-                opt3: '3. Afsluiten',
-                resp1: 'In de <strong>Smaakroute Atlas</strong> ontdek je landen en regio’s in heel Amerika met kaarten, video’s en cultuur.',
-                resp2: 'Bezoek <strong>De Todo un Poco</strong>, <strong>Voces de América</strong> en ons YouTube-kanaal <strong>@saboresdeamerica-tv</strong> voor het laatste nieuws.',
-                mensajeDefault: 'Hallo Américo! Ik kom vanaf De Smaakroute en heb een vraag.',
-                despedida: 'Tot snel! Bedankt voor je bezoek aan De Smaakroute.',
+                titulo: '¡ Hola soy Americo !',
+                saludo: 'Kies een optie of typ om te beginnen',
+                opt1: '1) Atlas del Sabor',
+                desc1: 'Landen in Amerika, kaarten, video’s en cultuur.',
+                opt2: '2) De Todo un Poco',
+                desc2: 'Verhalen, weetjes en gerechten uit elke hoek.',
+                opt3: '3) EL Club de los Gastroautas',
+                desc3: 'Community om te ontdekken en te delen.',
+                opt4: '4) Entusiastas del Sabor',
+                desc4: 'Degenen die het project steunen en laten groeien.',
+                opt5: '5) Norte a Sur',
+                desc5: 'Routes, provincies en smaken van noord tot zuid.',
+                opt6: '6) Voces de America',
+                desc6: 'Ruimte om vragen te stellen, leren en praten.',
+                opt7: '7) Afsluiten',
+                resp1: 'In <strong>Atlas del Sabor</strong> ontdek je landen en regio’s in heel Amerika.',
+                resp2: '<strong>De Todo un Poco</strong> toont verhalen en bereidingen uit elke hoek.',
+                resp3: '<strong>EL Club de los Gastroautas</strong> brengt liefhebbers van ontdekken samen.',
+                resp4: '<strong>Entusiastas del Sabor</strong> zet degenen in het zonnetje die het project steunen.',
+                resp5: '<strong>Norte a Sur</strong> reist langs routes, provincies en smaken.',
+                resp6: '<strong>Voces de America</strong> is de plek om te vragen, leren en genieten.',
+                mensajeDefault: 'Quiero hablar con alguien',
                 volverMenu: '← Terug naar menu'
             },
             da: {
-                saludo: 'Hej! Jeg er Américo. Vælg en mulighed for at starte:',
-                opt1: '1. Udforsk Atlas og regionerne',
-                opt2: '2. Se opskrifter, videoer og nyheder',
-                opt3: '3. Afslut',
-                resp1: 'I <strong>Smagsrutens Atlas</strong> kan du udforske lande og regioner i hele Amerika med kort, videoer og kultur.',
-                resp2: 'Besøg <strong>De Todo un Poco</strong>, <strong>Voces de América</strong> og vores YouTube-kanal <strong>@saboresdeamerica-tv</strong> for nyheder.',
-                mensajeDefault: 'Hej Américo! Jeg kommer fra Smagsruten og vil gerne stille et spørgsmål.',
-                despedida: 'Vi ses snart! Tak fordi du besøgte Smagsruten.',
+                titulo: '¡ Hola soy Americo !',
+                saludo: 'Vælg en mulighed eller skriv for at starte',
+                opt1: '1) Atlas del Sabor',
+                desc1: 'Amerikanske lande, kort, videoer og kultur.',
+                opt2: '2) De Todo un Poco',
+                desc2: 'Historier, kuriositeter og opskrifter fra hvert hjørne.',
+                opt3: '3) EL Club de los Gastroautas',
+                desc3: 'Fællesskab til at opdage og dele.',
+                opt4: '4) Entusiastas del Sabor',
+                desc4: 'Dem der støtter og udvikler projektet.',
+                opt5: '5) Norte a Sur',
+                desc5: 'Ruter, provinser og smage fra nord til syd.',
+                opt6: '6) Voces de America',
+                desc6: 'Sted til at spørge, lære og tale sammen.',
+                opt7: '7) Afslut',
+                resp1: 'I <strong>Atlas del Sabor</strong> kan du udforske lande og regioner i hele Amerika.',
+                resp2: '<strong>De Todo un Poco</strong> byder på historier og opskrifter fra hvert hjørne.',
+                resp3: '<strong>EL Club de los Gastroautas</strong> samler dem, der elsker at opdage og dele.',
+                resp4: '<strong>Entusiastas del Sabor</strong> fremhæver dem, der støtter projektet.',
+                resp5: '<strong>Norte a Sur</strong> rejser gennem ruter, provinser og smage.',
+                resp6: '<strong>Voces de America</strong> er stedet til at spørge, lære og nyde.',
+                mensajeDefault: 'Quiero hablar con alguien',
                 volverMenu: '← Tilbage til menuen'
             }
         };
@@ -1449,48 +1664,58 @@
             return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(texto)}`;
         }
 
+        function posicionarChatDebajoHeader() {
+            const header = document.querySelector('.main-header');
+            const box = document.getElementById('wa-chat-box');
+            if (!header || !box) return;
+            const rect = header.getBoundingClientRect();
+            const topPx = Math.max(8, Math.round(rect.bottom + 8));
+            box.style.setProperty('--wa-top', `${topPx}px`);
+        }
+
         function mostrarMenuChat() {
             const textos = obtenerTextosChat(idiomaActual);
+            const introBubble = document.getElementById('wa-intro-bubble');
+            const tituloEl = document.getElementById('wa-titulo-texto');
             const saludoEl = document.getElementById('wa-saludo-texto');
-            const opt1El = document.getElementById('wa-opt-1');
-            const opt2El = document.getElementById('wa-opt-2');
-            const opt3El = document.getElementById('wa-opt-3');
             const menuListaEl = document.getElementById('wa-menu-lista');
             const respuestaBoxEl = document.getElementById('wa-respuesta-box');
             const volverBtnEl = document.getElementById('wa-volver-menu-btn');
 
+            if (tituloEl) tituloEl.textContent = textos.titulo;
             if (saludoEl) saludoEl.textContent = textos.saludo;
-            if (opt1El) opt1El.textContent = textos.opt1;
-            if (opt2El) opt2El.textContent = textos.opt2;
-            if (opt3El) opt3El.textContent = textos.opt3;
+            for (let i = 1; i <= 6; i++) {
+                const btn = document.getElementById(`wa-opt-${i}`);
+                if (btn) {
+                    btn.innerHTML = `<span>${textos[`opt${i}`]}</span><span class="wa-menu-desc">${textos[`desc${i}`]}</span>`;
+                }
+            }
+            const btn7 = document.getElementById('wa-opt-7');
+            if (btn7) btn7.textContent = textos.opt7;
             if (volverBtnEl) volverBtnEl.textContent = textos.volverMenu;
 
+            if (introBubble) introBubble.style.display = 'flex';
             if (menuListaEl) menuListaEl.style.display = 'flex';
             if (respuestaBoxEl) respuestaBoxEl.style.display = 'none';
         }
 
         function seleccionarOpcionChat(opcion) {
-            const textos = obtenerTextosChat(idiomaActual);
-            const menuListaEl = document.getElementById('wa-menu-lista');
-            const respuestaBoxEl = document.getElementById('wa-respuesta-box');
-            const respuestaTextoEl = document.getElementById('wa-respuesta-texto');
-
-            if (opcion === 3) {
-                if (respuestaTextoEl) respuestaTextoEl.innerHTML = textos.despedida;
-                if (menuListaEl) menuListaEl.style.display = 'none';
-                if (respuestaBoxEl) respuestaBoxEl.style.display = 'flex';
-                setTimeout(() => {
-                    const box = document.getElementById('wa-chat-box');
-                    if (box) box.classList.remove('abierto');
-                    mostrarMenuChat();
-                }, 1100);
+            if (opcion === 7) {
+                const box = document.getElementById('wa-chat-box');
+                if (box) box.classList.remove('abierto');
+                mostrarMenuChat();
                 return;
             }
 
-            let mensajeRespuesta = textos.resp1;
-            if (opcion === 2) mensajeRespuesta = textos.resp2;
+            const textos = obtenerTextosChat(idiomaActual);
+            const introBubble = document.getElementById('wa-intro-bubble');
+            const menuListaEl = document.getElementById('wa-menu-lista');
+            const respuestaBoxEl = document.getElementById('wa-respuesta-box');
+            const respuestaTextoEl = document.getElementById('wa-respuesta-texto');
+            const mensajeRespuesta = textos[`resp${opcion}`] || textos.resp1;
 
             if (respuestaTextoEl) respuestaTextoEl.innerHTML = mensajeRespuesta;
+            if (introBubble) introBubble.style.display = 'none';
             if (menuListaEl) menuListaEl.style.display = 'none';
             if (respuestaBoxEl) respuestaBoxEl.style.display = 'flex';
         }
@@ -1556,10 +1781,12 @@
             renderizarUsuarioFooter();
             mostrarMenuChat();
             actualizarRelojArgentina();
+            posicionarChatDebajoHeader();
         }
 
         function toggleWhatsApp() {
             const box = document.getElementById('wa-chat-box');
+            posicionarChatDebajoHeader();
             box.classList.toggle('abierto');
             if (box.classList.contains('abierto')) {
                 mostrarMenuChat();
@@ -1582,7 +1809,12 @@
         let holdTimeoutId = null;
         let holdDireccionActiva = 0;
         let holdIgnorarClick = false;
-        let hoverCooldownHasta = 0;
+        let tickerDireccion = 0;
+        let tickerRafId = null;
+        let tickerUltimoTs = 0;
+        let tickerOffsetPx = 0;
+        let tickerIgnorarClick = false;
+        const VELOCIDAD_BREAKING_NEWS_PX_SEG = 92;
 
         function actualizarVisibilidadFlechas() {
             const track = document.getElementById('modulos-track');
@@ -1615,7 +1847,7 @@
 
             const anchoDisponible = Math.max(200, wrapper.clientWidth - espacioFlechas);
             const anchoTarjeta = Math.floor((anchoDisponible - gap * (visibles - 1)) / visibles);
-            const anchoFinal = Math.max(180, Math.min(315, anchoTarjeta));
+            const anchoFinal = Math.max(180, Math.min(345, anchoTarjeta));
 
             const anchoViewportExacto = anchoFinal * visibles + gap * (visibles - 1);
 
@@ -1624,6 +1856,7 @@
             viewport.style.width = anchoViewportExacto + 'px';
 
             pasoCarruselPx = anchoFinal + gap;
+            tickerOffsetPx = 0;
 
             track.classList.add('sin-transicion');
             track.style.transform = 'translateX(0px)';
@@ -1631,9 +1864,98 @@
             track.classList.remove('sin-transicion');
         }
 
+        function pasoTickerBreakingNews(ts) {
+            if (!tickerDireccion) {
+                tickerRafId = null;
+                return;
+            }
+
+            const track = document.getElementById('modulos-track');
+            if (!track) {
+                tickerRafId = null;
+                return;
+            }
+
+            const tarjetas = Array.from(track.querySelectorAll('.modulo-card'));
+            const visibles = window.innerWidth <= 850 ? 1 : 3;
+            if (tarjetas.length <= visibles) {
+                detenerTickerHover();
+                return;
+            }
+
+            if (!tickerUltimoTs) tickerUltimoTs = ts;
+            const dt = Math.min(0.05, (ts - tickerUltimoTs) / 1000);
+            tickerUltimoTs = ts;
+
+            tickerOffsetPx += tickerDireccion * VELOCIDAD_BREAKING_NEWS_PX_SEG * dt;
+
+            if (tickerDireccion > 0) {
+                while (tickerOffsetPx >= pasoCarruselPx) {
+                    const actual = track.querySelectorAll('.modulo-card');
+                    track.appendChild(actual[0]);
+                    tickerOffsetPx -= pasoCarruselPx;
+                }
+            } else {
+                while (tickerOffsetPx <= -pasoCarruselPx) {
+                    const actual = track.querySelectorAll('.modulo-card');
+                    track.insertBefore(actual[actual.length - 1], actual[0]);
+                    tickerOffsetPx += pasoCarruselPx;
+                }
+            }
+
+            track.style.transform = `translateX(${-tickerOffsetPx}px)`;
+            tickerRafId = requestAnimationFrame(pasoTickerBreakingNews);
+        }
+
+        function iniciarTickerHover(direccion) {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const track = document.getElementById('modulos-track');
+            if (!track) return;
+            const cantidad = track.querySelectorAll('.modulo-card').length;
+            const visibles = window.innerWidth <= 850 ? 1 : 3;
+            if (cantidad <= visibles) return;
+
+            detenerDesplazamientoContinuo();
+            tickerDireccion = direccion;
+            tickerUltimoTs = 0;
+            track.classList.add('sin-transicion');
+            if (!tickerRafId) {
+                tickerRafId = requestAnimationFrame(pasoTickerBreakingNews);
+            }
+        }
+
+        function detenerTickerHover() {
+            tickerDireccion = 0;
+            tickerUltimoTs = 0;
+            if (tickerRafId) {
+                cancelAnimationFrame(tickerRafId);
+                tickerRafId = null;
+            }
+            const track = document.getElementById('modulos-track');
+            if (!track) return;
+
+            if (Math.abs(tickerOffsetPx) > 1) {
+                const tarjetas = Array.from(track.querySelectorAll('.modulo-card'));
+                if (tickerOffsetPx >= pasoCarruselPx * 0.5 && tarjetas.length > 0) {
+                    track.appendChild(tarjetas[0]);
+                    tickerOffsetPx -= pasoCarruselPx;
+                } else if (tickerOffsetPx <= -pasoCarruselPx * 0.5 && tarjetas.length > 0) {
+                    track.insertBefore(tarjetas[tarjetas.length - 1], tarjetas[0]);
+                    tickerOffsetPx += pasoCarruselPx;
+                }
+                track.classList.remove('sin-transicion');
+                track.style.transform = 'translateX(0px)';
+                tickerOffsetPx = 0;
+                setTimeout(() => {
+                    track.classList.add('sin-transicion');
+                }, 480);
+            }
+            reproducirVideoVoces();
+        }
+
         function moverCarrusel(direccion) {
             const track = document.getElementById('modulos-track');
-            if (!track || carruselAnimando) return false;
+            if (!track || carruselAnimando || tickerDireccion !== 0) return false;
             const tarjetas = Array.from(track.querySelectorAll('.modulo-card'));
             const visibles = window.innerWidth <= 850 ? 1 : 3;
             if (tarjetas.length <= visibles) return false;
@@ -1708,20 +2030,20 @@
 
         function configurarFlechaContinua(btn, direccion) {
             if (!btn) return;
-            btn.addEventListener('mouseover', (e) => {
+            btn.addEventListener('mouseenter', (e) => {
                 if (e.pointerType === 'touch') return;
-                const ahora = Date.now();
-                if (ahora < hoverCooldownHasta) return;
-                hoverCooldownHasta = ahora + 500;
-                if (!carruselAnimando) moverCarrusel(direccion);
+                iniciarTickerHover(direccion);
+            });
+            btn.addEventListener('mouseleave', () => {
+                detenerTickerHover();
             });
             btn.addEventListener('pointerdown', (e) => {
                 if (e.button !== 0 && e.pointerType === 'mouse') return;
                 e.preventDefault();
+                detenerTickerHover();
                 detenerDesplazamientoContinuo();
                 holdDireccionActiva = direccion;
                 holdIgnorarClick = false;
-                hoverCooldownHasta = Date.now() + 500;
                 moverCarrusel(direccion);
                 holdTimeoutId = setTimeout(() => {
                     if (holdDireccionActiva !== direccion) return;
@@ -1732,6 +2054,11 @@
             btn.addEventListener('contextmenu', (e) => e.preventDefault());
             btn.addEventListener('click', (e) => {
                 if (holdIgnorarClick) { e.preventDefault(); holdIgnorarClick = false; return; }
+                if (tickerDireccion !== 0) {
+                    tickerIgnorarClick = true;
+                    setTimeout(() => { tickerIgnorarClick = false; }, 120);
+                    return;
+                }
                 moverCarrusel(direccion);
             });
             ['pointerup', 'pointercancel'].forEach((evt) => btn.addEventListener(evt, detenerDesplazamientoContinuo));
@@ -1741,7 +2068,16 @@
         configurarFlechaContinua(document.getElementById('btn-next-modulo'), 1);
         window.addEventListener('pointerup', detenerDesplazamientoContinuo);
         window.addEventListener('pointercancel', detenerDesplazamientoContinuo);
-        window.addEventListener('blur', detenerDesplazamientoContinuo);
+        window.addEventListener('blur', () => {
+            detenerDesplazamientoContinuo();
+            detenerTickerHover();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                detenerDesplazamientoContinuo();
+                detenerTickerHover();
+            }
+        });
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') { cerrarPopupLogin(); cancelarSalida(); return; }
@@ -1759,11 +2095,12 @@
         });
 
         window.addEventListener('resize', () => {
+            detenerTickerHover();
             actualizarVisibilidadFlechas();
             ajustarAnchoTarjetas();
+            posicionarChatDebajoHeader();
         });
 
-        // Detectar si vino redirigido desde una página protegida (?next=N2S.html)
         (function verificarRedireccionPendiente() {
             const params = new URLSearchParams(window.location.search);
             const next = params.get('next');
@@ -1782,9 +2119,13 @@
         actualizarVisibilidadFlechas();
         mostrarMenuChat();
         actualizarRelojArgentina();
+        posicionarChatDebajoHeader();
         setInterval(actualizarRelojArgentina, 1000);
         ajustarAnchoTarjetas();
-        setTimeout(ajustarAnchoTarjetas, 80);
+        setTimeout(() => {
+            ajustarAnchoTarjetas();
+            posicionarChatDebajoHeader();
+        }, 80);
     </script>
 </body>
 </html>
